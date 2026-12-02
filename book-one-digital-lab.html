@@ -1,0 +1,4870 @@
+
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Living Cell Lab | Before the Stethoscope</title>
+
+<meta name="description" content="An interactive human-centred learning companion to Cellular Systems and the Human Within.">
+
+<link rel="icon" href="images/before-the-stethoscope-transparent.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   01. BOOK ONE DESIGN SYSTEM
+========================================= */
+
+:root {
+    --magenta: #9c2865;
+    --deep: #702049;
+    --dark: #432338;
+    --rose: #c44d89;
+    --pink: #f6dce7;
+    --light-pink: #fceef3;
+    --yellow: #f7dc83;
+    --light-yellow: #fff2c9;
+    --cream: #fff9ed;
+    --white: #fffefd;
+    --muted: #79616e;
+    --border: #ead5de;
+    --green: #357454;
+    --red: #a33b4c;
+    --shadow: 0 12px 40px rgba(112,32,73,.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--magenta);
+    outline-offset: 4px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 18px;
+}
+
+h1 {
+    font-size: clamp(3rem, 6vw, 5.8rem);
+    letter-spacing: -.045em;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -.025em;
+}
+
+h3 {
+    font-size: 1.7rem;
+}
+
+p {
+    margin: 0 0 18px;
+}
+
+a {
+    color: var(--magenta);
+}
+
+img {
+    max-width: 100%;
+}
+
+.wrap {
+    width: min(1200px, 91%);
+    margin: auto;
+}
+
+.eyebrow {
+    display: block;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 16px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: .8rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--magenta);
+    border-radius: 40px;
+    padding: 12px 23px;
+    background: var(--magenta);
+    color: white;
+    text-decoration: none;
+    font-size: .84rem;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.button:hover {
+    background: var(--deep);
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--magenta);
+}
+
+.button.secondary:hover {
+    background: var(--pink);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.panel {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.tag {
+    display: inline-block;
+    background: var(--light-yellow);
+    color: var(--deep);
+    border-radius: 30px;
+    padding: 6px 13px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,249,237,.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 13px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.brand strong {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--deep);
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: .72rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.book-banner {
+    background: var(--deep);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: .73rem;
+    letter-spacing: .08em;
+}
+
+/* =========================================
+   03. HERO
+========================================= */
+
+.hero {
+    padding: 75px 0;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 20%, #f6c5db, transparent 45%),
+        radial-gradient(ellipse at 60% 95%, #fbe5a4, transparent 40%),
+        var(--cream);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero h1 em {
+    display: block;
+    font-size: .65em;
+    color: var(--magenta);
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.hero-description {
+    max-width: 620px;
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+.hero-art {
+    position: relative;
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+}
+
+.hero-art svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.floating-note {
+    position: absolute;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    color: var(--deep);
+    font-size: .75rem;
+    font-weight: 700;
+    animation: float 6s ease-in-out infinite;
+}
+
+.note-one {
+    top: 5%;
+    right: 0;
+}
+
+.note-two {
+    left: 0;
+    bottom: 10%;
+    animation-delay: -2s;
+}
+
+.note-three {
+    right: 0;
+    bottom: 0;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes breathe {
+    0%,100% { opacity: .65; }
+    50% { opacity: 1; }
+}
+
+.floating-organelle {
+    animation: float 5s ease-in-out infinite;
+}
+
+/* =========================================
+   04. STUDENT DASHBOARD
+========================================= */
+
+.dashboard {
+    padding: 35px 0;
+    background: var(--white);
+    border-block: 1px solid var(--border);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.stat {
+    border-left: 1px solid var(--border);
+    padding-left: 25px;
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2.2rem;
+    color: var(--magenta);
+}
+
+.progress-track {
+    height: 9px;
+    background: var(--pink);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: var(--magenta);
+    transition: width .5s ease;
+}
+
+/* =========================================
+   05. LEARNING JOURNEY
+========================================= */
+
+.journey {
+    padding: 65px 0;
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    gap: 15px;
+}
+
+.journey-card {
+    text-align: left;
+    color: var(--dark);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    transition: .25s ease;
+}
+
+.journey-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--magenta);
+}
+
+.journey-card.active {
+    border: 2px solid var(--magenta);
+    background: var(--light-pink);
+}
+
+.journey-number {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--deep);
+    font-weight: 800;
+    font-size: .8rem;
+    margin-bottom: 20px;
+}
+
+.journey-card strong {
+    display: block;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.journey-card small {
+    display: block;
+    margin-top: 10px;
+    font-size: .7rem;
+    color: var(--muted);
+}
+
+.chapter-status {
+    display: block;
+    margin-top: 15px;
+    font-size: .7rem;
+    color: var(--magenta);
+}
+
+/* =========================================
+   06. CHAPTER WORKSPACE
+========================================= */
+
+.workspace {
+    padding: 0 0 80px;
+}
+
+.chapter-heading {
+    padding: 35px;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at top right, #b94b86, transparent 65%),
+        var(--deep);
+    color: white;
+    margin-bottom: 25px;
+}
+
+.chapter-heading .eyebrow {
+    color: var(--yellow);
+}
+
+.chapter-heading p {
+    color: #f5dce9;
+    margin-bottom: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.section-heading h3 {
+    margin: 0;
+}
+
+.step-number {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--deep);
+    font-size: .8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.workspace-section {
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   07. MEET THE PERSON
+========================================= */
+
+.person-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.portrait {
+    min-height: 270px;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 25% 20%, #f5c4d8, transparent 60%),
+        radial-gradient(ellipse at 85% 85%, #f7dc83, transparent 60%),
+        var(--light-pink);
+    display: grid;
+    place-items: center;
+}
+
+.portrait img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.portrait-fallback {
+    text-align: center;
+    padding: 25px;
+}
+
+.portrait-initial {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 5rem;
+    color: var(--magenta);
+}
+
+.person-name {
+    font-size: 2.6rem;
+    color: var(--deep);
+    margin-bottom: 10px;
+}
+
+.person-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0 20px;
+}
+
+.person-meta span {
+    background: var(--light-pink);
+    color: var(--deep);
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.interest-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0 20px;
+}
+
+.human-question {
+    padding: 20px;
+    background: var(--light-yellow);
+    border-left: 3px solid #d6aa41;
+    border-radius: 0 12px 12px 0;
+    margin-top: 20px;
+}
+
+.human-question strong {
+    display: block;
+    color: var(--deep);
+    font-size: .8rem;
+    margin-bottom: 6px;
+}
+
+/* =========================================
+   08. SCIENTIFIC LAB
+========================================= */
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 25px;
+}
+
+.visual-stage {
+    background:
+        radial-gradient(ellipse at center, white, transparent 80%),
+        var(--light-pink);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 330px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.visual-stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.visual-stage svg text {
+    font-family: 'Manrope', Arial, sans-serif;
+    fill: var(--deep);
+    font-size: 12px;
+}
+
+.visual-caption {
+    text-align: center;
+    font-size: .73rem;
+    color: var(--muted);
+    padding: 12px 20px;
+}
+
+.controls {
+    padding: 25px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.controls h4 {
+    font-size: 1.3rem;
+}
+
+.control-group {
+    margin: 20px 0;
+}
+
+.control-group label {
+    display: block;
+    font-size: .83rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.control-value {
+    font-weight: 800;
+    color: var(--magenta);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--magenta);
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--dark);
+    background: white;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: .65rem;
+    color: var(--muted);
+}
+
+.result-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin: 20px 0;
+}
+
+.result-value {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.8rem;
+    color: var(--magenta);
+    display: block;
+}
+
+.observation {
+    margin-top: 20px;
+    background: var(--light-yellow);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.observation strong {
+    display: block;
+    color: var(--deep);
+    margin-bottom: 6px;
+}
+
+.observation p {
+    margin: 0;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 12px 0;
+    font-size: .73rem;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* =========================================
+   09. QUIZ
+========================================= */
+
+.quiz-intro {
+    max-width: 750px;
+    color: var(--muted);
+}
+
+.question {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.question:last-child {
+    border-bottom: 0;
+}
+
+.question-number {
+    color: var(--magenta);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.question-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 8px 0 15px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 17px;
+    margin-bottom: 9px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    text-align: left;
+    background: var(--white);
+    color: var(--dark);
+    font-size: .86rem;
+    transition: .2s ease;
+}
+
+.option:hover:not(:disabled) {
+    background: var(--light-pink);
+    border-color: var(--magenta);
+}
+
+.option-letter {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--deep);
+    font-size: .72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.option.correct {
+    border-color: var(--green);
+    background: #edf7ef;
+}
+
+.option.incorrect {
+    border-color: var(--red);
+    background: #fff0f1;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    padding: 14px 18px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: var(--light-yellow);
+    font-size: .85rem;
+}
+
+.quiz-summary {
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    background: var(--light-pink);
+}
+
+.quiz-summary h3 {
+    color: var(--deep);
+}
+
+/* =========================================
+   10. REFLECTION
+========================================= */
+
+.reflection {
+    background:
+        radial-gradient(ellipse at top right, #f6d3e3, transparent 60%),
+        var(--light-yellow);
+}
+
+.reflection textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.8);
+    color: var(--dark);
+    font: inherit;
+    font-size: .9rem;
+}
+
+.reflection textarea:focus {
+    outline: 2px solid var(--magenta);
+}
+
+.chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+footer {
+    background: var(--deep);
+    color: #f6dce7;
+    padding: 45px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+}
+
+footer h3 {
+    color: white;
+}
+
+footer a {
+    color: white;
+    font-size: .85rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 20px;
+    margin-top: 30px;
+    font-size: .73rem;
+}
+
+/* =========================================
+   12. RESPONSIVE & ACCESSIBILITY
+========================================= */
+
+@media(max-width: 950px) {
+
+    .journey-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .hero-grid,
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    .hero-art {
+        min-height: 250px;
+    }
+
+    .journey-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .person-grid,
+    .dashboard-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portrait {
+        max-width: 270px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .stat {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding: 15px 0 0;
+    }
+
+    .panel,
+    .chapter-heading {
+        padding: 22px;
+    }
+
+    .floating-note {
+        font-size: .65rem;
+        padding: 7px 10px;
+    }
+
+    .visual-stage {
+        min-height: 240px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<header>
+
+    <div class="wrap nav">
+
+        <a class="brand" href="index.html">
+
+            <img src="images/before-the-stethoscope-transparent.png"
+                 alt="">
+
+            <div>
+                <strong>Before the Stethoscope</strong>
+                <small>For the Human Within</small>
+            </div>
+
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+
+            <a href="index.html">← Main Website</a>
+
+            <a href="#journey">Chapters</a>
+
+            <a href="#dashboard">My Progress</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<div class="book-banner">
+
+    PHYSIOLOGY SERIES · VOLUME I · BOOK I
+
+</div>
+
+<main>
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero">
+
+    <div class="wrap hero-grid">
+
+        <div>
+
+            <span class="eyebrow">
+                Your interactive book companion
+            </span>
+
+            <h1>
+
+                Beyond the Pages
+
+                <em>The Living Cell Lab</em>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Welcome to a different way of learning.
+
+                Meet the people behind the physiology,
+                explore the invisible processes that sustain
+                human life, and discover what happens when
+                those processes change.
+
+            </p>
+
+            <p class="muted">
+
+                Designed to accompany
+                <strong>
+                    Cellular Systems and the Human Within.
+                </strong>
+
+            </p>
+
+            <div class="actions">
+
+                <a class="button" href="#journey">
+                    Begin Your Journey →
+                </a>
+
+                <button class="button secondary"
+                        id="motion-toggle"
+                        type="button"
+                        aria-pressed="false">
+
+                    Pause Motion
+
+                </button>
+
+            </div>
+
+            <p class="small muted" style="margin-top:20px">
+
+                No timer. No leaderboard. No pressure.
+                Learn at your own pace.
+
+            </p>
+
+        </div>
+
+        <div class="hero-art">
+
+            <svg viewBox="0 0 500 380"
+                 role="img"
+                 aria-label="Stylised illustration of a human cell">
+
+                <ellipse cx="250" cy="190"
+                         rx="185" ry="145"
+                         fill="#f5c6da"
+                         stroke="#bd568b"
+                         stroke-width="3"/>
+
+                <ellipse cx="250" cy="190"
+                         rx="174" ry="134"
+                         fill="#fce6ed"
+                         stroke="#db8db0"
+                         stroke-width="2"/>
+
+                <circle cx="230" cy="185" r="65"
+                        fill="#d78eb6"
+                        stroke="#a84479"
+                        stroke-width="3"/>
+
+                <circle cx="215" cy="170" r="23"
+                        fill="#a84479"
+                        opacity=".7"/>
+
+                <g class="floating-organelle">
+
+                    <ellipse cx="130" cy="105"
+                             rx="40" ry="19"
+                             fill="#f7dc83"
+                             stroke="#c3973d"
+                             stroke-width="2"
+                             transform="rotate(-25 130 105)"/>
+
+                    <path d="M102 116 Q110 88 122 106
+                             T143 96 T159 94"
+                          fill="none"
+                          stroke="#b48731"
+                          stroke-width="3"/>
+
+                </g>
+
+                <g class="floating-organelle"
+                   style="animation-delay:-2s">
+
+                    <ellipse cx="360" cy="245"
+                             rx="42" ry="19"
+                             fill="#f7dc83"
+                             stroke="#c3973d"
+                             stroke-width="2"
+                             transform="rotate(20 360 245)"/>
+
+                    <path d="M329 237 Q340 262 350 240
+                             T371 251 T390 253"
+                          fill="none"
+                          stroke="#b48731"
+                          stroke-width="3"/>
+
+                </g>
+
+                <g fill="none"
+                   stroke="#bc548b"
+                   stroke-width="6"
+                   stroke-linecap="round">
+
+                    <path d="M310 120 Q370 100 375 140"/>
+
+                    <path d="M315 135 Q360 125 365 153"/>
+
+                    <path d="M315 150 Q350 145 352 165"/>
+
+                    <path d="M315 165 Q340 160 340 180"/>
+
+                </g>
+
+                <g fill="#bd568b">
+
+                    <circle cx="130" cy="200" r="5"/>
+                    <circle cx="150" cy="230" r="4"/>
+                    <circle cx="180" cy="280" r="5"/>
+                    <circle cx="265" cy="285" r="4"/>
+                    <circle cx="330" cy="200" r="4"/>
+                    <circle cx="390" cy="180" r="5"/>
+                    <circle cx="275" cy="90" r="4"/>
+
+                </g>
+
+                <g fill="#f7dc83"
+                   stroke="#c3973d">
+
+                    <circle cx="120" cy="260" r="13"/>
+                    <circle cx="290" cy="260" r="11"/>
+                    <circle cx="300" cy="100" r="9"/>
+
+                </g>
+
+                <circle cx="30" cy="80" r="6" fill="#c44d89"/>
+                <circle cx="460" cy="80" r="9" fill="#f7dc83"/>
+                <circle cx="470" cy="300" r="5" fill="#c44d89"/>
+
+            </svg>
+
+            <div class="floating-note note-one">
+                ✧ Curiosity begins here
+            </div>
+
+            <div class="floating-note note-two">
+                Observe · Change · Discover
+            </div>
+
+            <div class="floating-note note-three">
+                ♡ The person comes first
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     STUDENT PROGRESS
+========================================= -->
+
+<section class="dashboard" id="dashboard">
+
+    <div class="wrap dashboard-grid">
+
+        <div>
+
+            <span class="eyebrow">Your learning space</span>
+
+            <strong>Every small discovery counts.</strong>
+
+            <div class="progress-track"
+                 role="progressbar"
+                 id="progress-track"
+                 aria-label="Chapter completion"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div class="progress-fill"
+                     id="progress-fill"></div>
+
+            </div>
+
+            <span class="small muted" id="progress-label">
+
+                Your journey is just beginning.
+
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            <span class="stat-number" id="completed-count">
+                0 / 5
+            </span>
+
+            <span class="small muted">Chapters explored</span>
+
+        </div>
+
+        <div class="stat">
+
+            <span class="stat-number" id="accuracy-count">
+                —
+            </span>
+
+            <span class="small muted">Latest quiz accuracy</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     CHAPTER SELECTION
+========================================= -->
+
+<section class="journey" id="journey">
+
+    <div class="wrap">
+
+        <span class="eyebrow">Choose your exploration</span>
+
+        <h2>Five chapters. Five human stories.</h2>
+
+        <p class="muted">
+
+            You can explore the chapters in any order.
+            Keep your book nearby, but bring your own questions.
+
+        </p>
+
+        <div class="journey-grid" id="chapter-menu"></div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     CHAPTER WORKSPACE
+========================================= -->
+
+<section class="workspace" id="workspace">
+
+    <div class="wrap">
+
+        <div id="chapter-heading"
+             class="chapter-heading"
+             tabindex="-1">
+
+        </div>
+
+        <!-- PERSON -->
+
+        <article class="panel workspace-section">
+
+            <div class="section-heading">
+
+                <span class="step-number">01</span>
+
+                <h3>Meet the Human</h3>
+
+            </div>
+
+            <div id="person-content"></div>
+
+        </article>
+
+        <!-- SCIENTIFIC EXPERIMENT -->
+
+        <article class="panel workspace-section">
+
+            <div class="section-heading">
+
+                <span class="step-number">02</span>
+
+                <h3>The Living Laboratory</h3>
+
+            </div>
+
+            <div id="experiment-intro"></div>
+
+            <div class="lab-grid">
+
+                <div>
+
+                    <div class="visual-stage">
+
+                        <div id="science-visual"></div>
+
+                        <div class="visual-caption">
+
+                            Simplified educational model.
+                            Structures and movements are not to scale.
+
+                        </div>
+
+                    </div>
+
+                    <div class="legend" id="science-legend"></div>
+
+                </div>
+
+                <div class="controls" id="experiment-controls">
+
+                </div>
+
+            </div>
+
+            <div class="observation"
+                 id="observation"
+                 aria-live="polite">
+
+            </div>
+
+        </article>
+
+        <!-- QUIZ -->
+
+        <article class="panel workspace-section">
+
+            <div class="section-heading">
+
+                <span class="step-number">03</span>
+
+                <h3>Think Like a Scientist</h3>
+
+            </div>
+
+            <p class="quiz-intro">
+
+                Use what you have observed to answer the following
+                questions. Every answer comes with an explanation.
+
+                Making a mistake is another opportunity to understand.
+
+            </p>
+
+            <div id="quiz-content"></div>
+
+            <div id="quiz-summary"
+                 class="quiz-summary"
+                 aria-live="polite"
+                 hidden>
+
+            </div>
+
+            <div class="actions" style="margin-top:20px">
+
+                <button class="button secondary"
+                        id="retry-quiz"
+                        type="button">
+
+                    Try Again
+
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- HUMAN REFLECTION -->
+
+        <article class="panel reflection workspace-section">
+
+            <div class="section-heading">
+
+                <span class="step-number">04</span>
+
+                <h3>Beyond the Diagnosis</h3>
+
+            </div>
+
+            <p id="reflection-question"></p>
+
+            <label for="reflection-input" class="small">
+
+                Your personal reflection — optional
+
+            </label>
+
+            <textarea id="reflection-input"
+                      placeholder="What has this chapter made you think about?"></textarea>
+
+            <div class="actions" style="margin-top:15px">
+
+                <button class="button"
+                        id="save-reflection"
+                        type="button">
+
+                    Save My Reflection
+
+                </button>
+
+            </div>
+
+            <p class="small muted"
+               id="reflection-status"
+               aria-live="polite"
+               style="margin-top:15px">
+
+                Reflections are stored only in this browser.
+                Please avoid entering personal medical information.
+
+            </p>
+
+        </article>
+
+        <div class="chapter-navigation">
+
+            <button class="button secondary"
+                    id="previous-chapter"
+                    type="button">
+
+                ← Previous Chapter
+
+            </button>
+
+            <button class="button"
+                    id="next-chapter"
+                    type="button">
+
+                Next Chapter →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="wrap">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <span class="eyebrow" style="color:var(--yellow)">
+
+                    Before the Stethoscope
+
+                </span>
+
+                <h3>
+
+                    Behind every cell,<br>
+                    there is a human life.
+
+                </h3>
+
+                <p>
+
+                    The Living Cell Lab is an educational companion
+                    to Cellular Systems and the Human Within
+                    by Isha Tiwari.
+
+                </p>
+
+                <p class="small">
+
+                    Created for students, educators and curious minds.
+
+                    The characters are fictional educational cases.
+                    All scientific simulations are simplified and
+                    are not clinical prediction or diagnostic tools.
+
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Return to Main Website</a>
+
+                <a href="author.html">About the Author</a>
+
+                <a href="contact.html">Contact Us</a>
+
+                <a href="mailto:beforethestethoscope@gmail.com">
+
+                    beforethestethoscope@gmail.com
+
+                </a>
+
+                <a href="https://www.instagram.com/beforethestethoscope/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Instagram ↗
+
+                </a>
+
+                <button class="button secondary"
+                        id="reset-progress"
+                        style="color:white;border-color:#f6dce7"
+                        type="button">
+
+                    Reset My Learning Progress
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © <span id="year"></span> Before the Stethoscope.
+            For the Human Within.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================================
+   01. CHAPTER CONTENT
+
+   Countries and portrait filenames can
+   be edited here.
+
+   Countries are proposed fictional settings,
+   not inferred from the characters' names.
+========================================= */
+
+const chapters = [
+
+    {
+        title: "The Cell Membrane",
+        shortTitle: "Cell Membrane",
+        person: "Cassey",
+        age: 16,
+        country: "Australia",
+        flag: "🇦🇺",
+        portrait: "images/cassey-watercolour.png",
+
+        interests: [
+            "Music",
+            "Photography",
+            "Spending time with friends"
+        ],
+
+        story:
+            "Cassey is sixteen. She wants to spend her time enjoying life rather than attending hospital appointments. Recurrent chest infections and a persistent cough have left her with questions about what is happening inside her body.",
+
+        humanQuestion:
+            "How would you help someone who feels frightened by unfamiliar medical language?",
+
+        condition: "Cystic fibrosis",
+
+        experiment: "The Gatekeeper of the Cell",
+
+        intro:
+            "Explore a simplified airway epithelial membrane. Change the function of its CFTR channels and observe how chloride movement and airway surface hydration may be affected.",
+
+        reflection:
+            "Cassey wants to understand her body without feeling overwhelmed. How could you explain the purpose of a membrane channel using an everyday example?",
+
+        questions: [
+
+            {
+                text:
+                    "Two airway cells have the same chloride electrochemical driving force. One has fewer functional CFTR channels. What would you predict?",
+
+                options: [
+                    "Chloride transport through CFTR increases",
+                    "Chloride transport through CFTR decreases",
+                    "The membrane disappears",
+                    "All ATP production stops"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "Fewer functional channels reduce the capacity for CFTR-mediated chloride transport under otherwise identical conditions."
+            },
+
+            {
+                text:
+                    "Why does CFTR-mediated chloride movement depend on the electrochemical gradient?",
+
+                options: [
+                    "CFTR directly pumps every chloride ion using ATP",
+                    "Chloride ions move independently of electrical forces",
+                    "CFTR provides a pathway for passive ion movement",
+                    "Chloride can only move during cell division"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "CFTR is an ATP-regulated anion channel. ATP regulates channel gating, but ions move through the channel according to their electrochemical driving force."
+            },
+
+            {
+                text:
+                    "In the airway, why can reduced anion secretion contribute to thicker mucus?",
+
+                options: [
+                    "It can disturb airway surface liquid hydration",
+                    "It directly converts chloride into mucus",
+                    "It increases the number of chromosomes",
+                    "It destroys every membrane protein"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "Altered ion transport can disrupt fluid movement and airway surface hydration, contributing to abnormal mucus properties."
+            }
+
+        ]
+    },
+
+    {
+        title: "The Cell and Its Community of Organelles",
+        shortTitle: "Organelles",
+        person: "Aarav",
+        age: 17,
+        country: "India",
+        flag: "🇮🇳",
+        portrait: "images/aarav-watercolour.png",
+
+        interests: [
+            "Basketball",
+            "Friends",
+            "Becoming more independent"
+        ],
+
+        story:
+            "Aarav loves basketball and spending time with his friends. Recently, activities that once felt effortless have become exhausting. His story invites us to explore why cells need a continuous supply of usable energy.",
+
+        humanQuestion:
+            "What might it mean to a teenager when their body can no longer keep up with an activity they love?",
+
+        condition: "MELAS syndrome",
+
+        experiment: "The Energy Within",
+
+        intro:
+            "Investigate how mitochondrial respiratory capacity and cellular energy demand interact. Adjust both variables and compare the modelled ATP supply with demand.",
+
+        reflection:
+            "Aarav is more than his mitochondrial disorder. How could healthcare professionals support his interests, independence and participation in everyday life?",
+
+        questions: [
+
+            {
+                text:
+                    "Why might a mitochondrial disorder become particularly noticeable during exercise?",
+
+                options: [
+                    "Exercise removes all mitochondrial DNA",
+                    "Muscle ATP demand increases",
+                    "Muscle cells stop using oxygen completely",
+                    "All ribosomes become inactive"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "Contracting muscles require increased ATP turnover. Impaired oxidative phosphorylation can limit the ability to meet this demand."
+            },
+
+            {
+                text:
+                    "What is the immediate driving force for ATP synthesis by mitochondrial ATP synthase?",
+
+                options: [
+                    "DNA replication",
+                    "Chloride secretion",
+                    "Lysosomal digestion",
+                    "The proton electrochemical gradient"
+                ],
+
+                correct: 3,
+
+                explanation:
+                    "Protons moving down their electrochemical gradient towards the mitochondrial matrix drive ATP synthase."
+            },
+
+            {
+                text:
+                    "Why can two people with the same mitochondrial DNA variant experience different symptoms?",
+
+                options: [
+                    "The proportion and distribution of variant mitochondrial DNA can differ",
+                    "Mitochondria exist only in muscle cells",
+                    "All mitochondrial variants have identical effects",
+                    "Mitochondrial DNA is never inherited"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "Heteroplasmy, tissue distribution, threshold effects and other biological factors can influence mitochondrial disease expression."
+            }
+
+        ]
+    },
+
+    {
+        title: "Intracellular Membrane Systems",
+        shortTitle: "Membrane Systems",
+        person: "Rafy",
+        age: 8,
+        country: "Bangladesh",
+        flag: "🇧🇩",
+        portrait: "images/rafy-watercolour.png",
+
+        interests: [
+            "Picture books",
+            "Adventure stories",
+            "Time with family"
+        ],
+
+        story:
+            "Rafy enjoys colourful books and listening to stories. He communicates through speech, gestures and his assistive tablet. His experience introduces us to the remarkable intracellular systems that help cells process, transport and recycle materials.",
+
+        humanQuestion:
+            "How can we make a conversation accessible to someone who communicates differently from us?",
+
+        condition: "Mucolipidosis type IV",
+
+        experiment: "The Cellular Recycling Centre",
+
+        intro:
+            "Explore the endolysosomal system. Change the efficiency of cellular recycling and observe how undegraded material may accumulate over time. This is a general model of impaired lysosomal function, not a disease-specific simulation.",
+
+        reflection:
+            "Rafy uses several ways to communicate. How can a healthcare professional make sure that he remains an active participant in conversations about his own care?",
+
+        questions: [
+
+            {
+                text:
+                    "Why does material accumulate when lysosomal degradation is impaired?",
+
+                options: [
+                    "Cells no longer contain membranes",
+                    "The nucleus produces more chromosomes",
+                    "Material enters the pathway faster than it can be processed",
+                    "All cellular proteins are immediately destroyed"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "Accumulation occurs when the rate of material delivery exceeds the capacity of the system to process or clear it."
+            },
+
+            {
+                text:
+                    "Which protein is affected by pathogenic MCOLN1 variants in mucolipidosis type IV?",
+
+                options: [
+                    "Haemoglobin",
+                    "TRPML1",
+                    "CFTR",
+                    "ATP synthase"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "MCOLN1 encodes TRPML1, an endolysosomal ion channel involved in lysosomal trafficking and homeostasis."
+            },
+
+            {
+                text:
+                    "Why is an acidic lysosomal lumen important?",
+
+                options: [
+                    "It supports the activity of many lysosomal hydrolases",
+                    "It allows chromosomes to align",
+                    "It directly produces haemoglobin",
+                    "It prevents all vesicle movement"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "Many lysosomal digestive enzymes function optimally in an acidic environment."
+            }
+
+        ]
+    },
+
+    {
+        title: "Blood",
+        shortTitle: "Blood",
+        person: "Mr. Thomas",
+        age: 78,
+        country: "United Kingdom",
+        flag: "🇬🇧",
+        portrait: "images/mr-thomas-watercolour.png",
+
+        interests: [
+            "Gardening",
+            "Morning newspapers",
+            "Tea",
+            "His grandchildren"
+        ],
+
+        story:
+            "Mr. Thomas is a retired schoolteacher and a grandfather who values his independence. Gardening has always brought him joy, but increasing fatigue and breathlessness have made everyday activities more difficult.",
+
+        humanQuestion:
+            "Why should we avoid assuming that a person's symptoms are simply a consequence of getting older?",
+
+        condition: "Anaemia associated with gastrointestinal blood loss",
+
+        experiment: "A Journey Through the Bloodstream",
+
+        intro:
+            "Investigate the relationship between haemoglobin concentration, oxygen saturation and haemoglobin-bound oxygen content. Discover why normal oxygen saturation does not necessarily mean normal oxygen-carrying capacity.",
+
+        reflection:
+            "Mr. Thomas values his independence. How might understanding what matters to him influence the way a healthcare professional discusses his care?",
+
+        questions: [
+
+            {
+                text:
+                    "Two blood samples have the same oxygen saturation, but one has half the haemoglobin concentration. Which carries less haemoglobin-bound oxygen?",
+
+                options: [
+                    "The sample with lower haemoglobin",
+                    "The sample with higher haemoglobin",
+                    "Both carry exactly the same amount",
+                    "Neither sample can carry oxygen"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "At equal saturation, haemoglobin-bound oxygen content is proportional to haemoglobin concentration."
+            },
+
+            {
+                text:
+                    "What does oxygen saturation describe?",
+
+                options: [
+                    "The total number of red blood cells",
+                    "The concentration of iron in the diet",
+                    "The proportion of available haemoglobin oxygen-binding sites occupied",
+                    "The rate of DNA replication"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "Oxygen saturation describes the fraction of haemoglobin oxygen-binding capacity occupied by oxygen."
+            },
+
+            {
+                text:
+                    "Why can someone with anaemia experience fatigue despite a normal pulse oximeter reading?",
+
+                options: [
+                    "Pulse oximetry directly measures ATP",
+                    "All anaemia increases oxygen content",
+                    "Pulse oximeters measure the number of red blood cells",
+                    "Oxygen saturation does not measure total haemoglobin concentration"
+                ],
+
+                correct: 3,
+
+                explanation:
+                    "A normal saturation can coexist with reduced haemoglobin concentration and therefore reduced oxygen content."
+            }
+
+        ]
+    },
+
+    {
+        title: "Cell Division",
+        shortTitle: "Cell Division",
+        person: "Sana",
+        age: 29,
+        country: "Lebanon",
+        flag: "🇱🇧",
+        portrait: "images/sana-watercolour.png",
+
+        interests: [
+            "Books",
+            "Sunday breakfasts",
+            "Cafés with friends",
+            "Tea"
+        ],
+
+        story:
+            "Sana loves books, laughter and long conversations with friends. After receiving a breast cancer diagnosis, she finds herself surrounded by unfamiliar scientific terms. Her story invites us to understand cellular regulation without reducing a person to their diagnosis.",
+
+        humanQuestion:
+            "Why is it important to allow someone to express uncertainty, sadness or fear without expecting them to remain positive?",
+
+        condition: "Breast cancer",
+
+        experiment: "The Decision to Divide",
+
+        intro:
+            "Move through the stages of the cell cycle. Introduce DNA damage and explore how a simplified G1/S checkpoint can influence whether a cell proceeds towards DNA replication.",
+
+        reflection:
+            "Sana wishes people would ask how she is feeling rather than telling her to be strong. What does meaningful listening look like in this situation?",
+
+        questions: [
+
+            {
+                text:
+                    "What is the purpose of arresting a cell at the G1/S checkpoint after DNA damage is detected?",
+
+                options: [
+                    "To immediately produce two daughter cells",
+                    "To provide an opportunity for repair before DNA replication",
+                    "To increase chloride secretion",
+                    "To prevent all protein synthesis permanently"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "Checkpoint-mediated arrest can provide time for DNA repair and help prevent replication of damaged DNA."
+            },
+
+            {
+                text:
+                    "During which stage is the nuclear genome replicated?",
+
+                options: [
+                    "G1 phase",
+                    "Cytokinesis",
+                    "S phase",
+                    "Telophase"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "DNA replication takes place during S phase, before chromosome segregation in mitosis."
+            },
+
+            {
+                text:
+                    "Why does failure of one cell-cycle checkpoint not automatically mean that a cell will become cancerous?",
+
+                options: [
+                    "Cancer generally involves multiple interacting biological alterations",
+                    "Checkpoints have no role in cellular regulation",
+                    "Every damaged cell becomes a tumour immediately",
+                    "Cancer cells never divide"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "Cancer development is complex and usually involves multiple alterations affecting proliferation, survival and other cellular processes."
+            }
+
+        ]
+    }
+
+];
+
+/* =========================================
+   02. APPLICATION STATE
+========================================= */
+
+const STORAGE_KEY = "bts-living-cell-lab-v1";
+
+let currentChapter = 0;
+
+let quizAnswers = [];
+
+let quizSaved = false;
+
+let motionPaused =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let frameID = null;
+
+let experimentCleanup = null;
+
+let state = {
+    scores: {},
+    reflections: {}
+};
+
+try {
+
+    const saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "null"
+    );
+
+    if (saved && typeof saved === "object") {
+
+        state.scores = saved.scores || {};
+        state.reflections = saved.reflections || {};
+
+    }
+
+} catch (error) {
+
+    console.warn("Local progress is unavailable.");
+
+}
+
+function saveState() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        return false;
+
+    }
+
+}
+
+const byId = id => document.getElementById(id);
+
+const clamp = (value, min, max) =>
+    Math.max(min, Math.min(max, value));
+
+function updateDashboard() {
+
+    const scores = Object.values(state.scores);
+
+    const completed = scores.length;
+
+    const percent = completed / chapters.length * 100;
+
+    const totalCorrect = scores.reduce(
+        (sum, score) => sum + score.correct,
+        0
+    );
+
+    const totalQuestions = scores.reduce(
+        (sum, score) => sum + score.total,
+        0
+    );
+
+    byId("completed-count").textContent =
+        `${completed} / ${chapters.length}`;
+
+    byId("progress-fill").style.width = percent + "%";
+
+    byId("progress-track").setAttribute(
+        "aria-valuenow",
+        Math.round(percent)
+    );
+
+    byId("progress-label").textContent =
+        completed === chapters.length
+        ? "You have explored every chapter."
+        : `${Math.round(percent)}% of your journey explored`;
+
+    byId("accuracy-count").textContent =
+        totalQuestions
+        ? Math.round(totalCorrect / totalQuestions * 100) + "%"
+        : "—";
+
+    renderChapterMenu();
+
+}
+
+/* =========================================
+   03. CHAPTER NAVIGATION
+========================================= */
+
+function renderChapterMenu() {
+
+    byId("chapter-menu").innerHTML = "";
+
+    chapters.forEach((chapter, index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+            "journey-card" +
+            (index === currentChapter ? " active" : "");
+
+        button.setAttribute(
+            "aria-pressed",
+            String(index === currentChapter)
+        );
+
+        button.innerHTML = `
+
+            <span class="journey-number">
+                0${index + 1}
+            </span>
+
+            <strong>${chapter.shortTitle}</strong>
+
+            <small>
+                ${chapter.flag} ${chapter.person}
+            </small>
+
+            <span class="chapter-status">
+
+                ${state.scores[index]
+                    ? "✓ Explored"
+                    : "Ready to explore"}
+
+            </span>
+
+        `;
+
+        button.addEventListener("click", () => {
+
+            loadChapter(index, true);
+
+        });
+
+        byId("chapter-menu").appendChild(button);
+
+    });
+
+}
+
+function stopExperiment() {
+
+    if (frameID !== null) {
+
+        cancelAnimationFrame(frameID);
+
+        frameID = null;
+
+    }
+
+    if (experimentCleanup) {
+
+        experimentCleanup();
+
+        experimentCleanup = null;
+
+    }
+
+}
+
+function loadChapter(index, scroll = false) {
+
+    stopExperiment();
+
+    currentChapter = clamp(
+        index,
+        0,
+        chapters.length - 1
+    );
+
+    const chapter = chapters[currentChapter];
+
+    byId("chapter-heading").innerHTML = `
+
+        <span class="eyebrow">
+            Chapter 0${currentChapter + 1}
+            · The Living Cell Lab
+        </span>
+
+        <h2>${chapter.title}</h2>
+
+        <p>
+            Meet ${chapter.person}.
+            Explore the science behind the story.
+        </p>
+
+    `;
+
+    renderPerson(chapter);
+
+    byId("experiment-intro").innerHTML = `
+
+        <span class="tag">Interactive exploration</span>
+
+        <h3 style="margin-top:18px">
+            ${chapter.experiment}
+        </h3>
+
+        <p class="muted">${chapter.intro}</p>
+
+    `;
+
+    const experiments = [
+        membraneExperiment,
+        mitochondriaExperiment,
+        lysosomeExperiment,
+        bloodExperiment,
+        divisionExperiment
+    ];
+
+    experiments[currentChapter]();
+
+    renderQuiz();
+
+    byId("reflection-question").textContent =
+        chapter.reflection;
+
+    byId("reflection-input").value =
+        state.reflections[currentChapter] || "";
+
+    byId("reflection-status").textContent =
+        "Reflections are stored only in this browser. Avoid personal medical information.";
+
+    byId("previous-chapter").hidden =
+        currentChapter === 0;
+
+    byId("next-chapter").textContent =
+        currentChapter === chapters.length - 1
+        ? "Return to Your Learning Journey ↑"
+        : "Next Chapter →";
+
+    renderChapterMenu();
+
+    if (scroll) {
+
+        byId("workspace").scrollIntoView({
+            behavior: motionPaused ? "instant" : "smooth"
+        });
+
+        byId("chapter-heading").focus({
+            preventScroll: true
+        });
+
+    }
+
+}
+
+function renderPerson(chapter) {
+
+    byId("person-content").innerHTML = `
+
+        <div class="person-grid">
+
+            <div class="portrait">
+
+                <img id="person-image"
+                     src="${chapter.portrait}"
+                     alt="Watercolour illustration of ${chapter.person}">
+
+                <div class="portrait-fallback"
+                     id="portrait-fallback"
+                     hidden>
+
+                    <div class="portrait-initial">
+                        ${chapter.person.charAt(0)}
+                    </div>
+
+                    <span class="small">
+                        ${chapter.person}'s story
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    A life beyond the diagnosis
+                </span>
+
+                <h2 class="person-name">
+                    ${chapter.person}
+                </h2>
+
+                <div class="person-meta">
+
+                    <span>${chapter.age} years old</span>
+
+                    <span>
+                        ${chapter.flag} ${chapter.country}
+                    </span>
+
+                </div>
+
+                <strong class="small">
+                    The little things they enjoy
+                </strong>
+
+                <div class="interest-list">
+
+                    ${chapter.interests.map(
+                        interest =>
+                            `<span class="tag">${interest}</span>`
+                    ).join("")}
+
+                </div>
+
+                <p>${chapter.story}</p>
+
+                <p class="small muted">
+
+                    Scientific connection:
+                    <strong>${chapter.condition}</strong>
+
+                </p>
+
+                <div class="human-question">
+
+                    <strong>Before we explore the science...</strong>
+
+                    ${chapter.humanQuestion}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    const image = byId("person-image");
+
+    function fallback() {
+
+        image.hidden = true;
+
+        byId("portrait-fallback").hidden = false;
+
+    }
+
+    image.addEventListener("error", fallback);
+
+    if (image.complete && !image.naturalWidth) {
+
+        fallback();
+
+    }
+
+}
+
+/* =========================================
+   04. SHARED ANIMATION ENGINE
+========================================= */
+
+function animate(draw) {
+
+    let previous = null;
+
+    let elapsed = 0;
+
+    function loop(timestamp) {
+
+        if (previous === null) {
+
+            previous = timestamp;
+
+        }
+
+        const dt = Math.min(
+            (timestamp - previous) / 1000,
+            .05
+        );
+
+        previous = timestamp;
+
+        if (!motionPaused) {
+
+            elapsed += dt;
+
+        }
+
+        draw(elapsed, motionPaused ? 0 : dt);
+
+        frameID = requestAnimationFrame(loop);
+
+    }
+
+    frameID = requestAnimationFrame(loop);
+
+}
+
+function setObservation(title, description) {
+
+    byId("observation").innerHTML = `
+
+        <strong>${title}</strong>
+
+        <p>${description}</p>
+
+    `;
+
+}
+
+function setLegend(items) {
+
+    byId("science-legend").innerHTML = items.map(
+        item => `
+
+            <span>
+
+                <i class="legend-dot"
+                   style="background:${item.color}"></i>
+
+                ${item.label}
+
+            </span>
+
+        `
+    ).join("");
+
+}
+
+function updateMotionButton() {
+
+    byId("motion-toggle").textContent =
+        motionPaused ? "Resume Motion" : "Pause Motion";
+
+    byId("motion-toggle").setAttribute(
+        "aria-pressed",
+        String(motionPaused)
+    );
+
+    document.querySelectorAll(
+        ".floating-note, .floating-organelle"
+    ).forEach(element => {
+
+        element.style.animationPlayState =
+            motionPaused ? "paused" : "running";
+
+    });
+
+}
+
+byId("motion-toggle").addEventListener("click", () => {
+
+    motionPaused = !motionPaused;
+
+    updateMotionButton();
+
+});
+
+/* =========================================
+   05. CHAPTER ONE
+   CELL MEMBRANE & CFTR
+========================================= */
+
+function membraneExperiment() {
+
+    let activity = 100;
+
+    const heads = Array.from(
+        { length: 25 },
+        (_, i) => {
+
+            const x = 16 + i * 19;
+
+            if (x > 205 && x < 290) return "";
+
+            return `
+
+                <circle cx="${x}" cy="128" r="7"
+                        fill="#c44d89"/>
+
+                <path d="M${x-3} 135 v22
+                         M${x+3} 135 v22"
+                      stroke="#d78eb6"
+                      stroke-width="2.5"/>
+
+                <circle cx="${x}" cy="182" r="7"
+                        fill="#c44d89"/>
+
+                <path d="M${x-3} 175 v-18
+                         M${x+3} 175 v-18"
+                      stroke="#d78eb6"
+                      stroke-width="2.5"/>
+
+            `;
+
+        }
+    ).join("");
+
+    byId("science-visual").innerHTML = `
+
+        <svg viewBox="0 0 500 320"
+             role="img"
+             aria-label="Animated airway epithelial membrane and CFTR channel">
+
+            <rect width="500" height="320"
+                  fill="#fff9ed"/>
+
+            <rect id="surface-liquid"
+                  x="0" y="55" width="500" height="60"
+                  fill="#f7dc83" opacity=".65"/>
+
+            <text x="20" y="24">
+                Airway surface
+            </text>
+
+            <text x="20" y="305">
+                Cell interior
+            </text>
+
+            <rect x="0" y="128"
+                  width="500" height="54"
+                  fill="#f6dce7"/>
+
+            ${heads}
+
+            <rect x="211" y="115"
+                  width="31" height="80"
+                  rx="12" fill="#9c2865"/>
+
+            <rect x="258" y="115"
+                  width="31" height="80"
+                  rx="12" fill="#9c2865"/>
+
+            <rect id="channel-gate"
+                  x="242" y="148"
+                  width="16" height="12"
+                  rx="4" fill="#702049"
+                  opacity="0"/>
+
+            <text x="300" y="150">
+                CFTR channel
+            </text>
+
+            <path d="M290 155 H298"
+                  stroke="#702049"/>
+
+            <g id="chloride-particles"></g>
+
+            <g id="mucus-layer"></g>
+
+        </svg>
+
+    `;
+
+    byId("experiment-controls").innerHTML = `
+
+        <h4>Change channel function</h4>
+
+        <p class="small muted">
+
+            Assume an outward chloride driving force.
+
+        </p>
+
+        <div class="control-group">
+
+            <label for="cftr-range">
+
+                Relative CFTR transport capacity:
+
+                <span class="control-value"
+                      id="cftr-value">100%</span>
+
+            </label>
+
+            <input type="range"
+                   id="cftr-range"
+                   min="0" max="100"
+                   value="100" step="5">
+
+            <div class="range-labels">
+
+                <span>Impaired</span>
+                <span>Reference</span>
+
+            </div>
+
+        </div>
+
+        <div class="result-box">
+
+            <span class="small muted">
+                Relative transport index
+            </span>
+
+            <span class="result-value"
+                  id="cftr-result">100</span>
+
+            <span class="small muted">
+                Arbitrary model units
+            </span>
+
+        </div>
+
+        <button class="button secondary"
+                id="cftr-reset"
+                type="button">
+
+            Reset Experiment
+
+        </button>
+
+    `;
+
+    const particles = Array.from(
+        { length: 16 },
+        (_, i) => `
+
+            <g id="chloride-${i}">
+
+                <circle r="9" fill="#e8b94d"/>
+
+                <text text-anchor="middle"
+                      y="3"
+                      style="font-size:8px">
+
+                    Cl−
+
+                </text>
+
+            </g>
+
+        `
+    ).join("");
+
+    byId("chloride-particles").innerHTML = particles;
+
+    function update() {
+
+        activity = Number(byId("cftr-range").value);
+
+        byId("cftr-value").textContent = activity + "%";
+
+        byId("cftr-result").textContent = activity;
+
+        byId("channel-gate").setAttribute(
+            "opacity",
+            1 - activity / 100
+        );
+
+        const liquidHeight = 15 + activity * .6;
+
+        byId("surface-liquid").setAttribute(
+            "height",
+            liquidHeight
+        );
+
+        byId("surface-liquid").setAttribute(
+            "y",
+            115 - liquidHeight
+        );
+
+        byId("mucus-layer").innerHTML = `
+
+            <path d="M0 35 Q60 20 120 35
+                     T240 35 T360 35 T500 35"
+
+                  fill="none"
+                  stroke="#c3973d"
+                  stroke-width="${8 + (100-activity)*.16}"
+                  opacity=".65"/>
+
+        `;
+
+        setObservation(
+            activity < 50
+                ? "Notice the reduced transport."
+                : "Notice the movement through the membrane.",
+
+            activity < 50
+                ? "Reduced CFTR-mediated anion transport can contribute to altered airway surface hydration. The relationship is simplified here."
+                : "Functional CFTR channels provide a pathway for anion movement down an electrochemical gradient."
+        );
+
+    }
+
+    byId("cftr-range").addEventListener("input", update);
+
+    byId("cftr-reset").addEventListener("click", () => {
+
+        byId("cftr-range").value = 100;
+
+        update();
+
+    });
+
+    setLegend([
+
+        { color:"#c44d89", label:"Phospholipid heads" },
+
+        { color:"#9c2865", label:"CFTR channel" },
+
+        { color:"#e8b94d", label:"Chloride ions" }
+
+    ]);
+
+    update();
+
+    animate(time => {
+
+        for (let i = 0; i < 16; i++) {
+
+            const particle = byId("chloride-" + i);
+
+            const phase =
+                (time * (.1 + activity / 120) + i / 16) % 1;
+
+            const moving = i < Math.round(activity / 100 * 16);
+
+            let x, y;
+
+            if (moving) {
+
+                y = 275 - phase * 230;
+
+                x = 250;
+
+                if (y > 195) {
+
+                    x += Math.sin(i * 2.3) * (y-195) * 1.7;
+
+                }
+
+                if (y < 115) {
+
+                    x += Math.sin(i * 2.3) * (115-y) * 1.5;
+
+                }
+
+            } else {
+
+                x = 50 + (i * 37) % 400;
+
+                y = 230 + (i * 13) % 45;
+
+            }
+
+            particle.setAttribute(
+                "transform",
+                `translate(${x} ${y})`
+            );
+
+        }
+
+    });
+
+}
+
+/* =========================================
+   06. CHAPTER TWO
+   MITOCHONDRIAL ENERGY
+========================================= */
+
+function mitochondriaExperiment() {
+
+    let capacity = 100;
+
+    let demand = 60;
+
+    let supply = 100;
+
+    byId("science-visual").innerHTML = `
+
+        <svg viewBox="0 0 500 340"
+             role="img"
+             aria-label="Mitochondrial inner membrane, proton gradient and ATP synthase">
+
+            <rect width="500" height="340"
+                  fill="#fff9ed"/>
+
+            <rect x="25" y="45"
+                  width="450" height="230"
+                  rx="75"
+                  fill="#f7dc83"
+                  stroke="#c3973d"
+                  stroke-width="3"/>
+
+            <rect x="45" y="75"
+                  width="410" height="180"
+                  rx="60"
+                  fill="#fff2c9"
+                  stroke="#b77c36"
+                  stroke-width="4"/>
+
+            <path d="M90 80 V170 Q90 195 110 195
+                     Q130 195 130 170 V80
+                     M160 80 V150 Q160 175 180 175
+                     Q200 175 200 150 V80
+                     M230 80 V170 Q230 195 250 195
+                     Q270 195 270 170 V80"
+
+                  stroke="#b77c36"
+                  stroke-width="5"
+                  fill="none"/>
+
+            <text x="40" y="25">
+                Mitochondrion
+            </text>
+
+            <text x="60" y="63"
+                  style="font-size:10px">
+
+                Intermembrane space
+
+            </text>
+
+            <text x="65" y="235">
+                Matrix
+            </text>
+
+            <rect x="300" y="64"
+                  width="24" height="24"
+                  rx="5" fill="#c44d89"/>
+
+            <rect x="338" y="64"
+                  width="24" height="24"
+                  rx="5" fill="#c44d89"/>
+
+            <text x="300" y="112">
+                ETC
+            </text>
+
+            <rect x="393" y="62"
+                  width="22" height="38"
+                  rx="8" fill="#9c2865"/>
+
+            <rect x="400" y="98"
+                  width="8" height="22"
+                  fill="#9c2865"/>
+
+            <circle id="atp-rotor"
+                    cx="404" cy="133" r="17"
+                    fill="#c44d89"/>
+
+            <path d="M404 120 V146 M391 133 H417"
+                  stroke="#fff9ed"
+                  stroke-width="3"
+                  id="rotor-lines"/>
+
+            <text x="345" y="175">
+                ATP synthase
+            </text>
+
+            <g id="proton-particles"></g>
+
+            <g id="atp-particles"></g>
+
+            <text x="40" y="310">
+                Oxygen accepts electrons at the end of the ETC.
+            </text>
+
+        </svg>
+
+    `;
+
+    byId("science-visual")
+        .querySelector("#proton-particles").innerHTML =
+
+        Array.from({length:12}, (_,i) => `
+
+            <g id="proton-${i}">
+
+                <circle r="8" fill="#c44d89"/>
+
+                <text y="3"
+                      text-anchor="middle"
+                      style="font-size:8px;fill:white">
+
+                    H+
+
+                </text>
+
+            </g>
+
+        `).join("");
+
+    byId("atp-particles").innerHTML =
+
+        Array.from({length:10}, (_,i) => `
+
+            <g id="atp-${i}">
+
+                <circle r="12"
+                        fill="#f7dc83"
+                        stroke="#c3973d"/>
+
+                <text y="3"
+                      text-anchor="middle"
+                      style="font-size:8px">
+
+                    ATP
+
+                </text>
+
+            </g>
+
+        `).join("");
+
+    byId("experiment-controls").innerHTML = `
+
+        <h4>Supply and demand</h4>
+
+        <div class="control-group">
+
+            <label for="mito-capacity">
+
+                Respiratory capacity:
+
+                <span id="mito-capacity-value"
+                      class="control-value">100%</span>
+
+            </label>
+
+            <input type="range"
+                   id="mito-capacity"
+                   min="0" max="100" value="100">
+
+        </div>
+
+        <div class="control-group">
+
+            <label for="energy-demand">
+
+                ATP demand:
+
+                <span id="energy-demand-value"
+                      class="control-value">60</span>
+
+            </label>
+
+            <input type="range"
+                   id="energy-demand"
+                   min="20" max="150" value="60">
+
+        </div>
+
+        <div class="result-box">
+
+            <span class="small muted">
+                Modelled ATP supply
+            </span>
+
+            <span class="result-value"
+                  id="atp-supply">100</span>
+
+            <span class="small muted"
+                  id="energy-balance"></span>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="button secondary"
+                    id="rest-mode"
+                    type="button">
+
+                Rest
+
+            </button>
+
+            <button class="button secondary"
+                    id="exercise-mode"
+                    type="button">
+
+                Basketball
+
+            </button>
+
+        </div>
+
+        <p class="small muted"
+           style="margin-top:15px">
+
+            Relative model units, not measured ATP rates.
+
+        </p>
+
+    `;
+
+    function update() {
+
+        capacity = Number(byId("mito-capacity").value);
+
+        demand = Number(byId("energy-demand").value);
+
+        // Arbitrary teaching model:
+        // a fixed non-mitochondrial contribution
+        // plus a variable mitochondrial contribution.
+
+        supply = Math.round(15 + .85 * capacity);
+
+        byId("mito-capacity-value").textContent =
+            capacity + "%";
+
+        byId("energy-demand-value").textContent =
+            demand;
+
+        byId("atp-supply").textContent =
+            supply;
+
+        const balance = supply - demand;
+
+        byId("energy-balance").textContent =
+            balance >= 0
+            ? `Modelled capacity exceeds demand by ${balance}`
+            : `Modelled supply shortfall: ${Math.abs(balance)}`;
+
+        setObservation(
+
+            balance >= 0
+                ? "The model can meet its energy demand."
+                : "Energy demand exceeds modelled supply.",
+
+            balance >= 0
+                ? "Under these selected conditions, available ATP production capacity is sufficient for the modelled demand."
+                : "Reduced respiratory capacity can limit ATP availability when energy demand increases. Real cells also adjust metabolism in complex ways."
+
+        );
+
+    }
+
+    byId("mito-capacity").addEventListener("input", update);
+
+    byId("energy-demand").addEventListener("input", update);
+
+    byId("rest-mode").addEventListener("click", () => {
+
+        byId("energy-demand").value = 30;
+
+        update();
+
+    });
+
+    byId("exercise-mode").addEventListener("click", () => {
+
+        byId("energy-demand").value = 95;
+
+        update();
+
+    });
+
+    setLegend([
+
+        {color:"#c44d89", label:"Protons"},
+
+        {color:"#9c2865", label:"ATP synthase"},
+
+        {color:"#f7dc83", label:"ATP molecules"}
+
+    ]);
+
+    update();
+
+    animate(time => {
+
+        const speed = capacity / 100;
+
+        byId("rotor-lines").setAttribute(
+            "transform",
+            `rotate(${time*150*speed} 404 133)`
+        );
+
+        for (let i=0; i<12; i++) {
+
+            const phase =
+                (time * .5 * speed + i/12) % 1;
+
+            let x, y;
+
+            if (phase < .6) {
+
+                x = 290 + phase/.6 * 114;
+
+                y = 56;
+
+            } else {
+
+                x = 404;
+
+                y = 56 + (phase-.6)/.4 * 65;
+
+            }
+
+            const particle = byId("proton-" + i);
+
+            particle.setAttribute(
+                "transform",
+                `translate(${x} ${y})`
+            );
+
+            particle.setAttribute(
+                "opacity",
+                speed === 0 ? .15 : 1
+            );
+
+        }
+
+        for (let i=0; i<10; i++) {
+
+            const phase =
+                (time * .3 * speed + i/10) % 1;
+
+            const particle = byId("atp-" + i);
+
+            particle.setAttribute(
+                "transform",
+                `translate(${404-phase*100} ${155+phase*70})`
+            );
+
+            particle.setAttribute(
+                "opacity",
+                i < Math.round(speed*10) ? 1 : 0
+            );
+
+        }
+
+    });
+
+}
+
+/* =========================================
+   07. CHAPTER THREE
+   LYSOSOMAL RECYCLING
+========================================= */
+
+function lysosomeExperiment() {
+
+    let efficiency = 100;
+
+    let incoming = 5;
+
+    let accumulated = 8;
+
+    let running = false;
+
+    byId("science-visual").innerHTML = `
+
+        <svg viewBox="0 0 500 340"
+             role="img"
+             aria-label="Endolysosomal recycling model">
+
+            <rect width="500" height="340"
+                  fill="#fff9ed"/>
+
+            <text x="20" y="25">
+                Cellular recycling pathway
+            </text>
+
+            <circle cx="75" cy="165" r="42"
+                    fill="#f6dce7"
+                    stroke="#c44d89"
+                    stroke-width="3"/>
+
+            <text x="75" y="225"
+                  text-anchor="middle">
+
+                Incoming vesicle
+
+            </text>
+
+            <path d="M125 165 H175"
+                  stroke="#9c2865"
+                  stroke-width="2"/>
+
+            <path d="M175 165 l-10 -6 v12 z"
+                  fill="#9c2865"/>
+
+            <circle cx="280" cy="165" r="96"
+                    fill="#f7d5e5"
+                    stroke="#9c2865"
+                    stroke-width="4"/>
+
+            <text x="280" y="52"
+                  text-anchor="middle">
+
+                Lysosomal compartment
+
+            </text>
+
+            <g id="lysosome-waste"></g>
+
+            <g id="incoming-vesicles"></g>
+
+            <g id="recycled-particles"></g>
+
+            <path d="M380 165 H465"
+                  stroke="#b48731"
+                  stroke-width="2"/>
+
+            <path d="M465 165 l-10 -6 v12 z"
+                  fill="#b48731"/>
+
+            <text x="425" y="225"
+                  text-anchor="middle">
+
+                Reusable
+
+            </text>
+
+            <text x="425" y="242"
+                  text-anchor="middle">
+
+                products
+
+            </text>
+
+            <text x="250" y="300"
+                  text-anchor="middle">
+
+                Delivery → Processing → Recycling
+
+            </text>
+
+        </svg>
+
+    `;
+
+    byId("lysosome-waste").innerHTML =
+
+        Array.from({length:60}, (_,i) => {
+
+            const angle = i * 2.39996;
+
+            const radius = 10 + Math.sqrt(i) * 10;
+
+            const x = 280 + Math.cos(angle) * radius;
+
+            const y = 165 + Math.sin(angle) * radius;
+
+            return `
+
+                <circle id="waste-${i}"
+                        cx="${x}" cy="${y}"
+                        r="${5+i%3}"
+                        fill="#9c2865"
+                        opacity="0"/>
+
+            `;
+
+        }).join("");
+
+    byId("incoming-vesicles").innerHTML =
+
+        Array.from({length:5}, (_,i) => `
+
+            <circle id="incoming-${i}"
+                    r="7"
+                    fill="#c44d89"/>
+
+        `).join("");
+
+    byId("recycled-particles").innerHTML =
+
+        Array.from({length:7}, (_,i) => `
+
+            <circle id="recycled-${i}"
+                    r="5"
+                    fill="#d4a840"/>
+
+        `).join("");
+
+    byId("experiment-controls").innerHTML = `
+
+        <h4>Explore recycling efficiency</h4>
+
+        <div class="control-group">
+
+            <label for="recycle-efficiency">
+
+                Processing efficiency:
+
+                <span class="control-value"
+                      id="recycle-value">100%</span>
+
+            </label>
+
+            <input type="range"
+                   id="recycle-efficiency"
+                   min="0" max="100" value="100">
+
+        </div>
+
+        <div class="control-group">
+
+            <label for="incoming-material">
+
+                Incoming material:
+
+                <span class="control-value"
+                      id="incoming-value">5</span>
+
+            </label>
+
+            <input type="range"
+                   id="incoming-material"
+                   min="1" max="10" value="5">
+
+        </div>
+
+        <div class="result-box">
+
+            <span class="small muted">
+                Accumulated material
+            </span>
+
+            <span class="result-value"
+                  id="waste-value">8</span>
+
+            <span class="small muted">
+                Arbitrary model units
+            </span>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="button"
+                    id="recycle-run"
+                    type="button">
+
+                Run Model
+
+            </button>
+
+            <button class="button secondary"
+                    id="recycle-reset"
+                    type="button">
+
+                Reset
+
+            </button>
+
+            <button class="button secondary"
+                    id="recycle-step"
+                    type="button">
+
+                Advance 5 Units
+
+            </button>
+
+        </div>
+
+    `;
+
+    function updateControls() {
+
+        efficiency = Number(
+            byId("recycle-efficiency").value
+        );
+
+        incoming = Number(
+            byId("incoming-material").value
+        );
+
+        byId("recycle-value").textContent =
+            efficiency + "%";
+
+        byId("incoming-value").textContent =
+            incoming;
+
+        const clearance = efficiency / 100 * 8;
+
+        setObservation(
+
+            clearance < incoming
+                ? "Material enters faster than it is cleared."
+                : "Processing capacity can match delivery.",
+
+            clearance < incoming
+                ? "Observe how material accumulates when delivery exceeds clearance. Lysosomal disorders can disrupt several aspects of intracellular processing."
+                : "When processing capacity is sufficient, the modelled accumulation decreases or remains low."
+
+        );
+
+    }
+
+    function drawWaste() {
+
+        byId("waste-value").textContent =
+            Math.round(accumulated);
+
+        for (let i=0; i<60; i++) {
+
+            byId("waste-" + i).setAttribute(
+                "opacity",
+                i < accumulated ? .85 : 0
+            );
+
+        }
+
+    }
+
+    function advance(amount) {
+
+        accumulated = clamp(
+            accumulated +
+            (incoming - efficiency/100*8) * amount,
+            0,
+            60
+        );
+
+        drawWaste();
+
+    }
+
+    byId("recycle-efficiency")
+        .addEventListener("input", updateControls);
+
+    byId("incoming-material")
+        .addEventListener("input", updateControls);
+
+    byId("recycle-run").addEventListener("click", () => {
+
+        running = !running;
+
+        byId("recycle-run").textContent =
+            running ? "Pause Model" : "Run Model";
+
+    });
+
+    byId("recycle-step").addEventListener("click", () => {
+
+        advance(5);
+
+    });
+
+    byId("recycle-reset").addEventListener("click", () => {
+
+        running = false;
+
+        accumulated = 8;
+
+        byId("recycle-efficiency").value = 100;
+
+        byId("incoming-material").value = 5;
+
+        byId("recycle-run").textContent = "Run Model";
+
+        updateControls();
+
+        drawWaste();
+
+    });
+
+    setLegend([
+
+        {color:"#c44d89", label:"Incoming material"},
+
+        {color:"#9c2865", label:"Undegraded material"},
+
+        {color:"#d4a840", label:"Recycled products"}
+
+    ]);
+
+    updateControls();
+
+    drawWaste();
+
+    animate((time,dt) => {
+
+        if (running) {
+
+            advance(dt);
+
+        }
+
+        for (let i=0; i<5; i++) {
+
+            const phase =
+                ((running ? time*.35 : 0)+i/5)%1;
+
+            byId("incoming-"+i).setAttribute(
+                "transform",
+                `translate(${75+phase*170} ${165+Math.sin(i)*15})`
+            );
+
+        }
+
+        for (let i=0; i<7; i++) {
+
+            const phase =
+                ((running ? time*.3 : 0)+i/7)%1;
+
+            const particle = byId("recycled-"+i);
+
+            particle.setAttribute(
+                "transform",
+                `translate(${360+phase*115} ${165+Math.sin(i)*12})`
+            );
+
+            particle.setAttribute(
+                "opacity",
+                i < Math.round(efficiency/100*7)
+                && accumulated > 0 ? 1 : 0
+            );
+
+        }
+
+    });
+
+}
+
+/* =========================================
+   08. CHAPTER FOUR
+   BLOOD & OXYGEN CONTENT
+========================================= */
+
+function bloodExperiment() {
+
+    let hb = 15;
+
+    let saturation = 98;
+
+    byId("science-visual").innerHTML = `
+
+        <svg viewBox="0 0 500 340"
+             role="img"
+             aria-label="Animated red blood cells carrying oxygen through a vessel">
+
+            <defs>
+
+                <clipPath id="vessel-clip">
+
+                    <rect x="0" y="75"
+                          width="500" height="190"
+                          rx="12"/>
+
+                </clipPath>
+
+            </defs>
+
+            <rect width="500" height="340"
+                  fill="#fff9ed"/>
+
+            <text x="20" y="30">
+                A journey through a blood vessel
+            </text>
+
+            <rect x="0" y="65"
+                  width="500" height="210"
+                  rx="15" fill="#eeb7ca"/>
+
+            <rect x="0" y="75"
+                  width="500" height="190"
+                  rx="12" fill="#fbe0e6"/>
+
+            <g clip-path="url(#vessel-clip)"
+               id="blood-cells"></g>
+
+            <path d="M185 300 H315"
+                  stroke="#9c2865"
+                  stroke-width="2"/>
+
+            <path d="M315 300 l-10 -6 v12 z"
+                  fill="#9c2865"/>
+
+            <text x="250" y="325"
+                  text-anchor="middle">
+
+                Direction of blood flow
+
+            </text>
+
+        </svg>
+
+    `;
+
+    byId("blood-cells").innerHTML =
+
+        Array.from({length:16}, (_,i) => `
+
+            <g id="rbc-${i}">
+
+                <ellipse rx="25" ry="17"
+                         fill="#c94e72"
+                         stroke="#a82e55"
+                         stroke-width="2"/>
+
+                <ellipse rx="12" ry="7"
+                         fill="#ed98af"/>
+
+                ${Array.from({length:4}, (_,j) => `
+
+                    <circle id="oxygen-${i}-${j}"
+                            cx="${-15+j*10}"
+                            cy="-5"
+                            r="4"
+                            fill="#f7dc83"/>
+
+                `).join("")}
+
+            </g>
+
+        `).join("");
+
+    byId("experiment-controls").innerHTML = `
+
+        <h4>Change the blood sample</h4>
+
+        <div class="control-group">
+
+            <label for="haemoglobin">
+
+                Haemoglobin:
+
+                <span id="hb-value"
+                      class="control-value">
+
+                    15 g/dL
+
+                </span>
+
+            </label>
+
+            <input type="range"
+                   id="haemoglobin"
+                   min="5" max="18"
+                   value="15" step=".5">
+
+        </div>
+
+        <div class="control-group">
+
+            <label for="saturation">
+
+                Oxygen saturation:
+
+                <span id="sat-value"
+                      class="control-value">
+
+                    98%
+
+                </span>
+
+            </label>
+
+            <input type="range"
+                   id="saturation"
+                   min="50" max="100" value="98">
+
+        </div>
+
+        <div class="result-box">
+
+            <span class="small muted">
+                Haemoglobin-bound oxygen content
+            </span>
+
+            <span class="result-value"
+                  id="oxygen-content">19.70</span>
+
+            <span class="small muted">
+                mL O₂ per dL blood
+            </span>
+
+        </div>
+
+        <p class="small">
+
+            O₂ content ≈ 1.34 × Hb × saturation fraction
+
+        </p>
+
+        <div class="actions">
+
+            <button class="button secondary"
+                    id="normal-blood"
+                    type="button">
+
+                Reference Sample
+
+            </button>
+
+            <button class="button secondary"
+                    id="anaemia-blood"
+                    type="button">
+
+                Lower Hb Sample
+
+            </button>
+
+        </div>
+
+    `;
+
+    function update() {
+
+        hb = Number(byId("haemoglobin").value);
+
+        saturation = Number(byId("saturation").value);
+
+        const content = 1.34 * hb * saturation / 100;
+
+        byId("hb-value").textContent =
+            hb + " g/dL";
+
+        byId("sat-value").textContent =
+            saturation + "%";
+
+        byId("oxygen-content").textContent =
+            content.toFixed(2);
+
+        const visibleCells = Math.round(hb/18*16);
+
+        const occupiedSites = Math.round(
+            visibleCells * 4 * saturation / 100
+        );
+
+        for (let i=0; i<16; i++) {
+
+            byId("rbc-"+i).setAttribute(
+                "opacity",
+                i < visibleCells ? 1 : 0
+            );
+
+            for (let j=0; j<4; j++) {
+
+                byId(`oxygen-${i}-${j}`).setAttribute(
+                    "opacity",
+                    j*visibleCells+i < occupiedSites ? 1 : 0
+                );
+
+            }
+
+        }
+
+        setObservation(
+
+            "Saturation and oxygen content are not the same.",
+
+            `At ${hb} g/dL haemoglobin and ${saturation}% saturation, the estimated haemoglobin-bound oxygen content is ${content.toFixed(2)} mL/dL. Dissolved oxygen is omitted. The red cell display assumes constant haemoglobin per cell.`
+
+        );
+
+    }
+
+    byId("haemoglobin").addEventListener("input", update);
+
+    byId("saturation").addEventListener("input", update);
+
+    byId("normal-blood").addEventListener("click", () => {
+
+        byId("haemoglobin").value = 15;
+
+        byId("saturation").value = 98;
+
+        update();
+
+    });
+
+    byId("anaemia-blood").addEventListener("click", () => {
+
+        byId("haemoglobin").value = 7.5;
+
+        byId("saturation").value = 98;
+
+        update();
+
+    });
+
+    setLegend([
+
+        {color:"#c94e72", label:"Red blood cells"},
+
+        {color:"#f7dc83", label:"Bound oxygen symbols"}
+
+    ]);
+
+    update();
+
+    animate(time => {
+
+        for (let i=0; i<16; i++) {
+
+            const x = (time*45+i*83)%580-40;
+
+            const y = 100+(i%4)*43;
+
+            byId("rbc-"+i).setAttribute(
+                "transform",
+                `translate(${x} ${y})
+                 rotate(${Math.sin(time+i)*12})`
+            );
+
+        }
+
+    });
+
+}
+
+/* =========================================
+   09. CHAPTER FIVE
+   CELL CYCLE & CHECKPOINTS
+========================================= */
+
+function divisionExperiment() {
+
+    const phases = [
+
+        {
+            name:"G1 phase",
+            description:"The cell grows and prepares for DNA replication."
+        },
+
+        {
+            name:"S phase",
+            description:"The nuclear genome is replicated."
+        },
+
+        {
+            name:"G2 phase",
+            description:"The cell prepares for mitosis."
+        },
+
+        {
+            name:"Prophase",
+            description:"Replicated chromosomes condense."
+        },
+
+        {
+            name:"Metaphase",
+            description:"Chromosomes align at the metaphase plate."
+        },
+
+        {
+            name:"Anaphase",
+            description:"Sister chromatids separate."
+        },
+
+        {
+            name:"Telophase",
+            description:"New nuclear envelopes form."
+        },
+
+        {
+            name:"Cytokinesis",
+            description:"The cytoplasm divides into daughter cells."
+        }
+
+    ];
+
+    let phase = 0;
+
+    let damage = false;
+
+    let checkpoint = true;
+
+    let blocked = false;
+
+    let running = false;
+
+    let lastStep = 0;
+
+    byId("science-visual").innerHTML = `
+
+        <svg viewBox="0 0 500 340"
+             role="img"
+             aria-label="Simplified stages of the cell cycle">
+
+            <rect width="500" height="340"
+                  fill="#fff9ed"/>
+
+            <text id="phase-title"
+                  x="250" y="28"
+                  text-anchor="middle"
+                  style="font-size:16px;font-weight:700">
+
+                G1 phase
+
+            </text>
+
+            <g id="division-drawing"></g>
+
+            <text id="division-caption"
+                  x="250" y="320"
+                  text-anchor="middle">
+
+                Cell growth
+
+            </text>
+
+        </svg>
+
+    `;
+
+    byId("experiment-controls").innerHTML = `
+
+        <h4>Guide the cell cycle</h4>
+
+        <div class="control-group">
+
+            <label for="dna-damage">
+
+                DNA condition
+
+            </label>
+
+            <select id="dna-damage">
+
+                <option value="normal">
+                    No introduced damage
+                </option>
+
+                <option value="damaged">
+                    Introduce DNA damage
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="control-group">
+
+            <label for="checkpoint">
+
+                G1/S checkpoint
+
+            </label>
+
+            <select id="checkpoint">
+
+                <option value="functional">
+                    Functional
+                </option>
+
+                <option value="impaired">
+                    Impaired
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="result-box">
+
+            <span class="small muted">Current stage</span>
+
+            <span class="result-value"
+                  id="current-phase">G1 phase</span>
+
+            <span class="small muted"
+                  id="checkpoint-status">
+
+                Ready to explore
+
+            </span>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="button"
+                    id="advance-phase"
+                    type="button">
+
+                Next Stage →
+
+            </button>
+
+            <button class="button secondary"
+                    id="play-division"
+                    type="button">
+
+                Auto Play
+
+            </button>
+
+            <button class="button secondary"
+                    id="reset-division"
+                    type="button">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <p class="small muted"
+           style="margin-top:15px">
+
+            This model isolates the G1/S checkpoint.
+            Other checkpoints and cellular responses
+            are not represented.
+
+        </p>
+
+    `;
+
+    function chromosome(x,y,scale=1) {
+
+        return `
+
+            <g transform="translate(${x} ${y})
+                          scale(${scale})">
+
+                <path d="M-9 -17 L9 17
+                         M9 -17 L-9 17"
+                      stroke="#9c2865"
+                      stroke-width="6"
+                      stroke-linecap="round"/>
+
+                <circle r="3" fill="#f7dc83"/>
+
+            </g>
+
+        `;
+
+    }
+
+    function chromatid(x,y,direction=1) {
+
+        return `
+
+            <path d="M${x+direction*8} ${y-14}
+                     L${x} ${y}
+                     L${x+direction*8} ${y+14}"
+                  fill="none"
+                  stroke="#9c2865"
+                  stroke-width="5"
+                  stroke-linecap="round"/>
+
+        `;
+
+    }
+
+    function drawPhase() {
+
+        const cell = `
+
+            <ellipse cx="250" cy="170"
+                     rx="150" ry="118"
+                     fill="#f6dce7"
+                     stroke="#c44d89"
+                     stroke-width="3"/>
+
+        `;
+
+        const nucleus = `
+
+            <circle cx="250" cy="170"
+                    r="65"
+                    fill="#e3b2ce"
+                    stroke="#9c2865"
+                    stroke-width="2"/>
+
+        `;
+
+        let drawing = cell;
+
+        if (phase <= 2) {
+
+            drawing += nucleus;
+
+            drawing += Array.from(
+                {length:phase===0?4:8},
+                (_,i) => `
+
+                    <path d="M${215+i%4*20} ${140+Math.floor(i/4)*35}
+                             q-12 10 0 20
+                             t0 20"
+                          fill="none"
+                          stroke="#9c2865"
+                          stroke-width="3"/>
+
+                `
+            ).join("");
+
+            if (damage) {
+
+                drawing += `
+
+                    <circle cx="270" cy="145"
+                            r="10"
+                            fill="#f7dc83"
+                            stroke="#a33b4c"
+                            stroke-width="2"/>
+
+                    <text x="270" y="149"
+                          text-anchor="middle">
+
+                        !
+
+                    </text>
+
+                `;
+
+            }
+
+        } else if (phase === 3) {
+
+            drawing += chromosome(210,130);
+
+            drawing += chromosome(280,140);
+
+            drawing += chromosome(225,205);
+
+            drawing += chromosome(295,205);
+
+        } else if (phase === 4) {
+
+            drawing += `
+
+                <circle cx="125" cy="170"
+                        r="8" fill="#d4a840"/>
+
+                <circle cx="375" cy="170"
+                        r="8" fill="#d4a840"/>
+
+            `;
+
+            for (let i=0; i<4; i++) {
+
+                const y = 100+i*45;
+
+                drawing += `
+
+                    <path d="M125 170 L250 ${y}
+                             L375 170"
+                          fill="none"
+                          stroke="#c3973d"
+                          stroke-width="1.5"/>
+
+                `;
+
+                drawing += chromosome(250,y,.8);
+
+            }
+
+        } else if (phase === 5) {
+
+            for (let i=0; i<4; i++) {
+
+                const y = 100+i*45;
+
+                drawing += chromatid(175,y,1);
+
+                drawing += chromatid(325,y,-1);
+
+                drawing += `
+
+                    <path d="M125 170 L175 ${y}
+                             M375 170 L325 ${y}"
+                          stroke="#c3973d"
+                          fill="none"/>
+
+                `;
+
+            }
+
+        } else if (phase === 6) {
+
+            drawing += `
+
+                <circle cx="180" cy="170"
+                        r="52"
+                        fill="#e3b2ce"
+                        stroke="#9c2865"
+                        stroke-width="2"/>
+
+                <circle cx="320" cy="170"
+                        r="52"
+                        fill="#e3b2ce"
+                        stroke="#9c2865"
+                        stroke-width="2"/>
+
+            `;
+
+            for (let i=0; i<4; i++) {
+
+                drawing += chromatid(
+                    155+(i%2)*40,
+                    150+Math.floor(i/2)*40
+                );
+
+                drawing += chromatid(
+                    295+(i%2)*40,
+                    150+Math.floor(i/2)*40
+                );
+
+            }
+
+        } else {
+
+            drawing = `
+
+                <ellipse cx="145" cy="170"
+                         rx="100" ry="110"
+                         fill="#f6dce7"
+                         stroke="#c44d89"
+                         stroke-width="3"/>
+
+                <ellipse cx="355" cy="170"
+                         rx="100" ry="110"
+                         fill="#f6dce7"
+                         stroke="#c44d89"
+                         stroke-width="3"/>
+
+                <circle cx="145" cy="170"
+                        r="47" fill="#e3b2ce"/>
+
+                <circle cx="355" cy="170"
+                        r="47" fill="#e3b2ce"/>
+
+                <text x="145" y="290"
+                      text-anchor="middle">
+
+                    Daughter cell 1
+
+                </text>
+
+                <text x="355" y="290"
+                      text-anchor="middle">
+
+                    Daughter cell 2
+
+                </text>
+
+            `;
+
+            for (let i=0; i<4; i++) {
+
+                drawing += chromatid(
+                    125+(i%2)*35,
+                    150+Math.floor(i/2)*35
+                );
+
+                drawing += chromatid(
+                    335+(i%2)*35,
+                    150+Math.floor(i/2)*35
+                );
+
+            }
+
+        }
+
+        if (blocked) {
+
+            drawing += `
+
+                <rect x="125" y="275"
+                      width="250" height="28"
+                      rx="12" fill="#f7dc83"/>
+
+                <text x="250" y="294"
+                      text-anchor="middle"
+                      style="font-weight:700">
+
+                    Checkpoint arrest
+
+                </text>
+
+            `;
+
+        }
+
+        byId("division-drawing").innerHTML = drawing;
+
+        byId("phase-title").textContent =
+            phases[phase].name;
+
+        byId("current-phase").textContent =
+            phases[phase].name;
+
+        byId("division-caption").textContent =
+            blocked
+            ? "Progression is arrested in this model."
+            : phases[phase].description;
+
+        byId("checkpoint-status").textContent =
+            blocked
+            ? "DNA damage detected — progression arrested"
+            : damage
+                ? "Introduced DNA damage is present"
+                : "No introduced DNA damage";
+
+        setObservation(
+
+            blocked
+                ? "The checkpoint has arrested progression."
+                : phases[phase].name,
+
+            blocked
+                ? "A functional G1/S checkpoint can delay progression in response to DNA damage. Repair, senescence or cell death may follow depending on the biological context."
+                : phases[phase].description +
+                  (damage && !checkpoint
+                    ? " Impaired regulation can permit progression despite damage, but this does not automatically produce cancer."
+                    : "")
+
+        );
+
+    }
+
+    function advancePhase() {
+
+        if (phase === 0 && damage && checkpoint) {
+
+            blocked = true;
+
+            running = false;
+
+            byId("play-division").textContent =
+                "Auto Play";
+
+            drawPhase();
+
+            return;
+
+        }
+
+        blocked = false;
+
+        if (phase < phases.length-1) {
+
+            phase++;
+
+        } else {
+
+            running = false;
+
+            byId("play-division").textContent =
+                "Auto Play";
+
+        }
+
+        drawPhase();
+
+    }
+
+    function updateConditions() {
+
+        damage =
+            byId("dna-damage").value === "damaged";
+
+        checkpoint =
+            byId("checkpoint").value === "functional";
+
+        phase = 0;
+
+        blocked = false;
+
+        running = false;
+
+        byId("play-division").textContent =
+            "Auto Play";
+
+        drawPhase();
+
+    }
+
+    byId("dna-damage")
+        .addEventListener("change", updateConditions);
+
+    byId("checkpoint")
+        .addEventListener("change", updateConditions);
+
+    byId("advance-phase")
+        .addEventListener("click", advancePhase);
+
+    byId("play-division").addEventListener("click", () => {
+
+        if (phase === phases.length-1) {
+
+            phase = 0;
+
+            drawPhase();
+
+        }
+
+        running = !running;
+
+        byId("play-division").textContent =
+            running ? "Pause" : "Auto Play";
+
+        lastStep = 0;
+
+    });
+
+    byId("reset-division").addEventListener("click", () => {
+
+        byId("dna-damage").value = "normal";
+
+        byId("checkpoint").value = "functional";
+
+        updateConditions();
+
+    });
+
+    setLegend([
+
+        {color:"#f6dce7", label:"Cell cytoplasm"},
+
+        {color:"#9c2865", label:"Genetic material"},
+
+        {color:"#d4a840", label:"Spindle structures"}
+
+    ]);
+
+    drawPhase();
+
+    animate((time,dt) => {
+
+        if (running) {
+
+            lastStep += dt;
+
+            if (lastStep >= 2.2) {
+
+                lastStep = 0;
+
+                advancePhase();
+
+            }
+
+        }
+
+    });
+
+}
+
+/* =========================================
+   10. INTERACTIVE MCQ SYSTEM
+========================================= */
+
+function renderQuiz() {
+
+    const questions =
+        chapters[currentChapter].questions;
+
+    quizAnswers = new Array(
+        questions.length
+    ).fill(null);
+
+    quizSaved = false;
+
+    byId("quiz-summary").hidden = true;
+
+    byId("quiz-content").innerHTML = "";
+
+    questions.forEach((question,index) => {
+
+        const article =
+            document.createElement("article");
+
+        article.className = "question";
+
+        article.innerHTML = `
+
+            <span class="question-number">
+
+                Question ${index+1} of ${questions.length}
+
+            </span>
+
+            <p class="question-title">
+
+                ${question.text}
+
+            </p>
+
+            <div id="options-${index}"></div>
+
+            <div class="feedback"
+                 id="feedback-${index}"
+                 aria-live="polite"
+                 hidden>
+
+            </div>
+
+        `;
+
+        byId("quiz-content").appendChild(article);
+
+        question.options.forEach((option,optionIndex) => {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "option";
+
+            button.innerHTML = `
+
+                <span class="option-letter">
+
+                    ${String.fromCharCode(65+optionIndex)}
+
+                </span>
+
+                <span>${option}</span>
+
+            `;
+
+            button.addEventListener("click", () => {
+
+                answerQuestion(index,optionIndex);
+
+            });
+
+            byId("options-"+index).appendChild(button);
+
+        });
+
+    });
+
+}
+
+function answerQuestion(questionIndex,optionIndex) {
+
+    if (quizAnswers[questionIndex] !== null) {
+
+        return;
+
+    }
+
+    const question =
+        chapters[currentChapter].questions[questionIndex];
+
+    const correct = optionIndex === question.correct;
+
+    quizAnswers[questionIndex] = correct;
+
+    const buttons = byId(
+        "options-"+questionIndex
+    ).querySelectorAll("button");
+
+    buttons.forEach((button,index) => {
+
+        button.disabled = true;
+
+        if (index === question.correct) {
+
+            button.classList.add("correct");
+
+            button.querySelector(".option-letter")
+                .textContent = "✓";
+
+        }
+
+        if (index === optionIndex && !correct) {
+
+            button.classList.add("incorrect");
+
+            button.querySelector(".option-letter")
+                .textContent = "×";
+
+        }
+
+    });
+
+    const feedback =
+        byId("feedback-"+questionIndex);
+
+    feedback.hidden = false;
+
+    feedback.innerHTML = `
+
+        <strong>
+
+            ${correct
+                ? "That's correct."
+                : "An opportunity to discover something new."}
+
+        </strong>
+
+        <p style="margin:6px 0 0">
+
+            ${question.explanation}
+
+        </p>
+
+    `;
+
+    if (
+        quizAnswers.every(answer => answer !== null)
+        && !quizSaved
+    ) {
+
+        finishQuiz();
+
+    }
+
+}
+
+function finishQuiz() {
+
+    quizSaved = true;
+
+    const correct = quizAnswers.filter(Boolean).length;
+
+    const total = quizAnswers.length;
+
+    state.scores[currentChapter] = {
+        correct,
+        total
+    };
+
+    const persisted = saveState();
+
+    const summary = byId("quiz-summary");
+
+    summary.hidden = false;
+
+    summary.innerHTML = `
+
+        <span class="eyebrow">
+            Chapter explored
+        </span>
+
+        <h3>
+
+            ${correct} out of ${total} correct
+
+        </h3>
+
+        <p>
+
+            ${correct === total
+
+                ? "You have connected the scientific concepts successfully. Keep asking why."
+
+                : "Revisit the experiment and explanations whenever you are ready. Understanding grows through practice."
+
+            }
+
+        </p>
+
+        <span class="small muted">
+
+            ${persisted
+                ? "Your latest result has been saved in this browser."
+                : "Your result is available for this session, but browser storage is unavailable."}
+
+        </span>
+
+    `;
+
+    updateDashboard();
+
+}
+
+byId("retry-quiz").addEventListener("click", () => {
+
+    renderQuiz();
+
+    byId("quiz-content").scrollIntoView({
+
+        behavior: motionPaused ? "instant" : "smooth",
+
+        block:"start"
+
+    });
+
+});
+
+/* =========================================
+   11. REFLECTION JOURNAL
+========================================= */
+
+byId("save-reflection").addEventListener("click", () => {
+
+    state.reflections[currentChapter] =
+        byId("reflection-input").value;
+
+    const saved = saveState();
+
+    byId("reflection-status").textContent =
+
+        saved
+
+        ? "Your reflection has been saved privately in this browser."
+
+        : "Browser storage is unavailable. Your reflection is retained only during this session.";
+
+});
+
+/* =========================================
+   12. NAVIGATION & RESET
+========================================= */
+
+byId("previous-chapter").addEventListener("click", () => {
+
+    loadChapter(currentChapter-1,true);
+
+});
+
+byId("next-chapter").addEventListener("click", () => {
+
+    if (currentChapter === chapters.length-1) {
+
+        byId("journey").scrollIntoView({
+
+            behavior: motionPaused ? "instant" : "smooth"
+
+        });
+
+    } else {
+
+        loadChapter(currentChapter+1,true);
+
+    }
+
+});
+
+byId("reset-progress").addEventListener("click", () => {
+
+    const confirmed = window.confirm(
+
+        "Reset your saved quiz results and reflections on this device?"
+
+    );
+
+    if (!confirmed) return;
+
+    state = {
+
+        scores:{},
+
+        reflections:{}
+
+    };
+
+    try {
+
+        localStorage.removeItem(STORAGE_KEY);
+
+    } catch(error) {
+
+        console.warn("Browser storage is unavailable.");
+
+    }
+
+    loadChapter(0);
+
+    updateDashboard();
+
+    byId("dashboard").scrollIntoView({
+
+        behavior: motionPaused ? "instant" : "smooth"
+
+    });
+
+});
+
+/* =========================================
+   13. INITIALISE
+========================================= */
+
+byId("year").textContent =
+    new Date().getFullYear();
+
+updateMotionButton();
+
+loadChapter(0);
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
