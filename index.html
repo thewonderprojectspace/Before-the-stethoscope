@@ -5,14 +5,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#502078">
+
+    <meta name="description"
+          content="Before the Stethoscope — connecting medical science, human dignity, education and community.">
+
+    <meta name="theme-color" content="#29483e">
 
     <title>Before the Stethoscope | For the Human Within</title>
 
-    <meta name="description" content="A community initiative bringing science, healthcare, education and humanity together.">
-
-    <link rel="icon" type="image/png"
-          href="images/before-the-stethoscope-transparent.png">
+    <link rel="icon" href="images/before-the-stethoscope-transparent.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,22 +26,18 @@
     <style>
 
         /* =========================================
-           BRAND COLOURS
+           DESIGN SYSTEM
         ========================================= */
 
         :root {
-            --purple: #502078;
-            --plum: #79569a;
-            --lavender: #cbb8e0;
-            --lilac: #f0e8f7;
-            --ivory: #fcf9f6;
-            --white: #ffffff;
-            --ink: #34283f;
-            --muted: #706479;
-            --border: #e3d8eb;
-
-            --heading: 'Cormorant Garamond', Georgia, serif;
-            --body: 'DM Sans', Arial, sans-serif;
+            --ink: #233c34;
+            --muted: #50645b;
+            --paper: #faf7f0;
+            --sage: #e5ebe1;
+            --forest: #29483e;
+            --accent: #795b43;
+            --line: #d1d9cd;
+            --white: #fffdf8;
         }
 
         * {
@@ -49,99 +46,147 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 100px;
         }
 
         body {
             margin: 0;
-            background: var(--ivory);
+            background: var(--paper);
             color: var(--ink);
-            font-family: var(--body);
+            font-family: 'DM Sans', Arial, sans-serif;
             font-size: 16px;
-            line-height: 1.8;
+            line-height: 1.75;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.1;
+            margin: 0 0 20px;
+        }
+
+        h1 {
+            font-size: clamp(3.5rem, 7.5vw, 7.5rem);
+            letter-spacing: -0.045em;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 4.3rem);
+            letter-spacing: -0.03em;
+        }
+
+        h3 {
+            font-size: 2rem;
+        }
+
+        p {
+            margin: 0 0 1.2em;
         }
 
         a {
-            color: var(--purple);
-            text-decoration: none;
+            color: inherit;
         }
 
         a:focus-visible,
-        summary:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--plum);
+        summary:focus-visible {
+            outline: 3px solid #a17b47;
             outline-offset: 5px;
         }
 
-        img {
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(1200px, 90%);
+        .wrap {
+            width: min(1180px, 90%);
             margin: auto;
         }
 
         section {
-            padding: 85px 0;
-            scroll-margin-top: 100px;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: var(--heading);
-            color: var(--purple);
-            line-height: 1.1;
-            margin-top: 0;
-        }
-
-        h1 {
-            font-size: clamp(3.5rem, 7vw, 6.5rem);
-            font-weight: 600;
-            letter-spacing: -2px;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        h3 {
-            font-size: 1.9rem;
-            margin-bottom: 12px;
-        }
-
-        p {
-            margin: 0 0 20px;
+            padding: 90px 0;
         }
 
         .eyebrow {
             display: block;
-            color: var(--plum);
+            color: var(--accent);
             font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .lead {
-            font-size: 1.15rem;
+            font-size: 1.18rem;
+            max-width: 760px;
+        }
+
+        .muted {
             color: var(--muted);
-            max-width: 750px;
         }
 
-        .centred {
-            text-align: center;
+        .small {
+            font-size: 0.82rem;
         }
 
-        .centred p {
-            margin-left: auto;
-            margin-right: auto;
+        .sage {
+            background: var(--sage);
         }
 
-        .soft-section {
-            background: var(--lilac);
+        .split {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            background: var(--white);
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--forest);
+            color: white;
+            border: 1px solid var(--forest);
+            padding: 13px 23px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .button:hover {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+        }
+
+        .outline {
+            background: transparent;
+            color: var(--forest);
+        }
+
+        .quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 600;
+            line-height: 1.15;
+            border-left: 2px solid #91a28b;
+            padding-left: 25px;
+            margin: 0;
         }
 
         /* =========================================
@@ -152,103 +197,68 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(252, 249, 246, 0.97);
-            border-bottom: 1px solid var(--border);
+            background: #faf7f0f5;
+            border-bottom: 1px solid var(--line);
         }
 
-        .navigation {
+        .nav {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 25px;
-            padding: 18px 0;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 0;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            line-height: 1.2;
         }
 
         .brand img {
-            width: 58px;
-            height: 58px;
+            width: 48px;
+            height: 48px;
             object-fit: contain;
         }
 
-        .brand-name {
-            font-family: var(--heading);
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: var(--purple);
-            line-height: 1.1;
-        }
-
-        .brand-name small {
+        .brand small {
             display: block;
-            font-family: var(--body);
-            font-size: 0.62rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-top: 7px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-top: 4px;
         }
 
-        .nav-links {
+        nav {
             display: flex;
-            align-items: center;
-            gap: 22px;
             flex-wrap: wrap;
+            gap: 20px;
         }
 
-        .nav-links a {
+        nav a {
+            text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--ink);
-            transition: color 0.2s;
         }
 
-        .nav-links a:hover {
-            color: var(--plum);
+        nav a:hover {
+            text-decoration: underline;
+            text-underline-offset: 5px;
         }
 
-        /* =========================================
-           BUTTONS
-        ========================================= */
-
-        .button {
-            display: inline-block;
-            padding: 13px 25px;
-            background: var(--purple);
-            color: white;
-            border: 1px solid var(--purple);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.2s, transform 0.2s;
+        .skip-link {
+            position: absolute;
+            left: -10000px;
         }
 
-        .button:hover {
-            background: var(--plum);
-            border-color: var(--plum);
-            transform: translateY(-2px);
-        }
-
-        .button-outline {
-            background: transparent;
-            color: var(--purple);
-        }
-
-        .button-outline:hover {
-            background: var(--lilac);
-            color: var(--purple);
-        }
-
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 28px;
+        .skip-link:focus {
+            left: 15px;
+            top: 15px;
+            background: white;
+            padding: 12px;
+            z-index: 200;
         }
 
         /* =========================================
@@ -256,468 +266,207 @@
         ========================================= */
 
         .hero {
-            padding: 100px 0;
             background:
                 radial-gradient(
-                    ellipse at 85% 30%,
-                    #e5d5f2 0%,
-                    transparent 60%
+                    ellipse at 90% 25%,
+                    #cad9c5 0,
+                    transparent 42%
                 ),
-                var(--ivory);
+                radial-gradient(
+                    ellipse at 65% 80%,
+                    #e9d9c6 0,
+                    transparent 45%
+                ),
+                var(--paper);
         }
 
-        .hero-layout {
+        .hero-art {
+            min-height: 350px;
             display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 65px;
-            align-items: center;
+            place-items: center;
+            position: relative;
         }
 
-        .hero h1 span {
-            display: block;
-            color: var(--plum);
+        .hero-art::before {
+            content: '';
+            position: absolute;
+            width: 83%;
+            aspect-ratio: 1;
+            border: 1px solid #879c8a;
+            border-radius: 50% 46% 49% 44%;
+            transform: rotate(-15deg);
         }
 
-        .hero-description {
-            font-size: 1.2rem;
-            color: var(--muted);
-            max-width: 650px;
-        }
-
-        .hero-symbol {
-            text-align: center;
-            padding: 35px;
-        }
-
-        .hero-symbol img {
-            width: 270px;
-            height: auto;
+        .hero-art img {
+            width: 70%;
+            z-index: 1;
             object-fit: contain;
         }
 
-        .hero-symbol blockquote {
-            font-family: var(--heading);
-            color: var(--purple);
-            font-size: 2rem;
-            line-height: 1.3;
-            margin: 25px 0 10px;
+        .hero-art span {
+            position: absolute;
+            bottom: 0;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-style: italic;
         }
 
-        .hero-symbol p {
-            color: var(--muted);
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* =========================================
-           SERIES STATISTICS
-        ========================================= */
-
-        .statistics {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 28px 0;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+        .values-strip {
+            border-block: 1px solid var(--line);
+            padding: 17px 20px;
             text-align: center;
-        }
-
-        .stat strong {
-            display: block;
-            font-family: var(--heading);
-            font-size: 3rem;
-            color: var(--purple);
-            line-height: 1.2;
-        }
-
-        .stat span {
             font-size: 0.85rem;
-            color: var(--muted);
+            letter-spacing: 0.05em;
         }
 
         /* =========================================
-           MISSION AND COMMUNITY CARDS
+           BOOK COLLECTION
         ========================================= */
 
-        .three-columns {
+        .book-feature {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .information-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 32px;
-        }
-
-        .information-card .number {
-            font-family: var(--heading);
-            font-size: 2.8rem;
-            color: var(--plum);
-            margin-bottom: 12px;
-        }
-
-        .information-card p {
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .information-card a {
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        /* =========================================
-           PHILOSOPHY
-        ========================================= */
-
-        .philosophy {
-            background: #e9ddf2;
-            text-align: center;
-        }
-
-        .philosophy blockquote {
-            max-width: 900px;
-            margin: 0 auto 25px;
-            font-family: var(--heading);
-            font-size: clamp(2.4rem, 5vw, 4.3rem);
-            color: var(--purple);
-            line-height: 1.2;
-        }
-
-        .philosophy p {
-            max-width: 720px;
-            margin: auto;
-            color: var(--muted);
-        }
-
-        /* =========================================
-           BOOK LIBRARY
-        ========================================= */
-
-        .bookshelf {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 38px 26px;
-            align-items: start;
-            margin-top: 45px;
-        }
-
-        .edition {
-            min-width: 0;
-        }
-
-        .edition summary {
-            list-style: none;
-            cursor: pointer;
-        }
-
-        .edition summary::-webkit-details-marker {
-            display: none;
+            grid-template-columns: 240px 1fr;
+            gap: 35px;
+            align-items: center;
+            margin: 35px 0 55px;
         }
 
         .book-cover {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 290px;
-            aspect-ratio: 3 / 4;
-            padding: 25px 20px 22px 30px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(0, 0, 0, 0.22) 0px,
-                    rgba(0, 0, 0, 0.15) 9px,
-                    rgba(255, 255, 255, 0.16) 11px,
-                    transparent 17px
-                ),
-                var(--book-colour);
-
-            border-radius: 3px 9px 9px 3px;
-
-            box-shadow:
-                5px 5px 0 #e4ddd6,
-                8px 8px 0 var(--book-colour),
-                12px 16px 22px rgba(52, 40, 63, 0.15);
-
-            color: white;
-            transition: transform 0.25s;
-        }
-
-        .book-cover:hover {
-            transform: translateY(-7px);
-        }
-
-        .book-series {
-            font-size: 0.65rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            line-height: 1.5;
-        }
-
-        .book-emblem {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 120px;
-    height: 120px;
-
-    margin: 20px auto;
-    padding: 15px;
-
-    background: #fcf9f6;
-    border-radius: 50%;
-
-    border: 2px solid rgba(255, 255, 255, 0.6);
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-.book-emblem img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-      .book-cover {
-    align-items: center;
-    text-align: center;
-    min-height: 340px;
-}
-
-.book-series {
-    text-align: center;
-    width: 100%;
-    font-size: 0.65rem;
-    letter-spacing: 1.5px;
-}
-
-.book-title {
-    text-align: center;
-    font-family: var(--heading);
-    font-size: 2rem;
-    font-weight: 600;
-    margin: 10px 0;
-}
-
-.book-bottom {
-    width: 100%;
-    text-align: center;
-}
-
-        .book-title {
-            font-family: var(--heading);
-            font-size: clamp(1.5rem, 2.8vw, 2.4rem);
-            font-weight: 600;
-            line-height: 1.05;
-            overflow-wrap: anywhere;
-        }
-
-        .book-bottom {
-            font-size: 0.75rem;
-            border-top: 1px solid rgba(255,255,255,0.4);
-            padding-top: 12px;
-        }
-
-        .edition:not([open]) .book-bottom::after {
-            content: " +";
-            float: right;
-        }
-
-        .edition[open] .book-bottom::after {
-            content: " −";
-            float: right;
-        }
-
-        .volume-list {
-            padding: 18px 0 0 24px;
-            margin-bottom: 0;
-            font-size: 0.88rem;
-        }
-
-        .volume-list li {
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .volume-list small {
-            display: block;
-            color: var(--muted);
-            font-size: 0.72rem;
-        }
-
-        .library-note {
-            margin-top: 40px;
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-
-        /* =========================================
-           FEATURED BOOK
-        ========================================= */
-
-        .featured-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 65px;
-            align-items: center;
-        }
-
-        .featured-cover {
-            max-width: 300px;
-            margin: auto;
-            background: var(--purple);
-            color: white;
-            padding: 40px 30px;
-            border-radius: 3px 10px 10px 3px;
-            border-left: 13px solid #391456;
-            box-shadow:
-                8px 8px 0 #e2d9e7,
-                13px 13px 0 #79569a,
-                20px 25px 35px #50207825;
-            aspect-ratio: 3 / 4.3;
+            aspect-ratio: 2 / 3;
+            background: #dfe8d9;
+            border: 1px solid #a8b8a5;
+            border-radius: 3px 12px 12px 3px;
+            box-shadow: 8px 10px 0 #c9d5c4;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .featured-cover img {
-            width: 90px;
-            background: var(--ivory);
-            padding: 12px;
-            border-radius: 50%;
+        .book-cover img {
+            width: 95px;
+            align-self: center;
         }
 
-        .featured-cover h3 {
-            color: white;
-            font-size: 2.6rem;
-        }
-
-        .featured-cover small {
-            letter-spacing: 2px;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-        }
-
-        /* =========================================
-           LEARNING PHILOSOPHY
-        ========================================= */
-
-        .learning-path {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 35px;
-        }
-
-        .learning-step {
-            padding: 23px;
-            border: 1px solid var(--border);
-            background: var(--white);
-            border-radius: 8px;
-        }
-
-        .learning-step span {
-            display: block;
-            font-family: var(--heading);
+        .book-cover h3 {
             font-size: 2rem;
-            color: var(--plum);
         }
 
-        .learning-step strong {
-            font-size: 0.95rem;
+        .volume-number {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
         }
 
-        /* =========================================
-           EVENTS
-        ========================================= */
-
-        .events-section {
-            background: linear-gradient(
-                135deg,
-                #f0e8f7,
-                #e0d0ed
-            );
+        .status {
+            font-size: 0.8rem;
+            color: var(--muted);
         }
 
-        .event-card {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 40px;
-            padding: 45px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            margin-top: 35px;
+        .lab {
+            display: block;
+            margin-top: 20px;
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
         }
 
-        .event-status {
+        .lab-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .volume-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .volume-card .lab {
+            margin-top: auto;
+        }
+
+        .volume-card h3 {
+            margin-top: 15px;
+        }
+
+        .coming-soon {
             display: inline-block;
-            padding: 5px 13px;
-            background: var(--lilac);
-            color: var(--purple);
-            border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 8px 12px;
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 20px 0;
+        }
+
+        summary {
+            cursor: pointer;
             font-weight: 600;
-            margin-bottom: 20px;
+            font-size: 1.05rem;
         }
 
-        .event-details {
-            background: var(--ivory);
-            border-radius: 10px;
-            padding: 25px;
-        }
-
-        .event-details p {
-            font-size: 0.9rem;
-            margin-bottom: 14px;
+        details .grid {
+            margin-top: 25px;
         }
 
         /* =========================================
-           FOUNDER
+           CONFERENCE
         ========================================= */
 
-        .founder-note {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
+        .dark {
+            background: var(--forest);
+            color: var(--white);
         }
 
-        .founder-note blockquote {
-            font-family: var(--heading);
-            font-size: 2rem;
-            color: var(--purple);
-            line-height: 1.4;
-            margin: 30px 0;
+        .dark .eyebrow {
+            color: #e1c9a6;
         }
 
-        .signature {
-            font-family: var(--heading);
-            font-size: 2rem;
-            font-style: italic;
-            color: var(--purple);
+        .dark .button {
+            background: var(--white);
+            color: var(--forest);
         }
 
-        /* =========================================
-           CONTACT
-        ========================================= */
-
-        .contact-section {
-            background: var(--lilac);
-            text-align: center;
+        .dark .panel {
+            color: var(--ink);
         }
 
-        .contact-section p {
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
+        .dark .panel .eyebrow {
+            color: var(--accent);
+        }
+
+        .event-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .event-date {
+            border: 1px solid #779084;
+            padding: 20px;
+            border-radius: 7px;
+        }
+
+        .event-date strong {
+            display: block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .event-list {
+            padding-left: 20px;
+        }
+
+        .event-list li {
+            margin-bottom: 13px;
         }
 
         /* =========================================
@@ -725,149 +474,74 @@
         ========================================= */
 
         footer {
-            background: #eee5f3;
-            border-top: 1px solid var(--border);
-            padding: 55px 0 25px;
+            padding: 45px 0;
+            border-top: 1px solid var(--line);
         }
 
         .footer-layout {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 40px;
-        }
-
-        .footer-brand img {
-            width: 75px;
-            margin-bottom: 15px;
-        }
-
-        .footer-brand h3 {
-            margin-bottom: 8px;
-        }
-
-        footer p,
-        footer a {
-            font-size: 0.85rem;
-            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
         }
 
         footer a {
-            display: block;
-            margin-bottom: 10px;
+            text-decoration: none;
         }
 
         footer a:hover {
-            color: var(--purple);
             text-decoration: underline;
         }
 
-        .footer-bottom {
-            margin-top: 35px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
         /* =========================================
-           MOBILE RESPONSIVENESS
+           RESPONSIVE DESIGN
         ========================================= */
 
-        @media (max-width: 1000px) {
-
-            .navigation {
-                flex-direction: column;
-            }
-
-            .nav-links {
-                justify-content: center;
-            }
-
-            .bookshelf {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-
-            .hero-layout {
-                gap: 30px;
-            }
-        }
-
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
 
             header {
-                position: relative;
+                position: static;
+            }
+
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .split,
+            .grid,
+            .book-feature,
+            .event-meta {
+                grid-template-columns: 1fr;
+                gap: 25px;
             }
 
             section {
                 padding: 55px 0;
-                scroll-margin-top: 20px;
             }
 
-            .hero {
-                padding: 55px 0;
+            .hero-art {
+                min-height: 270px;
             }
 
-            .hero-layout,
-            .featured-layout,
-            .event-card,
-            .three-columns,
-            .footer-layout {
-                grid-template-columns: 1fr;
+            .hero-art img {
+                max-width: 200px;
             }
 
-            .hero-layout {
-                text-align: center;
-            }
-
-            .hero-symbol img {
-                width: 180px;
-            }
-
-            .hero-symbol {
-                padding: 15px;
-            }
-
-            .button-group {
-                justify-content: center;
-            }
-
-            .bookshelf {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 28px 17px;
+            .hero-art::before {
+                max-width: 240px;
             }
 
             .book-cover {
-                min-height: 230px;
-                padding: 18px 12px 18px 22px;
+                max-width: 220px;
             }
 
-            .book-emblem {
-                width: 45px;
-                height: 45px;
-                padding: 6px;
-            }
-
-            .book-series {
-                font-size: 0.55rem;
-            }
-
-            .learning-path {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .event-card {
-                padding: 25px;
-            }
-
-            .stat strong {
-                font-size: 2.3rem;
-            }
-
-            .stat span {
-                font-size: 0.72rem;
-            }
-
-            .nav-links {
-                gap: 12px 18px;
+            h1 {
+                font-size: 3.5rem;
             }
         }
 
@@ -877,8 +551,12 @@
                 scroll-behavior: auto;
             }
 
-            * {
-                transition: none !important;
+            .button {
+                transition: none;
+            }
+
+            .button:hover {
+                transform: none;
             }
         }
 
@@ -887,108 +565,89 @@
 
 <body>
 
-    <!-- =====================================
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- =========================================
          NAVIGATION
-    ====================================== -->
+    ========================================== -->
 
     <header>
+        <div class="wrap nav">
 
-        <nav class="container navigation" aria-label="Main navigation">
+            <a class="brand" href="index.html">
 
-            <a href="index.html" class="brand">
+                <img src="images/before-the-stethoscope-transparent.png"
+                     alt="">
 
-                <img
-                    src="images/before-the-stethoscope-transparent.png"
-                    alt=""
-                >
-
-                <div class="brand-name">
+                <span>
                     Before the Stethoscope
                     <small>For the Human Within</small>
-                </div>
+                </span>
 
             </a>
 
-            <div class="nav-links">
+            <nav aria-label="Main navigation">
 
-                <a href="#mission">Our Mission</a>
-                <a href="#books">The Library</a>
+                <a href="#philosophy">Our Philosophy</a>
+                <a href="#books">Books & Learning</a>
                 <a href="#events">Events</a>
-                <a href="digital-lab.html">Digital Labs</a>
                 <a href="#community">Community</a>
                 <a href="author.html">Founder</a>
-                <a href="#contact">Contact</a>
 
-            </div>
+            </nav>
 
-        </nav>
-
+        </div>
     </header>
 
-    <main>
+    <main id="main">
 
-        <!-- =====================================
+        <!-- =========================================
              HERO
-        ====================================== -->
+        ========================================== -->
 
         <section class="hero">
 
-            <div class="container hero-layout">
+            <div class="wrap split">
 
                 <div>
 
                     <span class="eyebrow">
-                        Science · Education · Humanity
+                        Independent Education & Community Initiative
+                        · Melbourne, Australia
                     </span>
 
                     <h1>
-                        Before the
-                        <span>Stethoscope.</span>
+                        Before the science,<br>
+                        there is a human being.
                     </h1>
 
-                    <p class="hero-description">
-                        Understanding the science of life.
-                        Remembering the value of living.
+                    <p class="lead">
+                        An invitation to learn the human body with
+                        scientific rigour, to care with curiosity
+                        and compassion, and to build a world where
+                        dignity is never conditional.
                     </p>
 
-                    <p>
-                        An educational and community initiative
-                        dedicated to bringing humanity, compassion
-                        and scientific understanding closer together.
-                    </p>
+                    <div class="actions">
 
-                    <p>
-                        Because healthcare begins not with a
-                        diagnosis, a textbook or a professional
-                        title, but with a human being.
-                    </p>
-
-                    <div class="button-group">
-
-                        <a href="#community" class="button">
-                            Be Part of the Change
+                        <a class="button" href="#books">
+                            Explore the Collection
                         </a>
 
-                        <a href="#books" class="button button-outline">
-                            Explore Our Books
+                        <a class="button outline" href="#events">
+                            Join Our Conference
                         </a>
 
                     </div>
 
                 </div>
 
-                <div class="hero-symbol">
+                <div class="hero-art">
 
-                    <img
-                        src="images/before-the-stethoscope-transparent.png"
-                        alt="Before the Stethoscope original emblem"
-                    >
+                    <img src="images/before-the-stethoscope-transparent.png"
+                         alt="Before the Stethoscope emblem">
 
-                    <blockquote>
-                        “The individual comes before the system.”
-                    </blockquote>
-
-                    <p>For the Human Within</p>
+                    <span>For the Human Within</span>
 
                 </div>
 
@@ -996,246 +655,566 @@
 
         </section>
 
-        <!-- =====================================
-             STATISTICS
-        ====================================== -->
+        <div class="values-strip">
 
-        <div class="container statistics">
-
-            <div class="stat">
-                <strong>12</strong>
-                <span>Planned Academic Editions</span>
-            </div>
-
-            <div class="stat">
-                <strong>60</strong>
-                <span>Planned Educational Books</span>
-            </div>
-
-            <div class="stat">
-                <strong>One</strong>
-                <span>Shared Humanity</span>
-            </div>
+            Science with Purpose
+            &nbsp; · &nbsp;
+            Education with Dignity
+            &nbsp; · &nbsp;
+            Community without Barriers
 
         </div>
 
-        <!-- =====================================
-             OUR MISSION
-        ====================================== -->
-
-        <section id="mission">
-
-            <div class="container">
-
-                <div class="centred">
-
-                    <span class="eyebrow">Why We Exist</span>
-
-                    <h2>
-                        Humanity belongs at the heart of healthcare.
-                    </h2>
-
-                    <p class="lead">
-                        We believe education should do more than
-                        transfer knowledge. It should help us
-                        understand one another, question existing
-                        systems and create a world in which every
-                        human life is treated with dignity.
-                    </p>
-
-                </div>
-
-                <div class="three-columns">
-
-                    <article class="information-card">
-
-                        <div class="number">01</div>
-
-                        <h3>Health</h3>
-
-                        <p>
-                            Making scientific and healthcare education
-                            approachable, meaningful and grounded
-                            in evidence.
-                        </p>
-
-                    </article>
-
-                    <article class="information-card">
-
-                        <div class="number">02</div>
-
-                        <h3>Wellbeing</h3>
-
-                        <p>
-                            Recognising the emotional, physical
-                            and social experiences of patients,
-                            students, carers and healthcare
-                            professionals.
-                        </p>
-
-                    </article>
-
-                    <article class="information-card">
-
-                        <div class="number">03</div>
-
-                        <h3>The Value of Life</h3>
-
-                        <p>
-                            Encouraging kindness, dignity,
-                            equitable access to care and respect
-                            for every individual, regardless
-                            of their circumstances.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
+        <!-- =========================================
              PHILOSOPHY
-        ====================================== -->
+        ========================================== -->
 
-        <section class="philosophy">
+        <section id="philosophy">
 
-            <div class="container">
+            <div class="wrap">
 
-                <span class="eyebrow">Our Philosophy</span>
-
-                <blockquote>
-                    Before there is a doctor, there is a human.
-                    Before there is medicine, there is someone
-                    who needs care.
-                </blockquote>
-
-                <p>
-                    Science gives us the tools to understand life.
-                    Humanity reminds us why that understanding
-                    matters.
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             THE BOOK LIBRARY
-        ====================================== -->
-
-        <section id="books">
-
-            <div class="container">
-
-                <div class="centred">
-
-                    <span class="eyebrow">
-                        The Before the Stethoscope Series
-                    </span>
-
-                    <h2>Many disciplines. One human story.</h2>
-
-                    <p class="lead">
-                        Twelve academic editions exploring the
-                        foundations of medical science, each
-                        containing five planned books.
-                        Select an edition to explore its volumes.
-                    </p>
-
-                </div>
-
-                <div class="bookshelf" id="bookshelf">
-                    <!-- Book editions generated below -->
-                </div>
-
-                <noscript>
-                    <p>
-                        Please enable JavaScript to explore
-                        the interactive book library.
-                    </p>
-                    <a href="explore.html">Visit the series explorer</a>
-                </noscript>
-
-                <p class="library-note">
-                    The collection is currently under development.
-                    Future volume titles and publication schedules
-                    are provisional.
-                </p>
-
-                <a href="explore.html" class="button button-outline">
-                    Explore the Complete Series
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             FEATURED BOOK
-        ====================================== -->
-
-        <section class="soft-section">
-
-            <div class="container featured-layout">
-
-                <div class="featured-cover">
-
-                    <small>Before the Stethoscope</small>
-
-                    <img
-                        src="images/before-the-stethoscope-transparent.png"
-                        alt=""
-                    >
+                <div class="split">
 
                     <div>
-                        <small>Physiology · Book I</small>
+
+                        <span class="eyebrow">
+                            01 / Our Philosophy
+                        </span>
+
+                        <h2>The person before the system.</h2>
+
+                        <p>
+                            Before someone becomes a patient,
+                            they have a life of their own.
+                            Before someone becomes a healthcare
+                            professional, they are a learner
+                            with their own hopes, uncertainties
+                            and experiences.
+                        </p>
+
+                        <p>
+                            Medicine asks us to understand an
+                            extraordinary amount about the human
+                            body. Yet understanding the body
+                            should never mean forgetting the
+                            person who lives within it.
+                        </p>
+
+                        <p>
+                            Our approach respects scientific
+                            evidence, clinical responsibility
+                            and the safeguards that protect people,
+                            while encouraging thoughtful questions
+                            about how education and healthcare
+                            can better serve them.
+                        </p>
+
+                        <p>
+                            We believe that curiosity is worth
+                            nurturing, that uncertainty is part
+                            of learning, and that compassion
+                            belongs alongside scientific competence.
+                        </p>
+
+                    </div>
+
+                    <blockquote class="quote">
+
+                        Knowledge is a responsibility.
+                        Compassion is part of how we carry it.
+
+                    </blockquote>
+
+                </div>
+
+                <div class="grid" style="margin-top: 45px;">
+
+                    <article class="panel">
+
+                        <span class="volume-number">01</span>
+
+                        <h3>Understand Deeply</h3>
+
+                        <p>
+                            Learn mechanisms, ask why,
+                            connect evidence and recognise
+                            the limits of what we know.
+                        </p>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <span class="volume-number">02</span>
+
+                        <h3>See the Individual</h3>
+
+                        <p>
+                            Recognise the culture, circumstances,
+                            hopes and choices that make each person
+                            more than a clinical presentation,
+                            diagnosis or academic grade.
+                        </p>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <span class="volume-number">03</span>
+
+                        <h3>Improve Together</h3>
+
+                        <p>
+                            Listen across disciplines and communities,
+                            question responsibly and turn shared
+                            understanding into meaningful action.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             BOOK COLLECTION
+        ========================================== -->
+
+        <section id="books" class="sage">
+
+            <div class="wrap">
+
+                <span class="eyebrow">
+                    02 / The Learning Collection
+                </span>
+
+                <h2>Learn the science. Keep the person.</h2>
+
+                <p class="lead">
+
+                    A growing collection of medical science books
+                    designed around human stories, foundational
+                    mechanisms and clinical connections.
+
+                    Each individual book will be accompanied by
+                    its own interactive learning environment.
+
+                </p>
+
+                <!-- FEATURED BOOK -->
+
+                <article class="panel book-feature">
+
+                    <div class="book-cover">
+
+                        <small>
+                            Before the Stethoscope<br>
+                            Physiology Series
+                        </small>
+
+                        <img src="images/before-the-stethoscope-transparent.png"
+                             alt="">
 
                         <h3>
                             Cellular Systems and the Human Within
                         </h3>
+
+                        <small>
+                            Isha Tiwari · Book I
+                        </small>
+
                     </div>
 
-                    <small>Isha Tiwari</small>
+                    <div>
+
+                        <span class="eyebrow">
+                            Physiology · Volume I · Book I
+                        </span>
+
+                        <h3>
+                            Cellular Systems and the Human Within
+                        </h3>
+
+                        <p>
+                            An introduction to the medical world
+                            through the foundations of cellular
+                            physiology.
+                        </p>
+
+                        <p>
+                            Explore cell membranes, organelles,
+                            intracellular structures, blood,
+                            cell division and the relationship
+                            between cellular function and human health.
+                        </p>
+
+                        <p>
+                            Written for learners entering medical
+                            and health sciences, with a person
+                            at the heart of each chapter.
+                        </p>
+
+                        <div class="lab">
+
+                            <span class="eyebrow">
+                                Beyond the Pages
+                            </span>
+
+                            <h3>Interactive Learning Lab</h3>
+
+                            <p>
+                                Continue beyond the textbook through
+                                interactive activities, clinical
+                                scenarios, scientific exploration
+                                and reflective questions.
+                            </p>
+
+                            <a class="button"
+                               href="book-one-digital-lab.html">
+
+                                Enter Book I Learning Lab →
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- PHYSIOLOGY ROADMAP -->
+
+                <h3>The Physiology Series</h3>
+
+                <p class="muted">
+                    From the smallest cellular structures to
+                    the integrated human organism.
+                </p>
+
+                <div class="grid" id="physiology-roadmap"></div>
+
+                <!-- OTHER MEDICAL DISCIPLINES -->
+
+                <div style="margin-top: 65px;">
+
+                    <span class="eyebrow">
+                        The Wider Collection
+                    </span>
+
+                    <h2>Many disciplines. One human being.</h2>
+
+                    <p class="lead">
+                        Our long-term educational roadmap brings
+                        together the foundational medical sciences,
+                        clinical reasoning and the human dimensions
+                        of healthcare.
+                    </p>
+
+                    <p class="status">
+                        Future volumes and book titles are provisional.
+                        Dedicated learning labs will become available
+                        as each book is developed.
+                    </p>
+
+                    <div id="discipline-library"></div>
 
                 </div>
 
-                <div>
+            </div>
 
-                    <span class="eyebrow">
-                        Where It All Begins
-                    </span>
+        </section>
 
-                    <h2>
-                        The smallest foundations of human life.
-                    </h2>
+        <!-- =========================================
+             CONFERENCE
+        ========================================== -->
 
-                    <p class="lead">
-                        Physiology Edition — Book I:
-                        Cellular Systems and the Human Within.
-                    </p>
+        <section id="events" class="dark">
 
-                    <p>
-                        Explore the cell membrane, organelles,
-                        intracellular membrane systems, blood
-                        and cell division through scientific
-                        explanations, clinical connections
-                        and human stories.
-                    </p>
+            <div class="wrap">
 
-                    <p>
-                        Designed for learners beginning their
-                        journey into medical science, this book
-                        encourages students to understand not
-                        only the mechanisms of the human body,
-                        but also the person living within it.
-                    </p>
+                <span class="eyebrow">
+                    03 / Our Inaugural Community Conference
+                </span>
 
-                    <a href="book-one-digital-lab.html" class="button">
-                        Explore the Companion Digital Lab
+                <div class="split">
+
+                    <div>
+
+                        <h2>For the Human Within</h2>
+
+                        <p class="lead">
+                            Bridging Healthcare and Humanity
+                        </p>
+
+                        <p>
+                            What could change if healthcare professionals,
+                            students, researchers, educators and communities
+                            came together to listen, share experiences and
+                            work towards fairer access to care?
+                        </p>
+
+                        <p>
+                            This gathering is an invitation to move
+                            beyond conversation and towards cooperation.
+                            It brings together people who believe that
+                            healthcare is not simply about treating illness,
+                            but also about understanding the circumstances
+                            in which people live.
+                        </p>
+
+                        <p>
+                            You do not need a medical qualification
+                            to belong in this conversation.
+                        </p>
+
+                        <div class="event-meta">
+
+                            <div class="event-date">
+
+                                <span class="small">
+                                    Sunday
+                                </span>
+
+                                <strong>20 December 2026</strong>
+
+                                11:30 am – 4:00 pm AEDT
+
+                            </div>
+
+                            <div class="event-date">
+
+                                <span class="small">
+                                    Saturday
+                                </span>
+
+                                <strong>30 January 2027</strong>
+
+                                11:30 am – 4:00 pm AEDT
+
+                            </div>
+
+                        </div>
+
+                        <p>
+
+                            <strong>Notting Hill Community Hall</strong><br>
+
+                            386 Ferntree Gully Road<br>
+
+                            Notting Hill, Victoria 3168<br>
+
+                            Australia
+
+                        </p>
+
+                        <p class="small">
+                            Hosted by Before the Stethoscope —
+                            For the Human Within
+                        </p>
+
+                        <div class="actions">
+
+                            <a class="button"
+                               href="https://events.humanitix.com/for-the-human-within-bridging-healthcare-and-humanity"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Register on Humanitix ↗
+
+                            </a>
+
+                        </div>
+
+                        <p class="small" style="margin-top: 18px;">
+
+                            Please refer to Humanitix for current
+                            ticket options, confirmed session times
+                            and booking conditions.
+
+                            The detailed programme and speaker
+                            announcements are forthcoming.
+
+                        </p>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <span class="eyebrow">
+                            The Conference Experience
+                        </span>
+
+                        <h3>A gathering with purpose.</h3>
+
+                        <ul class="event-list">
+
+                            <li>
+
+                                <strong>Meaningful Conversations</strong><br>
+
+                                Explore healthcare inequalities,
+                                social barriers and the experiences
+                                of individuals within healthcare systems.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Voices Across Disciplines</strong><br>
+
+                                Hear perspectives from invited speakers
+                                and community contributors.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Collaborative Activities</strong><br>
+
+                                Participate in shared discussions,
+                                interactive activities and
+                                collective problem-solving.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Book Launch</strong><br>
+
+                                Discover the philosophy behind
+                                the Before the Stethoscope
+                                physiology series.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Human Connections</strong><br>
+
+                                Meet people from different backgrounds
+                                and disciplines over light refreshments.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Looking Forward</strong><br>
+
+                                Explore opportunities for future
+                                community initiatives and collaboration.
+
+                            </li>
+
+                        </ul>
+
+                        <hr style="border: 0; border-top: 1px solid #d1d9cd;">
+
+                        <h3 style="margin-top: 25px;">
+                            Who is welcome?
+                        </h3>
+
+                        <p>
+                            Healthcare professionals, nurses,
+                            pharmacists, researchers, students,
+                            educators, patients, carers,
+                            community organisations, local
+                            businesses and members of the public.
+                        </p>
+
+                        <p>
+                            <strong>
+                                No medical background is required.
+                            </strong>
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             COMMUNITY
+        ========================================== -->
+
+        <section id="community">
+
+            <div class="wrap">
+
+                <span class="eyebrow">
+                    04 / A Community in the Making
+                </span>
+
+                <h2>There is room for your perspective.</h2>
+
+                <p class="lead">
+                    Before the Stethoscope is growing beyond
+                    its books. We hope to create opportunities
+                    for people to learn from one another,
+                    ask meaningful questions and contribute
+                    towards a more compassionate society.
+                </p>
+
+                <div class="grid">
+
+                    <article class="panel">
+
+                        <h3>Students & Educators</h3>
+
+                        <p>
+                            Help shape learning environments
+                            that value curiosity, competence,
+                            individual growth and the courage
+                            to ask questions.
+                        </p>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <h3>Healthcare & Research</h3>
+
+                        <p>
+                            Share evidence, professional experience
+                            and questions that can help improve
+                            healthcare education and the
+                            experiences of those receiving care.
+                        </p>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <h3>Our Wider Community</h3>
+
+                        <p>
+                            Bring lived experience, local knowledge
+                            and ideas. A professional title
+                            is not a requirement for being heard.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="actions" style="margin-top: 30px;">
+
+                    <a class="button"
+                       href="mailto:beforethestethoscope@gmail.com">
+
+                        Start a Conversation
+
+                    </a>
+
+                    <a class="button outline"
+                       href="https://events.humanitix.com/for-the-human-within-bridging-healthcare-and-humanity">
+
+                        Attend Our Gathering
+
                     </a>
 
                 </div>
@@ -1244,329 +1223,69 @@
 
         </section>
 
-        <!-- =====================================
-             LEARNING APPROACH
-        ====================================== -->
+        <!-- =========================================
+             FOUNDER
+        ========================================== -->
 
-        <section>
+        <section id="founder" class="sage">
 
-            <div class="container">
+            <div class="wrap split">
 
-                <div class="centred">
-
-                    <span class="eyebrow">
-                        A Different Way to Learn
-                    </span>
-
-                    <h2>Learn the science. Keep the person.</h2>
-
-                    <p class="lead">
-                        Connecting scientific understanding
-                        with clinical reasoning, curiosity
-                        and the lived experiences of people.
-                    </p>
-
-                </div>
-
-                <div class="learning-path">
-
-                    <div class="learning-step">
-                        <span>01</span>
-                        <strong>Meet the Person</strong>
-                    </div>
-
-                    <div class="learning-step">
-                        <span>02</span>
-                        <strong>Explore the Science</strong>
-                    </div>
-
-                    <div class="learning-step">
-                        <span>03</span>
-                        <strong>Draw the Mechanism</strong>
-                    </div>
-
-                    <div class="learning-step">
-                        <span>04</span>
-                        <strong>Connect the Systems</strong>
-                    </div>
-
-                    <div class="learning-step">
-                        <span>05</span>
-                        <strong>Return to the Person</strong>
-                    </div>
-
-                    <div class="learning-step">
-                        <span>06</span>
-                        <strong>Reflect and Question</strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             EVENTS
-        ====================================== -->
-
-        <section id="events" class="events-section">
-
-            <div class="container">
-
-                <span class="eyebrow">
-                    Community Events &amp; Conferences
-                </span>
-
-                <h2>Conversations that matter.</h2>
-
-                <p class="lead">
-                    Bringing together students, healthcare
-                    professionals, educators, researchers
-                    and community members to ask difficult
-                    questions and explore meaningful solutions.
-                </p>
-
-                <article class="event-card">
-
-                    <div>
-
-                        <span class="event-status">
-                            In Development
-                        </span>
-
-                        <h3>
-                            Bridging Medicine and Humanity
-                        </h3>
-
-                        <p>
-                            A community gathering exploring
-                            healthcare trust, patient experiences,
-                            compassionate practice and the
-                            barriers that prevent people from
-                            receiving the care they deserve.
-                        </p>
-
-                        <p>
-                            You do not need to be a medical
-                            professional or an experienced
-                            public speaker to contribute.
-                            Your experiences and ideas matter.
-                        </p>
-
-                        <!-- Replace #contact with your Humanitix URL
-                             when registration becomes available. -->
-
-                        <div class="button-group">
-
-                            <a href="#contact" class="button">
-                                Express Your Interest
-                            </a>
-
-                            <a href="#contact"
-                               class="button button-outline">
-                                Present an Idea
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="event-details">
-
-                        <span class="eyebrow">Event Information</span>
-
-                        <p>
-                            <strong>Location</strong><br>
-                            Melbourne, Australia
-                        </p>
-
-                        <p>
-                            <strong>Date</strong><br>
-                            To be announced
-                        </p>
-
-                        <p>
-                            <strong>Format</strong><br>
-                            Short presentations, community
-                            discussions and collaborative
-                            problem-solving.
-                        </p>
-
-                        <p>
-                            <strong>Who can attend?</strong><br>
-                            Students, professionals, patients,
-                            carers and community members.
-                        </p>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             COMMUNITY
-        ====================================== -->
-
-        <section id="community">
-
-            <div class="container">
-
-                <div class="centred">
+                <div>
 
                     <span class="eyebrow">
-                        A Community for Everyone
+                        05 / From the Founder
                     </span>
 
-                    <h2>
-                        You do not need a stethoscope to care.
-                    </h2>
+                    <h2>Why we began.</h2>
 
-                    <p class="lead">
-                        Before the Stethoscope is a space
-                        for people who believe that kindness,
-                        knowledge and meaningful conversations
-                        can contribute to a better society.
+                    <p>
+                        Before the Stethoscope grew from a question
+                        about how we teach healthcare:
+                        can we develop a deep understanding
+                        of the human body without losing sight
+                        of the person who lives within it?
                     </p>
 
-                </div>
+                    <p>
+                        What began with a book series is becoming
+                        a space for education, dialogue
+                        and shared responsibility.
+                    </p>
 
-                <div class="three-columns">
+                    <p>
+                        I hope that, through our books and
+                        conversations, we can encourage people
+                        to remain curious about science,
+                        thoughtful about the world and
+                        compassionate towards one another.
+                    </p>
 
-                    <article class="information-card">
+                    <p>
 
-                        <h3>Learn With Us</h3>
+                        <strong>Isha Tiwari</strong><br>
 
-                        <p>
-                            For students, educators and curious
-                            minds who want to understand the
-                            science of human life.
-                        </p>
+                        Founder & Author<br>
 
-                        <a href="digital-lab.html">
-                            Explore Digital Learning &rarr;
-                        </a>
+                        Before the Stethoscope
 
-                    </article>
+                    </p>
 
-                    <article class="information-card">
+                    <a class="button outline" href="author.html">
 
-                        <h3>Share Your Perspective</h3>
+                        Read the Founder's Letter
 
-                        <p>
-                            For patients, carers and community
-                            members who wish to share their
-                            experiences, concerns or ideas
-                            in a respectful environment.
-                        </p>
-
-                        <a href="#contact">
-                            Start a Conversation &rarr;
-                        </a>
-
-                    </article>
-
-                    <article class="information-card">
-
-                        <h3>Build With Us</h3>
-
-                        <p>
-                            For healthcare professionals,
-                            researchers, organisations and
-                            individuals interested in
-                            creating meaningful change.
-                        </p>
-
-                        <a href="#contact">
-                            Explore Collaboration &rarr;
-                        </a>
-
-                    </article>
+                    </a>
 
                 </div>
 
-            </div>
+                <blockquote class="quote">
 
-        </section>
+                    The value of a human life is not determined
+                    by a qualification, a diagnosis or the
+                    circumstances into which someone was born.
 
-        <!-- =====================================
-             FOUNDER'S MESSAGE
-        ====================================== -->
-
-        <section class="soft-section">
-
-            <div class="container founder-note">
-
-                <span class="eyebrow">
-                    A Letter from the Founder
-                </span>
-
-                <h2>For the Human Within.</h2>
-
-                <p>
-                    Before the Stethoscope began with a simple
-                    intention: to make a difference in
-                    healthcare education.
-                </p>
-
-                <p>
-                    What began as a series of books exploring
-                    the human body has grown into a broader
-                    vision — one that brings education,
-                    healthcare and communities together.
-                </p>
-
-                <blockquote>
-                    I hope we can build a world where knowledge
-                    is not a privilege, kindness is not an
-                    exception, and the value of a human life
-                    is never forgotten.
                 </blockquote>
-
-                <div class="signature">
-                    Isha Tiwari
-                </div>
-
-                <p>Founder &amp; Author</p>
-
-                <a href="author.html" class="button button-outline">
-                    Read the Founder's Letter
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             CONTACT
-        ====================================== -->
-
-        <section id="contact" class="contact-section">
-
-            <div class="container">
-
-                <span class="eyebrow">Get Involved</span>
-
-                <h2>Change begins with a conversation.</h2>
-
-                <p class="lead">
-                    Whether you have an idea, a question,
-                    a personal experience or an interest
-                    in collaborating, we would love
-                    to hear from you.
-                </p>
-
-                <!-- Replace this with your official email. -->
-
-                <a
-                    href="mailto:beforethestethoscope@gmail.com"
-                    class="button"
-                >
-                    Get in Touch
-                </a>
 
             </div>
 
@@ -1574,79 +1293,52 @@
 
     </main>
 
-    <!-- =====================================
+    <!-- =========================================
          FOOTER
-    ====================================== -->
+    ========================================== -->
 
     <footer>
 
-        <div class="container">
+        <div class="wrap footer-layout">
 
-            <div class="footer-layout">
+            <div>
 
-                <div class="footer-brand">
+                <strong>Before the Stethoscope</strong><br>
 
-                    <img
-                        src="images/before-the-stethoscope-transparent.png"
-                        alt="Before the Stethoscope"
-                    >
+                For the Human Within<br>
 
-                    <h3>Before the Stethoscope</h3>
+                Melbourne, Australia<br>
 
-                    <p>
-                        For the Human Within.
-                    </p>
-
-                    <p>
-                        An educational and community initiative
-                        connecting science, compassion and
-                        the value of human life.
-                    </p>
-
-                    <p>Melbourne, Australia</p>
-
-                </div>
-
-                <div>
-
-                    <h3>Explore</h3>
-
-                    <a href="#mission">Our Mission</a>
-                    <a href="#books">The Library</a>
-                    <a href="digital-lab.html">Digital Labs</a>
-                    <a href="author.html">Our Founder</a>
-
-                </div>
-
-                <div>
-
-                    <h3>Get Involved</h3>
-
-                    <a href="#events">Community Events</a>
-                    <a href="#community">Join the Community</a>
-                    <a href="#contact">Collaborate With Us</a>
-                    <a href="#contact">Contact</a>
-
-                </div>
+                <small>
+                    © 2026 Before the Stethoscope.
+                </small>
 
             </div>
 
-            <div class="footer-bottom">
+            <div>
 
-                <p>
-                    &copy; <span id="year">2026</span>
-                    Before the Stethoscope.
-                    All rights reserved.
-                </p>
+                <a href="#philosophy">Our Philosophy</a>
+                &nbsp; · &nbsp;
 
-                <p>
-                    Educational and community resources.
-                    Not a substitute for individual medical advice.
-                </p>
+                <a href="#books">Books & Learning</a>
+                &nbsp; · &nbsp;
 
-                <p>
-                    Learn the science. Keep the person.
-                </p>
+                <a href="#events">Events</a>
+
+                <br>
+
+                <a href="mailto:beforethestethoscope@gmail.com">
+
+                    beforethestethoscope@gmail.com
+
+                </a>
+
+                <br>
+
+                <small>
+                    Educational resources only.
+                    Not individual medical advice.
+                </small>
 
             </div>
 
@@ -1654,32 +1346,65 @@
 
     </footer>
 
-    <!-- =====================================
-         INTERACTIVE BOOK LIBRARY
-    ====================================== -->
+    <!-- =========================================
+         LIBRARY AND INDIVIDUAL LAB SYSTEM
+
+         Each book has its own dedicated lab URL.
+         Set available to true when the lab is ready.
+    ========================================== -->
 
     <script>
 
-        const logoPath =
-            "images/before-the-stethoscope-transparent.png";
-
-        const editions = [
+        const physiologyVolumes = [
 
             {
-                title: "Physiology",
-                colour: "#67418c",
-                volumes: [
-                    "Cellular Systems and the Human Within",
-                    "Tissues",
-                    "Organs",
-                    "Organ Systems",
-                    "The Organism"
-                ]
+                volume: 2,
+                title: "Tissues",
+                description:
+                    "Explore how specialised cells work together to form epithelial, connective, muscular and nervous tissues.",
+                lab: "physiology-volume-2-book-1-lab.html",
+                available: false
             },
 
             {
-                title: "Biochemistry",
-                colour: "#95703e",
+                volume: 3,
+                title: "Organs",
+                description:
+                    "Understand individual organs through their structures, physiological functions and human stories.",
+                lab: "physiology-volume-3-book-1-lab.html",
+                available: false
+            },
+
+            {
+                volume: 4,
+                title: "Organ Systems",
+                description:
+                    "Investigate the communication and coordination that sustain the major systems of the human body.",
+                lab: "physiology-volume-4-book-1-lab.html",
+                available: false
+            },
+
+            {
+                volume: 5,
+                title: "The Organism",
+                description:
+                    "Bring together the principles of physiology to understand the integrated human being.",
+                lab: "physiology-volume-5-book-1-lab.html",
+                available: false
+            }
+
+        ];
+
+
+        /* =========================================
+           WIDER EDUCATIONAL COLLECTION
+        ========================================= */
+
+        const disciplines = [
+
+            {
+                name: "Biochemistry",
+                slug: "biochemistry",
                 volumes: [
                     "Molecules of Life",
                     "Enzymes and Biochemical Reactions",
@@ -1690,8 +1415,8 @@
             },
 
             {
-                title: "Anatomy",
-                colour: "#9a6275",
+                name: "Anatomy",
+                slug: "anatomy",
                 volumes: [
                     "Foundations of Human Structure",
                     "Limbs and Movement",
@@ -1702,8 +1427,8 @@
             },
 
             {
-                title: "Histology",
-                colour: "#526f91",
+                name: "Histology",
+                slug: "histology",
                 volumes: [
                     "Cells Under the Microscope",
                     "Epithelial and Connective Tissues",
@@ -1714,8 +1439,8 @@
             },
 
             {
-                title: "Genetics",
-                colour: "#82649c",
+                name: "Genetics",
+                slug: "genetics",
                 volumes: [
                     "DNA and Chromosomes",
                     "Inheritance",
@@ -1726,8 +1451,8 @@
             },
 
             {
-                title: "Immunology",
-                colour: "#62784f",
+                name: "Immunology",
+                slug: "immunology",
                 volumes: [
                     "Foundations of Immunity",
                     "Innate Immunity",
@@ -1738,8 +1463,8 @@
             },
 
             {
-                title: "Microbiology",
-                colour: "#417b78",
+                name: "Microbiology",
+                slug: "microbiology",
                 volumes: [
                     "Microbial Foundations",
                     "Bacteria",
@@ -1750,8 +1475,8 @@
             },
 
             {
-                title: "Pharmacology",
-                colour: "#a36a4e",
+                name: "Pharmacology",
+                slug: "pharmacology",
                 volumes: [
                     "Foundations of Drug Action",
                     "Pharmacokinetics",
@@ -1762,8 +1487,8 @@
             },
 
             {
-                title: "Pathology",
-                colour: "#954d5b",
+                name: "Pathology",
+                slug: "pathology",
                 volumes: [
                     "Cellular Injury",
                     "Inflammation and Repair",
@@ -1774,8 +1499,8 @@
             },
 
             {
-                title: "Neuroscience",
-                colour: "#565581",
+                name: "Neuroscience",
+                slug: "neuroscience",
                 volumes: [
                     "Neural Cells",
                     "Neural Signalling",
@@ -1786,8 +1511,8 @@
             },
 
             {
-                title: "Clinical Thinking",
-                colour: "#527684",
+                name: "Clinical Thinking",
+                slug: "clinical-thinking",
                 volumes: [
                     "Clinical Foundations",
                     "History and Examination",
@@ -1798,8 +1523,8 @@
             },
 
             {
-                title: "Communication & Care",
-                colour: "#89647d",
+                name: "Communication & Care",
+                slug: "communication-care",
                 volumes: [
                     "Listening and Empathy",
                     "Patient Conversations",
@@ -1811,101 +1536,150 @@
 
         ];
 
-        const romanNumerals = [
-            "I", "II", "III", "IV", "V"
-        ];
 
-        const bookshelf = document.getElementById("bookshelf");
+        /* =========================================
+           INDIVIDUAL LEARNING LAB COMPONENT
+        ========================================= */
 
-        editions.forEach((edition, index) => {
+        function createLab(labURL, available) {
 
-            const details = document.createElement("details");
+            if (available) {
 
-            details.className = "edition";
+                return `
+                    <div class="lab">
 
-            details.style.setProperty(
-                "--book-colour",
-                edition.colour
-            );
+                        <div class="lab-name">
+                            Beyond the Pages
+                        </div>
 
-            const summary = document.createElement("summary");
+                        <p class="status">
+                            Interactive Learning Lab
+                        </p>
 
-            const cover = document.createElement("span");
+                        <a class="button" href="${labURL}">
+                            Enter Learning Lab →
+                        </a>
 
-            cover.className = "book-cover";
+                    </div>
+                `;
 
-            const series = document.createElement("span");
+            }
 
-            series.className = "book-series";
+            return `
+                <div class="lab" data-future-lab="${labURL}">
 
-            series.textContent =
-                "Before the Stethoscope · Edition " +
-                String(index + 1).padStart(2, "0");
+                    <div class="lab-name">
+                        Beyond the Pages
+                    </div>
 
-            const emblem = document.createElement("span");
+                    <p class="status">
+                        Dedicated Interactive Learning Lab
+                    </p>
 
-            emblem.className = "book-emblem";
+                    <span class="coming-soon">
+                        In Development
+                    </span>
 
-            const logo = document.createElement("img");
+                </div>
+            `;
 
-            logo.src = logoPath;
-            logo.alt = "";
-            logo.loading = "lazy";
+        }
 
-            emblem.appendChild(logo);
 
-            const title = document.createElement("span");
+        /* =========================================
+           GENERATE PHYSIOLOGY VOLUMES
+        ========================================= */
 
-            title.className = "book-title";
-            title.textContent = edition.title;
+        const physiologyContainer =
+            document.getElementById("physiology-roadmap");
 
-            const bottom = document.createElement("span");
+        physiologyVolumes.forEach(book => {
 
-            bottom.className = "book-bottom";
-            bottom.textContent = "Explore Five Volumes";
+            const card = document.createElement("article");
 
-            cover.append(series, emblem, title, bottom);
+            card.className = "panel volume-card";
 
-            summary.appendChild(cover);
+            card.innerHTML = `
 
-            const volumes = document.createElement("ol");
+                <span class="volume-number">
+                    Volume ${book.volume} · Planned
+                </span>
 
-            volumes.className = "volume-list";
-            volumes.style.listStyle = "none";
+                <h3>${book.title}</h3>
 
-            edition.volumes.forEach((volume, volumeIndex) => {
+                <p>${book.description}</p>
 
-                const item = document.createElement("li");
+                <p class="status">
+                    Individual book titles to be confirmed.
+                </p>
 
-                const volumeTitle = document.createElement("strong");
+                ${createLab(book.lab, book.available)}
 
-                volumeTitle.textContent =
-                    "Book " +
-                    romanNumerals[volumeIndex] +
-                    " — " +
-                    volume;
+            `;
 
-                const status = document.createElement("small");
-
-                status.textContent =
-                    index === 0 && volumeIndex === 0
-                        ? "Featured manuscript"
-                        : "Planned volume";
-
-                item.append(volumeTitle, status);
-
-                volumes.appendChild(item);
-
-            });
-
-            details.append(summary, volumes);
-
-            bookshelf.appendChild(details);
+            physiologyContainer.appendChild(card);
 
         });
 
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+
+        /* =========================================
+           GENERATE THE WIDER COLLECTION
+        ========================================= */
+
+        const library =
+            document.getElementById("discipline-library");
+
+        disciplines.forEach(discipline => {
+
+            const details = document.createElement("details");
+
+            const summary = document.createElement("summary");
+
+            summary.textContent =
+                discipline.name + " · 5 Planned Volumes";
+
+            details.appendChild(summary);
+
+            const grid = document.createElement("div");
+
+            grid.className = "grid";
+
+            discipline.volumes.forEach((title, index) => {
+
+                const volumeNumber = index + 1;
+
+                const labURL =
+                    `${discipline.slug}-volume-${volumeNumber}-book-1-lab.html`;
+
+                const card = document.createElement("article");
+
+                card.className = "panel volume-card";
+
+                card.innerHTML = `
+
+                    <span class="volume-number">
+                        Volume ${volumeNumber}
+                    </span>
+
+                    <h3>${title}</h3>
+
+                    <p class="status">
+                        Planned Educational Volume
+                    </p>
+
+                    ${createLab(labURL, false)}
+
+                `;
+
+                grid.appendChild(card);
+
+            });
+
+            details.appendChild(grid);
+
+            library.appendChild(details);
+
+        });
 
     </script>
 
