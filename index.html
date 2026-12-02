@@ -3,22 +3,27 @@
 <html lang="en-AU">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
           content="Before the Stethoscope — connecting medical science, human dignity, education and community.">
 
-    <meta name="theme-color" content="#29483e">
+    <meta name="theme-color" content="#51247b">
 
     <title>Before the Stethoscope | For the Human Within</title>
 
-    <link rel="icon" href="images/before-the-stethoscope-transparent.png">
+    <link rel="icon"
+          href="images/before-the-stethoscope-transparent.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
     <script defer src="analytics.js"></script>
@@ -26,18 +31,22 @@
     <style>
 
         /* =========================================
-           DESIGN SYSTEM
+           01. DESIGN SYSTEM
         ========================================= */
 
         :root {
-            --ink: #233c34;
-            --muted: #50645b;
-            --paper: #faf7f0;
-            --sage: #e5ebe1;
-            --forest: #29483e;
-            --accent: #795b43;
-            --line: #d1d9cd;
-            --white: #fffdf8;
+            --plum: #291538;
+            --purple: #51247b;
+            --violet: #74479a;
+            --lavender: #e8d9f4;
+            --light-lavender: #f1eaf8;
+            --paper: #fcf9f7;
+            --white: #fffdfc;
+            --ink: #30213e;
+            --muted: #65586e;
+            --gold: #b88b68;
+            --line: #e3d9eb;
+            --shadow: 0 15px 45px rgba(81, 36, 123, 0.08);
         }
 
         * {
@@ -46,75 +55,81 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 100px;
+            scroll-padding-top: 110px;
         }
 
         body {
             margin: 0;
             background: var(--paper);
             color: var(--ink);
-            font-family: 'DM Sans', Arial, sans-serif;
+            font-family: 'Manrope', Arial, sans-serif;
             font-size: 16px;
-            line-height: 1.75;
+            line-height: 1.8;
         }
 
         h1, h2, h3, h4 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-weight: 600;
-            line-height: 1.1;
-            margin: 0 0 20px;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 500;
+            line-height: 1.15;
+            margin: 0 0 22px;
         }
 
         h1 {
-            font-size: clamp(3.5rem, 7.5vw, 7.5rem);
-            letter-spacing: -0.045em;
+            font-size: clamp(3.2rem, 5.8vw, 6rem);
+            letter-spacing: -0.055em;
         }
 
         h2 {
-            font-size: clamp(2.5rem, 5vw, 4.3rem);
-            letter-spacing: -0.03em;
+            font-size: clamp(2.5rem, 4.5vw, 4.1rem);
+            letter-spacing: -0.035em;
         }
 
         h3 {
-            font-size: 2rem;
+            font-size: 1.8rem;
         }
 
         p {
-            margin: 0 0 1.2em;
+            margin: 0 0 20px;
         }
 
         a {
             color: inherit;
         }
 
+        img {
+            max-width: 100%;
+        }
+
         a:focus-visible,
+        button:focus-visible,
         summary:focus-visible {
-            outline: 3px solid #a17b47;
+            outline: 3px solid var(--violet);
             outline-offset: 5px;
         }
 
         .wrap {
-            width: min(1180px, 90%);
+            width: min(1240px, 90%);
             margin: auto;
         }
 
         section {
-            padding: 90px 0;
+            padding: 100px 0;
         }
 
         .eyebrow {
             display: block;
-            color: var(--accent);
+            color: var(--violet);
             font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
+            font-weight: 800;
+            letter-spacing: 0.17em;
             text-transform: uppercase;
             margin-bottom: 20px;
         }
 
         .lead {
-            font-size: 1.18rem;
+            font-size: 1.15rem;
             max-width: 760px;
+            line-height: 1.9;
         }
 
         .muted {
@@ -122,130 +137,87 @@
         }
 
         .small {
-            font-size: 0.82rem;
+            font-size: 0.83rem;
         }
 
-        .sage {
-            background: var(--sage);
+        .italic {
+            font-style: italic;
+            color: var(--violet);
+        }
+
+        .lavender-section {
+            background: var(--light-lavender);
         }
 
         .split {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 65px;
+            grid-template-columns: 1.1fr 1fr;
             align-items: center;
+            gap: 65px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
         }
 
         .panel {
-            border: 1px solid var(--line);
             background: var(--white);
-            border-radius: 10px;
-            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(81, 36, 123, 0.12);
         }
 
         .actions {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
+            flex-wrap: wrap;
+            gap: 14px;
         }
 
         .button {
-            display: inline-block;
-            background: var(--forest);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 26px;
+            background: var(--purple);
             color: white;
-            border: 1px solid var(--forest);
-            padding: 13px 23px;
-            border-radius: 5px;
+            border: 1px solid var(--purple);
+            border-radius: 50px;
             text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.2s ease;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: 0.25s ease;
         }
 
         .button:hover {
-            filter: brightness(1.15);
-            transform: translateY(-2px);
+            background: var(--plum);
+            border-color: var(--plum);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
         }
 
         .outline {
             background: transparent;
-            color: var(--forest);
+            color: var(--purple);
         }
 
-        .quote {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(2rem, 4vw, 3.4rem);
-            font-weight: 600;
-            line-height: 1.15;
-            border-left: 2px solid #91a28b;
-            padding-left: 25px;
-            margin: 0;
+        .outline:hover {
+            color: white;
         }
 
-        /* =========================================
-           NAVIGATION
-        ========================================= */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: #faf7f0f5;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 14px 0;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .brand img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
-
-        .brand small {
-            display: block;
-            color: var(--muted);
-            font-weight: 400;
-            margin-top: 4px;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        nav a {
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-            text-underline-offset: 5px;
+        .section-intro {
+            max-width: 800px;
+            margin-bottom: 45px;
         }
 
         .skip-link {
@@ -258,106 +230,550 @@
             top: 15px;
             background: white;
             padding: 12px;
-            z-index: 200;
+            z-index: 999;
         }
 
         /* =========================================
-           HERO
+           02. NAVIGATION
+        ========================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(252, 249, 247, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 15px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            display: block;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--purple);
+            line-height: 1.2;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 0.73rem;
+            color: var(--muted);
+            margin-top: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        nav a:not(.nav-contact)::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: var(--violet);
+            transition: width 0.25s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-contact {
+            background: var(--purple);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            color: var(--purple);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 9px 15px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           03. ANNOUNCEMENT BAR
+        ========================================= */
+
+        .announcement {
+            background: var(--plum);
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 0.78rem;
+            letter-spacing: 0.03em;
+        }
+
+        .announcement a {
+            color: #efd9f7;
+            font-weight: 700;
+            text-underline-offset: 4px;
+        }
+
+        .announcement-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #d8b9ee;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(216,185,238,0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(216,185,238,0);
+            }
+        }
+
+        /* =========================================
+           04. HERO SECTION
         ========================================= */
 
         .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0 115px;
             background:
                 radial-gradient(
-                    ellipse at 90% 25%,
-                    #cad9c5 0,
-                    transparent 42%
+                    ellipse at 85% 20%,
+                    #e1c9f3 0,
+                    transparent 45%
                 ),
                 radial-gradient(
-                    ellipse at 65% 80%,
-                    #e9d9c6 0,
+                    ellipse at 65% 90%,
+                    #f2dce7 0,
                     transparent 45%
                 ),
                 var(--paper);
         }
 
+        .hero .wrap {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 em {
+            display: block;
+            color: var(--violet);
+            font-weight: 400;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 1.12rem;
+            margin: 25px 0 35px;
+        }
+
+        .hero-note {
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
         .hero-art {
-            min-height: 350px;
+            position: relative;
+            min-height: 490px;
+            display: grid;
+            place-items: center;
+            isolation: isolate;
+        }
+
+        .logo-halo {
+            width: min(340px, 75%);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: rgba(255, 253, 252, 0.75);
+            box-shadow:
+                0 0 90px rgba(116, 71, 154, 0.12),
+                0 20px 50px rgba(81, 36, 123, 0.08);
+            border: 1px solid rgba(116, 71, 154, 0.15);
             display: grid;
             place-items: center;
             position: relative;
+            z-index: 2;
         }
 
-        .hero-art::before {
-            content: '';
-            position: absolute;
-            width: 83%;
-            aspect-ratio: 1;
-            border: 1px solid #879c8a;
-            border-radius: 50% 46% 49% 44%;
-            transform: rotate(-15deg);
-        }
-
-        .hero-art img {
-            width: 70%;
-            z-index: 1;
+        .hero-logo {
+            width: 88%;
+            height: 88%;
             object-fit: contain;
+            padding: 10px;
         }
 
-        .hero-art span {
+        .orbit {
             position: absolute;
-            bottom: 0;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.5rem;
+            width: 90%;
+            aspect-ratio: 1;
+            border: 1px solid rgba(116, 71, 154, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .orbit-one {
+            transform: rotate(-25deg) scaleY(0.8);
+        }
+
+        .orbit-two {
+            transform: rotate(35deg) scaleY(0.8);
+        }
+
+        .orbit-three {
+            width: 98%;
+            border-style: dashed;
+            opacity: 0.5;
+            animation: rotateOrbit 90s linear infinite;
+        }
+
+        @keyframes rotateOrbit {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .floating-card {
+            position: absolute;
+            z-index: 5;
+            background: rgba(255, 253, 252, 0.97);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 15px 20px;
+            box-shadow: 0 12px 40px rgba(81,36,123,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card strong {
+            display: block;
+            color: var(--purple);
+            font-size: 0.87rem;
+        }
+
+        .floating-card small {
+            color: var(--muted);
+            font-size: 0.68rem;
+        }
+
+        .floating-card .symbol {
+            display: inline-block;
+            font-size: 1.3rem;
+            color: var(--violet);
+            margin-right: 6px;
+        }
+
+        .float-one {
+            top: 8%;
+            right: 0;
+        }
+
+        .float-two {
+            top: 43%;
+            left: -3%;
+            animation-delay: -2s;
+        }
+
+        .float-three {
+            bottom: 8%;
+            right: 0;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hero-caption {
+            position: absolute;
+            bottom: -5px;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.3rem;
             font-style: italic;
+            color: var(--violet);
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--violet);
+            opacity: 0.22;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .particle-one {
+            top: 15%;
+            left: 5%;
+        }
+
+        .particle-two {
+            bottom: 12%;
+            left: 42%;
+            width: 13px;
+            height: 13px;
+            animation-delay: -3s;
+        }
+
+        .particle-three {
+            top: 18%;
+            right: 4%;
+            animation-delay: -5s;
         }
 
         .values-strip {
             border-block: 1px solid var(--line);
-            padding: 17px 20px;
-            text-align: center;
-            font-size: 0.85rem;
-            letter-spacing: 0.05em;
+            padding: 20px 0;
+            background: var(--white);
+        }
+
+        .values-inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        .values-inner span {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .values-inner span::before {
+            content: '✧';
+            color: var(--gold);
         }
 
         /* =========================================
-           BOOK COLLECTION
+           05. HUMANITY SECTION
+        ========================================= */
+
+        .humanity {
+            text-align: center;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .humanity h2 {
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+
+        .humanity .lead {
+            margin: 0 auto 25px;
+            color: var(--muted);
+        }
+
+        .humanity-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 30px auto;
+        }
+
+        .humanity-illustration {
+            width: min(600px, 100%);
+            margin: 0 auto 30px;
+        }
+
+        .humanity-illustration svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .humanity-message {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--violet);
+        }
+
+        /* =========================================
+           06. PHILOSOPHY
+        ========================================= */
+
+        .quote-card {
+            background:
+                radial-gradient(
+                    ellipse at top right,
+                    #79499e,
+                    transparent 65%
+                ),
+                var(--plum);
+            color: white;
+            border-radius: 24px;
+            padding: 55px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-mark {
+            font-family: Georgia, serif;
+            font-size: 6rem;
+            line-height: 0.8;
+            color: #d4b5e7;
+            opacity: 0.7;
+        }
+
+        .quote-card blockquote {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1.4;
+            margin: 15px 0 25px;
+        }
+
+        .quote-card small {
+            color: #e4c9f2;
+        }
+
+        .principle-number {
+            display: inline-grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--light-lavender);
+            color: var(--purple);
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        /* =========================================
+           07. BOOK COLLECTION
         ========================================= */
 
         .book-feature {
             display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 35px;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
             align-items: center;
-            margin: 35px 0 55px;
+            padding: 45px;
+            margin: 40px 0 65px;
         }
 
         .book-cover {
             aspect-ratio: 2 / 3;
-            background: #dfe8d9;
-            border: 1px solid #a8b8a5;
-            border-radius: 3px 12px 12px 3px;
-            box-shadow: 8px 10px 0 #c9d5c4;
-            padding: 24px;
+            background:
+                radial-gradient(
+                    ellipse at 80% 15%,
+                    #f8e8f5,
+                    transparent 50%
+                ),
+                #e4d1f0;
+            border: 1px solid #c3a7d6;
+            border-left: 9px solid #74479a;
+            border-radius: 4px 14px 14px 4px;
+            box-shadow: 10px 15px 0 #d6c2e5;
+            padding: 25px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .book-cover:hover {
+            transform: rotate(-2deg);
         }
 
         .book-cover img {
-            width: 95px;
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
             align-self: center;
         }
 
         .book-cover h3 {
-            font-size: 2rem;
+            font-size: 1.8rem;
+            color: var(--plum);
+            margin: 15px 0;
+        }
+
+        .book-cover small {
+            font-size: 0.75rem;
+            color: var(--purple);
+        }
+
+        .book-label {
+            display: inline-block;
+            color: var(--purple);
+            background: var(--light-lavender);
+            border-radius: 30px;
+            padding: 7px 14px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
         }
 
         .volume-number {
-            font-size: 0.75rem;
-            color: var(--accent);
+            font-size: 0.72rem;
+            color: var(--violet);
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            font-weight: 600;
+            letter-spacing: 0.1em;
+            font-weight: 800;
         }
 
         .status {
@@ -366,16 +782,28 @@
         }
 
         .lab {
-            display: block;
-            margin-top: 20px;
+            margin-top: 25px;
             border-top: 1px solid var(--line);
-            padding-top: 18px;
+            padding-top: 22px;
         }
 
         .lab-name {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--purple);
+            margin-bottom: 5px;
+        }
+
+        .lab-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--light-lavender);
+            color: var(--purple);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
         }
 
         .volume-card {
@@ -383,32 +811,46 @@
             flex-direction: column;
         }
 
+        .volume-card h3 {
+            margin-top: 18px;
+        }
+
         .volume-card .lab {
             margin-top: auto;
         }
 
-        .volume-card h3 {
-            margin-top: 15px;
-        }
-
         .coming-soon {
             display: inline-block;
-            font-size: 0.8rem;
             color: var(--muted);
+            background: var(--light-lavender);
             border: 1px solid var(--line);
-            border-radius: 4px;
-            padding: 8px 12px;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+
+        .discipline-library {
+            margin-top: 30px;
         }
 
         details {
-            border-bottom: 1px solid var(--line);
-            padding: 20px 0;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            margin-bottom: 14px;
+            padding: 22px 25px;
         }
 
         summary {
             cursor: pointer;
-            font-weight: 600;
-            font-size: 1.05rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        details[open] summary {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--line);
         }
 
         details .grid {
@@ -416,133 +858,511 @@
         }
 
         /* =========================================
-           CONFERENCE
+           08. CONFERENCE
         ========================================= */
 
-        .dark {
-            background: var(--forest);
-            color: var(--white);
+        .conference {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at 85% 0%,
+                    #64388a,
+                    transparent 60%
+                ),
+                var(--plum);
+            color: white;
         }
 
-        .dark .eyebrow {
-            color: #e1c9a6;
+        .conference .eyebrow {
+            color: #dfc0f0;
         }
 
-        .dark .button {
-            background: var(--white);
-            color: var(--forest);
+        .conference .lead {
+            color: #eadcf3;
         }
 
-        .dark .panel {
+        .conference .panel {
             color: var(--ink);
+            background: var(--white);
         }
 
-        .dark .panel .eyebrow {
-            color: var(--accent);
+        .conference .panel .eyebrow {
+            color: var(--violet);
+        }
+
+        .conference .button {
+            background: white;
+            color: var(--purple);
+            border-color: white;
+        }
+
+        .conference .button:hover {
+            background: var(--lavender);
+        }
+
+        .conference-subtitle {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #e2c7f0;
         }
 
         .event-meta {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin: 25px 0;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
         }
 
         .event-date {
-            border: 1px solid #779084;
-            padding: 20px;
-            border-radius: 7px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 15px;
+            padding: 22px;
         }
 
         .event-date strong {
             display: block;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.8rem;
-            margin-bottom: 5px;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 500;
+            margin: 8px 0;
+        }
+
+        .event-date span {
+            font-size: 0.78rem;
+            color: #eadcf3;
+        }
+
+        .event-location {
+            padding: 22px 0;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
         }
 
         .event-list {
-            padding-left: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
         .event-list li {
-            margin-bottom: 13px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .event-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .event-list strong {
+            display: block;
+            color: var(--purple);
+            margin-bottom: 5px;
+        }
+
+        .event-list p {
+            margin: 0;
+            font-size: 0.87rem;
+            color: var(--muted);
+        }
+
+        .event-symbol {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--light-lavender);
+            color: var(--purple);
+            display: grid;
+            place-items: center;
+            font-size: 1.1rem;
         }
 
         /* =========================================
-           FOOTER
+           09. COMMUNITY
+        ========================================= */
+
+        .community-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: var(--light-lavender);
+            color: var(--purple);
+            border-radius: 18px;
+            font-size: 1.7rem;
+            margin-bottom: 25px;
+        }
+
+        .community-card a {
+            color: var(--purple);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .community-card a:hover {
+            text-decoration: underline;
+        }
+
+        .community-invitation {
+            margin-top: 45px;
+            padding: 35px;
+            background: var(--light-lavender);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .community-invitation p {
+            margin: 0;
+        }
+
+        /* =========================================
+           10. FOUNDER
+        ========================================= */
+
+        .founder {
+            background:
+                radial-gradient(
+                    ellipse at 90% 30%,
+                    #e3cdef,
+                    transparent 50%
+                ),
+                var(--light-lavender);
+        }
+
+        .founder-letter {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 45px;
+            box-shadow: var(--shadow);
+        }
+
+        .signature {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--purple);
+            margin-bottom: 5px;
+        }
+
+        .founder-quote {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2rem, 3.5vw, 3.2rem);
+            line-height: 1.4;
+            font-weight: 400;
+            color: var(--purple);
+            padding-left: 30px;
+            border-left: 2px solid var(--gold);
+        }
+
+        /* =========================================
+           11. CONTACT INVITATION
+        ========================================= */
+
+        .contact-invitation {
+            text-align: center;
+            background: var(--white);
+        }
+
+        .contact-invitation .lead {
+            margin: 0 auto 30px;
+            color: var(--muted);
+        }
+
+        .contact-invitation .actions {
+            justify-content: center;
+        }
+
+        .contact-invitation img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
+
+        /* =========================================
+           12. FOOTER
         ========================================= */
 
         footer {
-            padding: 45px 0;
-            border-top: 1px solid var(--line);
+            background: var(--plum);
+            color: #eadcf3;
+            padding: 65px 0 25px;
         }
 
-        .footer-layout {
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand {
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 30px;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo {
+            width: 75px;
+            height: 75px;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 7px;
+            object-fit: contain;
+        }
+
+        .footer-brand strong {
+            display: block;
+            font-family: 'Fraunces', Georgia, serif;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        footer h4 {
+            font-family: 'Manrope', Arial, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
         }
 
         footer a {
             text-decoration: none;
+            font-size: 0.85rem;
+            overflow-wrap: anywhere;
         }
 
         footer a:hover {
+            color: white;
             text-decoration: underline;
         }
 
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 25px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.75rem;
+        }
+
         /* =========================================
-           RESPONSIVE DESIGN
+           13. FLOATING CONTACT BUTTON
         ========================================= */
 
-        @media (max-width: 760px) {
+        .floating-contact {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 90;
+            background: var(--purple);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 13px 20px;
+            text-decoration: none;
+            box-shadow: 0 8px 35px rgba(81,36,123,0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: 0.25s;
+        }
 
-            header {
-                position: static;
+        .floating-contact:hover {
+            background: var(--plum);
+            transform: translateY(-4px);
+        }
+
+        /* =========================================
+           14. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .menu-toggle {
+                display: block;
             }
 
             .nav {
-                flex-direction: column;
-                align-items: flex-start;
+                flex-wrap: wrap;
             }
 
             nav {
-                gap: 12px;
+                display: none;
+                width: 100%;
+                padding: 20px 0;
+                border-top: 1px solid var(--line);
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .split {
+                gap: 40px;
+            }
+
+            .hero-art {
+                min-height: 420px;
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                padding: 65px 0;
             }
 
             .split,
             .grid,
             .book-feature,
-            .event-meta {
+            .footer-grid {
                 grid-template-columns: 1fr;
                 gap: 25px;
             }
 
-            section {
-                padding: 55px 0;
-            }
-
             .hero-art {
-                min-height: 270px;
+                min-height: 390px;
             }
 
-            .hero-art img {
-                max-width: 200px;
+            .logo-halo {
+                width: min(260px, 70%);
             }
 
-            .hero-art::before {
-                max-width: 240px;
+            .orbit {
+                width: min(340px, 90%);
+            }
+
+            .floating-card {
+                padding: 10px 13px;
+            }
+
+            .floating-card strong {
+                font-size: 0.75rem;
+            }
+
+            .floating-card small {
+                font-size: 0.61rem;
+            }
+
+            .float-two {
+                left: 0;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .brand-name {
+                font-size: 1rem;
+            }
+
+            .book-feature {
+                padding: 25px;
             }
 
             .book-cover {
-                max-width: 220px;
+                width: min(250px, 90%);
+                margin: 10px auto 25px;
             }
 
-            h1 {
-                font-size: 3.5rem;
+            .quote-card,
+            .founder-letter {
+                padding: 30px;
             }
+
+            .panel {
+                padding: 25px;
+            }
+
+            .values-inner {
+                gap: 12px;
+            }
+
+            .floating-contact {
+                bottom: 15px;
+                right: 15px;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .brand small {
+                font-size: 0.65rem;
+            }
+
+            .brand {
+                gap: 7px;
+            }
+
+            .brand img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .event-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art {
+                min-height: 350px;
+            }
+
+            .floating-card small {
+                display: none;
+            }
+
+            .float-one {
+                top: 5%;
+            }
+
+            .float-three {
+                bottom: 12%;
+            }
+
+            .floating-contact {
+                padding: 10px 15px;
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -551,27 +1371,38 @@
                 scroll-behavior: auto;
             }
 
-            .button {
-                transition: none;
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
             }
 
-            .button:hover {
+            .panel:hover,
+            .button:hover,
+            .book-cover:hover,
+            .floating-contact:hover {
                 transform: none;
             }
+
         }
 
     </style>
+
 </head>
 
 <body>
 
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+        Skip to content
+    </a>
 
     <!-- =========================================
          NAVIGATION
-    ========================================== -->
+    ========================================= -->
 
     <header>
+
         <div class="wrap nav">
 
             <a class="brand" href="index.html">
@@ -579,76 +1410,209 @@
                 <img src="images/before-the-stethoscope-transparent.png"
                      alt="">
 
-                <span>
-                    Before the Stethoscope
-                    <small>For the Human Within</small>
-                </span>
+                <div>
+
+                    <span class="brand-name">
+                        Before the Stethoscope
+                    </span>
+
+                    <small>
+                        For the Human Within
+                    </small>
+
+                </div>
 
             </a>
 
-            <nav aria-label="Main navigation">
+            <button class="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-nav">
+
+                Menu ☰
+
+            </button>
+
+            <nav id="site-nav" aria-label="Main navigation">
 
                 <a href="#philosophy">Our Philosophy</a>
+
                 <a href="#books">Books & Learning</a>
+
                 <a href="#events">Events</a>
+
                 <a href="#community">Community</a>
-                <a href="author.html">Founder's message</a>
-                <a href="contact.html"> Contact us
+
+                <a href="author.html">Founder</a>
+
+                <a class="nav-contact" href="contact.html">
+                    Contact Us
+                </a>
 
             </nav>
 
         </div>
+
     </header>
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="announcement">
+
+        <span class="announcement-dot"></span>
+
+        Our inaugural Melbourne community conference —
+
+        <a href="#events">
+
+            For the Human Within · Discover the event ↗
+
+        </a>
+
+    </div>
 
     <main id="main">
 
         <!-- =========================================
              HERO
-        ========================================== -->
+        ========================================= -->
 
         <section class="hero">
+
+            <div class="particle particle-one"
+                 aria-hidden="true"></div>
+
+            <div class="particle particle-two"
+                 aria-hidden="true"></div>
+
+            <div class="particle particle-three"
+                 aria-hidden="true"></div>
 
             <div class="wrap split">
 
                 <div>
 
                     <span class="eyebrow">
-                        Independent Education & Community Initiative
-                        · Melbourne, Australia
+
+                        Education · Science · Humanity
+
                     </span>
 
                     <h1>
-                        Before the science,<br>
-                        there is a human being.
+
+                        Before the science,
+
+                        <em>
+                            there is a human being.
+                        </em>
+
                     </h1>
 
-                    <p class="lead">
-                        An invitation to learn the human body with
-                        scientific rigour, to care with curiosity
+                    <p class="hero-description">
+
+                        An invitation to understand the human body
+                        with scientific rigour, to care with curiosity
                         and compassion, and to build a world where
                         dignity is never conditional.
+
                     </p>
 
                     <div class="actions">
 
                         <a class="button" href="#books">
-                            Explore the Collection
+
+                            Explore the Collection →
+
                         </a>
 
                         <a class="button outline" href="#events">
+
                             Join Our Conference
+
                         </a>
 
                     </div>
 
+                    <p class="hero-note">
+
+                        An independent education and community initiative
+                        founded in Melbourne, Australia.
+
+                    </p>
+
                 </div>
+
+                <!-- LOGO AND FLOATING ELEMENTS -->
 
                 <div class="hero-art">
 
-                    <img src="images/before-the-stethoscope-transparent.png"
-                         alt="Before the Stethoscope emblem">
+                    <div class="orbit orbit-one"
+                         aria-hidden="true"></div>
 
-                    <span>For the Human Within</span>
+                    <div class="orbit orbit-two"
+                         aria-hidden="true"></div>
+
+                    <div class="orbit orbit-three"
+                         aria-hidden="true"></div>
+
+                    <div class="logo-halo">
+
+                        <img class="hero-logo"
+                             src="images/before-the-stethoscope-transparent.png"
+                             alt="Before the Stethoscope — For the Human Within">
+
+                    </div>
+
+                    <div class="floating-card float-one">
+
+                        <strong>
+
+                            <span class="symbol">♡</span>
+                            Compassion
+
+                        </strong>
+
+                        <small>
+                            Care begins with listening.
+                        </small>
+
+                    </div>
+
+                    <div class="floating-card float-two">
+
+                        <strong>
+
+                            <span class="symbol">✧</span>
+                            Curiosity
+
+                        </strong>
+
+                        <small>
+                            Understand before assuming.
+                        </small>
+
+                    </div>
+
+                    <div class="floating-card float-three">
+
+                        <strong>
+
+                            <span class="symbol">◎</span>
+                            Humanity
+
+                        </strong>
+
+                        <small>
+                            Every person matters.
+                        </small>
+
+                    </div>
+
+                    <div class="hero-caption">
+
+                        For the Human Within
+
+                    </div>
 
                 </div>
 
@@ -656,19 +1620,149 @@
 
         </section>
 
+        <!-- VALUES STRIP -->
+
         <div class="values-strip">
 
-            Science with Purpose
-            &nbsp; · &nbsp;
-            Education with Dignity
-            &nbsp; · &nbsp;
-            Community without Barriers
+            <div class="wrap values-inner">
+
+                <span>Science with Purpose</span>
+
+                <span>Education with Dignity</span>
+
+                <span>Care with Compassion</span>
+
+                <span>Community without Barriers</span>
+
+            </div>
 
         </div>
 
         <!-- =========================================
-             PHILOSOPHY
-        ========================================== -->
+             OUR SHARED HUMANITY
+        ========================================= -->
+
+        <section class="humanity">
+
+            <div class="wrap">
+
+                <span class="eyebrow">
+
+                    A place for every human
+
+                </span>
+
+                <!-- ORIGINAL ABSTRACT HUMAN LINE ART -->
+
+                <div class="humanity-illustration"
+                     aria-hidden="true">
+
+                    <svg viewBox="0 0 600 200"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <ellipse cx="150" cy="105"
+                                 rx="95" ry="65"
+                                 fill="#e4d2ef"
+                                 opacity=".6"/>
+
+                        <ellipse cx="300" cy="85"
+                                 rx="110" ry="65"
+                                 fill="#f0dce6"
+                                 opacity=".7"/>
+
+                        <ellipse cx="450" cy="110"
+                                 rx="100" ry="65"
+                                 fill="#dcd4f0"
+                                 opacity=".65"/>
+
+                        <g fill="none"
+                           stroke="#74479a"
+                           stroke-width="1.8"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+
+                            <circle cx="120" cy="65" r="24"/>
+
+                            <path d="M75 165 Q80 105 120 105 Q160 105 165 165"/>
+
+                            <circle cx="210" cy="48" r="27"/>
+
+                            <path d="M160 165 Q165 93 210 93 Q255 93 260 165"/>
+
+                            <circle cx="300" cy="75" r="22"/>
+
+                            <path d="M260 165 Q265 112 300 112 Q335 112 340 165"/>
+
+                            <circle cx="390" cy="48" r="27"/>
+
+                            <path d="M340 165 Q345 93 390 93 Q435 93 440 165"/>
+
+                            <circle cx="480" cy="65" r="24"/>
+
+                            <path d="M435 165 Q440 105 480 105 Q520 105 525 165"/>
+
+                            <path d="M75 165 Q300 190 525 165"
+                                  stroke="#b88b68"/>
+
+                        </g>
+
+                        <g fill="#b88b68" opacity=".65">
+
+                            <circle cx="55" cy="65" r="3"/>
+
+                            <circle cx="285" cy="20" r="3"/>
+
+                            <circle cx="540" cy="75" r="3"/>
+
+                        </g>
+
+                    </svg>
+
+                </div>
+
+                <h2>
+
+                    Different lives.<br>
+
+                    <em class="italic">
+                        One shared humanity.
+                    </em>
+
+                </h2>
+
+                <p class="lead">
+
+                    Behind every diagnosis is someone with a story.
+                    Behind every question is someone trying to understand.
+                    Behind every healthcare professional is a human being
+                    who is also learning, growing and navigating life.
+
+                </p>
+
+                <p class="lead">
+
+                    We come from different countries, cultures,
+                    communities and circumstances. Yet our need
+                    to be heard, understood and treated with dignity
+                    is something we share.
+
+                </p>
+
+                <div class="humanity-line"></div>
+
+                <p class="humanity-message">
+
+                    Under the same sky, we are part of one human family.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             OUR PHILOSOPHY
+        ========================================= -->
 
         <section id="philosophy">
 
@@ -679,96 +1773,131 @@
                     <div>
 
                         <span class="eyebrow">
+
                             01 / Our Philosophy
+
                         </span>
 
-                        <h2>The person before the system.</h2>
+                        <h2>
+
+                            The person before the system.
+
+                        </h2>
 
                         <p>
+
                             Before someone becomes a patient,
                             they have a life of their own.
                             Before someone becomes a healthcare
                             professional, they are a learner
                             with their own hopes, uncertainties
                             and experiences.
+
                         </p>
 
                         <p>
+
                             Medicine asks us to understand an
-                            extraordinary amount about the human
-                            body. Yet understanding the body
-                            should never mean forgetting the
-                            person who lives within it.
+                            extraordinary amount about the human body.
+                            Yet understanding the body should never
+                            mean forgetting the person who lives within it.
+
                         </p>
 
                         <p>
-                            Our approach respects scientific
-                            evidence, clinical responsibility
-                            and the safeguards that protect people,
-                            while encouraging thoughtful questions
-                            about how education and healthcare
-                            can better serve them.
+
+                            Our approach respects scientific evidence,
+                            clinical responsibility and the safeguards
+                            that protect people, while encouraging
+                            thoughtful questions about how education
+                            and healthcare can better serve them.
+
                         </p>
 
                         <p>
-                            We believe that curiosity is worth
-                            nurturing, that uncertainty is part
-                            of learning, and that compassion
-                            belongs alongside scientific competence.
+
+                            We believe curiosity is worth nurturing,
+                            uncertainty is part of learning, and
+                            compassion belongs alongside scientific
+                            competence.
+
                         </p>
 
                     </div>
 
-                    <blockquote class="quote">
+                    <div class="quote-card">
 
-                        Knowledge is a responsibility.
-                        Compassion is part of how we carry it.
+                        <div class="quote-mark"
+                             aria-hidden="true">
 
-                    </blockquote>
+                            “
+
+                        </div>
+
+                        <blockquote>
+
+                            Knowledge is a responsibility.
+                            Compassion is part of how we carry it.
+
+                        </blockquote>
+
+                        <small>
+
+                            The philosophy of Before the Stethoscope
+
+                        </small>
+
+                    </div>
 
                 </div>
 
-                <div class="grid" style="margin-top: 45px;">
+                <div class="grid" style="margin-top: 50px;">
 
                     <article class="panel">
 
-                        <span class="volume-number">01</span>
+                        <span class="principle-number">01</span>
 
                         <h3>Understand Deeply</h3>
 
                         <p>
-                            Learn mechanisms, ask why,
-                            connect evidence and recognise
-                            the limits of what we know.
+
+                            Learn mechanisms, ask why, connect
+                            evidence and recognise the limits
+                            of what we know.
+
                         </p>
 
                     </article>
 
                     <article class="panel">
 
-                        <span class="volume-number">02</span>
+                        <span class="principle-number">02</span>
 
                         <h3>See the Individual</h3>
 
                         <p>
+
                             Recognise the culture, circumstances,
                             hopes and choices that make each person
-                            more than a clinical presentation,
-                            diagnosis or academic grade.
+                            more than a diagnosis, clinical
+                            presentation or academic grade.
+
                         </p>
 
                     </article>
 
                     <article class="panel">
 
-                        <span class="volume-number">03</span>
+                        <span class="principle-number">03</span>
 
                         <h3>Improve Together</h3>
 
                         <p>
+
                             Listen across disciplines and communities,
                             question responsibly and turn shared
                             understanding into meaningful action.
+
                         </p>
 
                     </article>
@@ -780,102 +1909,149 @@
         </section>
 
         <!-- =========================================
-             BOOK COLLECTION
-        ========================================== -->
+             THE EDUCATIONAL COLLECTION
+        ========================================= -->
 
-        <section id="books" class="sage">
+        <section id="books" class="lavender-section">
 
             <div class="wrap">
 
-                <span class="eyebrow">
-                    02 / The Learning Collection
-                </span>
+                <div class="section-intro">
 
-                <h2>Learn the science. Keep the person.</h2>
+                    <span class="eyebrow">
 
-                <p class="lead">
+                        02 / The Learning Collection
 
-                    A growing collection of medical science books
-                    designed around human stories, foundational
-                    mechanisms and clinical connections.
+                    </span>
 
-                    Each individual book will be accompanied by
-                    its own interactive learning environment.
+                    <h2>
 
-                </p>
+                        Learn the science.<br>
 
-                <!-- FEATURED BOOK -->
+                        <em class="italic">Keep the person.</em>
+
+                    </h2>
+
+                    <p class="lead">
+
+                        A growing collection of medical science books
+                        designed around human stories, foundational
+                        mechanisms and clinical connections.
+
+                        Each book will be accompanied by its own
+                        dedicated interactive learning environment.
+
+                    </p>
+
+                </div>
+
+                <!-- FEATURED PHYSIOLOGY BOOK -->
 
                 <article class="panel book-feature">
 
                     <div class="book-cover">
 
                         <small>
+
                             Before the Stethoscope<br>
                             Physiology Series
+
                         </small>
 
                         <img src="images/before-the-stethoscope-transparent.png"
                              alt="">
 
                         <h3>
-                            Cellular Systems and the Human Within
+
+                            Cellular Systems
+                            and the Human Within
+
                         </h3>
 
                         <small>
-                            Isha Tiwari · Book I
+
+                            Isha Tiwari<br>
+                            Book I
+
                         </small>
 
                     </div>
 
                     <div>
 
+                        <span class="book-label">
+
+                            Featured Book
+
+                        </span>
+
                         <span class="eyebrow">
+
                             Physiology · Volume I · Book I
+
                         </span>
 
                         <h3>
+
                             Cellular Systems and the Human Within
+
                         </h3>
 
                         <p>
+
                             An introduction to the medical world
                             through the foundations of cellular
                             physiology.
+
                         </p>
 
                         <p>
+
                             Explore cell membranes, organelles,
                             intracellular structures, blood,
                             cell division and the relationship
                             between cellular function and human health.
+
                         </p>
 
                         <p>
+
                             Written for learners entering medical
                             and health sciences, with a person
                             at the heart of each chapter.
+
                         </p>
 
                         <div class="lab">
 
+                            <div class="lab-icon"
+                                 aria-hidden="true">
+
+                                ✧
+
+                            </div>
+
                             <span class="eyebrow">
+
                                 Beyond the Pages
+
                             </span>
 
                             <h3>Interactive Learning Lab</h3>
 
                             <p>
+
                                 Continue beyond the textbook through
                                 interactive activities, clinical
                                 scenarios, scientific exploration
                                 and reflective questions.
+
                             </p>
 
                             <a class="button"
                                href="book-one-digital-lab.html">
 
-                                Enter Book I Learning Lab
+                                Enter Book I Learning Lab →
 
                             </a>
 
@@ -885,43 +2061,74 @@
 
                 </article>
 
-                <!-- PHYSIOLOGY ROADMAP -->
+                <!-- PHYSIOLOGY VOLUMES -->
 
                 <h3>The Physiology Series</h3>
 
                 <p class="muted">
-                    From the smallest cellular structures to
-                    the integrated human organism.
+
+                    From the smallest cellular structures
+                    to the integrated human organism.
+
                 </p>
 
-                <div class="grid" id="physiology-roadmap"></div>
+                <div class="grid"
+                     id="physiology-roadmap">
+
+                </div>
 
                 <!-- OTHER MEDICAL DISCIPLINES -->
 
-                <div style="margin-top: 65px;">
+                <div style="margin-top: 75px;">
 
                     <span class="eyebrow">
+
                         The Wider Collection
+
                     </span>
 
-                    <h2>Many disciplines under the same vision</h2>
+                    <h2>
+
+                        Many disciplines.<br>
+
+                        <em class="italic">One shared vision.</em>
+
+                    </h2>
 
                     <p class="lead">
+
                         Our long-term educational roadmap brings
-                        together the foundational medical sciences,
+                        together foundational medical sciences,
                         clinical reasoning and the human dimensions
                         of healthcare.
+
                     </p>
 
                     <p class="status">
+
                         Future volumes and book titles are provisional.
                         Dedicated learning labs will become available
                         as each book is developed.
+
                     </p>
 
-                    <div id="discipline-library"></div>
+                    <div id="discipline-library"
+                         class="discipline-library">
+
+                    </div>
 
                 </div>
+
+                <noscript>
+
+                    <p>
+
+                        Please enable JavaScript to explore
+                        the complete planned book collection.
+
+                    </p>
+
+                </noscript>
 
             </div>
 
@@ -929,78 +2136,107 @@
 
         <!-- =========================================
              CONFERENCE
-        ========================================== -->
+        ========================================= -->
 
-        <section id="events" class="dark">
+        <section id="events" class="conference">
 
             <div class="wrap">
 
                 <span class="eyebrow">
+
                     03 / Our Inaugural Community Conference
+
                 </span>
 
                 <div class="split">
 
                     <div>
 
-                        <h2>For the Human Within</h2>
+                        <h2>
 
-                        <p class="lead">
+                            For the Human Within
+
+                        </h2>
+
+                        <p class="conference-subtitle">
+
                             Bridging Healthcare and Humanity
+
                         </p>
 
                         <p>
+
                             What could change if healthcare professionals,
                             students, researchers, educators and communities
                             came together to listen, share experiences and
                             work towards fairer access to care?
+
                         </p>
 
                         <p>
+
                             This gathering is an invitation to move
                             beyond conversation and towards cooperation.
-                            It brings together people who believe that
+
+                            It brings together people who believe
                             healthcare is not simply about treating illness,
                             but also about understanding the circumstances
                             in which people live.
+
                         </p>
 
                         <p>
-                            You do not need a medical qualification
-                            to belong in this conversation.
+
+                            <strong>
+
+                                You do not need a medical qualification
+                                to belong in this conversation.
+
+                            </strong>
+
                         </p>
 
                         <div class="event-meta">
 
                             <div class="event-date">
 
-                                <span class="small">
-                                    Sunday
+                                <span>Sunday</span>
+
+                                <strong>
+                                    20 December 2026
+                                </strong>
+
+                                <span>
+                                    11:30 am – 4:00 pm AEDT
                                 </span>
-
-                                <strong>20 December 2026</strong>
-
-                                11:30 am – 4:00 pm AEDT
 
                             </div>
 
                             <div class="event-date">
 
-                                <span class="small">
-                                    Saturday
+                                <span>Saturday</span>
+
+                                <strong>
+                                    30 January 2027
+                                </strong>
+
+                                <span>
+                                    11:30 am – 4:00 pm AEDT
                                 </span>
-
-                                <strong>30 January 2027</strong>
-
-                                11:30 am – 4:00 pm AEDT
 
                             </div>
 
                         </div>
 
-                        <p>
+                        <div class="event-location">
 
-                            <strong>Notting Hill Community Hall</strong><br>
+                            <strong>
+
+                                Notting Hill Community Hall
+
+                            </strong>
+
+                            <br>
 
                             386 Ferntree Gully Road<br>
 
@@ -1008,12 +2244,7 @@
 
                             Australia
 
-                        </p>
-
-                        <p class="small">
-                            Hosted by Before the Stethoscope —
-                            For the Human Within
-                        </p>
+                        </div>
 
                         <div class="actions">
 
@@ -1028,7 +2259,8 @@
 
                         </div>
 
-                        <p class="small" style="margin-top: 18px;">
+                        <p class="small"
+                           style="margin-top: 22px;">
 
                             Please refer to Humanitix for current
                             ticket options, confirmed session times
@@ -1041,10 +2273,14 @@
 
                     </div>
 
+                    <!-- CONFERENCE EXPERIENCE -->
+
                     <article class="panel">
 
                         <span class="eyebrow">
+
                             The Conference Experience
+
                         </span>
 
                         <h3>A gathering with purpose.</h3>
@@ -1053,82 +2289,159 @@
 
                             <li>
 
-                                <strong>Meaningful Conversations</strong><br>
+                                <span class="event-symbol"
+                                      aria-hidden="true">♡</span>
 
-                                Explore healthcare inequalities,
-                                social barriers and the experiences
-                                of individuals within healthcare systems.
+                                <div>
 
-                            </li>
+                                    <strong>
+                                        Meaningful Conversations
+                                    </strong>
 
-                            <li>
+                                    <p>
 
-                                <strong>Voices Across Disciplines</strong><br>
+                                        Explore healthcare inequalities,
+                                        social barriers and the experiences
+                                        of individuals within healthcare systems.
 
-                                Hear perspectives from invited speakers
-                                and community contributors.
+                                    </p>
 
-                            </li>
-
-                            <li>
-
-                                <strong>Collaborative Activities</strong><br>
-
-                                Participate in shared discussions,
-                                interactive activities and
-                                collective problem-solving.
+                                </div>
 
                             </li>
 
                             <li>
 
-                                <strong>Book Launch</strong><br>
+                                <span class="event-symbol"
+                                      aria-hidden="true">◎</span>
 
-                                Discover the philosophy behind
-                                the Before the Stethoscope
-                                physiology series.
+                                <div>
+
+                                    <strong>
+                                        Voices Across Disciplines
+                                    </strong>
+
+                                    <p>
+
+                                        Hear perspectives from invited
+                                        speakers and community contributors.
+
+                                    </p>
+
+                                </div>
 
                             </li>
 
                             <li>
 
-                                <strong>Human Connections</strong><br>
+                                <span class="event-symbol"
+                                      aria-hidden="true">✧</span>
 
-                                Meet people from different backgrounds
-                                and disciplines over light refreshments.
+                                <div>
+
+                                    <strong>
+                                        Collaborative Activities
+                                    </strong>
+
+                                    <p>
+
+                                        Participate in shared discussions,
+                                        interactive activities and collective
+                                        problem-solving.
+
+                                    </p>
+
+                                </div>
 
                             </li>
 
                             <li>
 
-                                <strong>Looking Forward</strong><br>
+                                <span class="event-symbol"
+                                      aria-hidden="true">▤</span>
 
-                                Explore opportunities for future
-                                community initiatives and collaboration.
+                                <div>
+
+                                    <strong>Book Launch</strong>
+
+                                    <p>
+
+                                        Discover the philosophy behind
+                                        the Before the Stethoscope
+                                        physiology series.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span class="event-symbol"
+                                      aria-hidden="true">∞</span>
+
+                                <div>
+
+                                    <strong>Human Connections</strong>
+
+                                    <p>
+
+                                        Meet people from different
+                                        backgrounds and disciplines
+                                        over light refreshments.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span class="event-symbol"
+                                      aria-hidden="true">↗</span>
+
+                                <div>
+
+                                    <strong>Looking Forward</strong>
+
+                                    <p>
+
+                                        Explore opportunities for future
+                                        community initiatives and collaboration.
+
+                                    </p>
+
+                                </div>
 
                             </li>
 
                         </ul>
 
-                        <hr style="border: 0; border-top: 1px solid #d1d9cd;">
+                        <div style="border-top: 1px solid var(--line);
+                                    padding-top: 25px;
+                                    margin-top: 15px;">
 
-                        <h3 style="margin-top: 25px;">
-                            Who is welcome?
-                        </h3>
+                            <h3>Who is welcome?</h3>
 
-                        <p>
-                            Healthcare professionals, nurses,
-                            pharmacists, researchers, students,
-                            educators, patients, carers,
-                            community organisations, local
-                            businesses and members of the public.
-                        </p>
+                            <p>
 
-                        <p>
-                            <strong>
-                                No medical background is required.
+                                Healthcare professionals, nurses,
+                                pharmacists, researchers, students,
+                                educators, patients, carers,
+                                community organisations, local
+                                businesses and members of the public.
+
+                            </p>
+
+                            <strong style="color: var(--purple);">
+
+                                Everyone is welcome.
+
                             </strong>
-                        </p>
+
+                        </div>
 
                     </article>
 
@@ -1140,81 +2453,234 @@
 
         <!-- =========================================
              COMMUNITY
-        ========================================== -->
+        ========================================= -->
 
         <section id="community">
 
             <div class="wrap">
 
-                <span class="eyebrow">
-                    04 / A Community in the Making
-                </span>
+                <div class="section-intro">
 
-                <h2>There is room for your perspective.</h2>
+                    <span class="eyebrow">
 
-                <p class="lead">
-                    Before the Stethoscope is growing beyond
-                    its books. We hope to create opportunities
-                    for people to learn from one another,
-                    ask meaningful questions and contribute
-                    towards a more compassionate society.
-                </p>
+                        04 / A Community in the Making
+
+                    </span>
+
+                    <h2>
+
+                        There is room<br>
+
+                        <em class="italic">
+                            for your perspective.
+                        </em>
+
+                    </h2>
+
+                    <p class="lead">
+
+                        Before the Stethoscope is growing beyond
+                        its books. We hope to create opportunities
+                        for people to learn from one another,
+                        ask meaningful questions and contribute
+                        towards a more compassionate society.
+
+                    </p>
+
+                </div>
 
                 <div class="grid">
 
-                    <article class="panel">
+                    <article class="panel community-card">
+
+                        <div class="community-icon"
+                             aria-hidden="true">
+
+                            ✎
+
+                        </div>
 
                         <h3>Students & Educators</h3>
 
                         <p>
+
                             Help shape learning environments
                             that value curiosity, competence,
                             individual growth and the courage
                             to ask questions.
+
                         </p>
+
+                        <a href="contact.html">
+
+                            Let's learn together →
+
+                        </a>
 
                     </article>
 
-                    <article class="panel">
+                    <article class="panel community-card">
+
+                        <div class="community-icon"
+                             aria-hidden="true">
+
+                            ♡
+
+                        </div>
 
                         <h3>Healthcare & Research</h3>
 
                         <p>
+
                             Share evidence, professional experience
                             and questions that can help improve
-                            healthcare education and the
-                            experiences of those receiving care.
+                            healthcare education and the experiences
+                            of those receiving care.
+
                         </p>
+
+                        <a href="contact.html">
+
+                            Explore collaboration →
+
+                        </a>
 
                     </article>
 
-                    <article class="panel">
+                    <article class="panel community-card">
+
+                        <div class="community-icon"
+                             aria-hidden="true">
+
+                            ◎
+
+                        </div>
 
                         <h3>Our Wider Community</h3>
 
                         <p>
+
                             Bring lived experience, local knowledge
-                            and ideas. A professional title
-                            is not a requirement for being heard.
+                            and ideas. A professional title is not
+                            a requirement for being heard.
+
                         </p>
+
+                        <a href="contact.html">
+
+                            Be part of the conversation →
+
+                        </a>
+
+                    </article>
+
+                    <article class="panel community-card">
+
+                        <div class="community-icon"
+                             aria-hidden="true">
+
+                            ✧
+
+                        </div>
+
+                        <h3>Artists & Storytellers</h3>
+
+                        <p>
+
+                            Help us explore the relationship between
+                            science, creativity and human experience
+                            through art, writing and storytelling.
+
+                        </p>
+
+                        <a href="contact.html">
+
+                            Create with us →
+
+                        </a>
+
+                    </article>
+
+                    <article class="panel community-card">
+
+                        <div class="community-icon"
+                             aria-hidden="true">
+
+                            ∞
+
+                        </div>
+
+                        <h3>Community Organisations</h3>
+
+                        <p>
+
+                            Connect with us to explore meaningful
+                            partnerships, community education
+                            and opportunities to reduce barriers
+                            to knowledge and participation.
+
+                        </p>
+
+                        <a href="contact.html">
+
+                            Build something together →
+
+                        </a>
+
+                    </article>
+
+                    <article class="panel community-card">
+
+                        <div class="community-icon"
+                             aria-hidden="true">
+
+                            ☼
+
+                        </div>
+
+                        <h3>Everyday Changemakers</h3>
+
+                        <p>
+
+                            You do not need a title, an institution
+                            or a perfectly formed idea to contribute.
+                            A willingness to listen, learn and care
+                            is a meaningful beginning.
+
+                        </p>
+
+                        <a href="contact.html">
+
+                            Share your ideas →
+
+                        </a>
 
                     </article>
 
                 </div>
 
-                <div class="actions" style="margin-top: 30px;">
+                <div class="community-invitation">
 
-                    <a class="button"
-                       href="mailto:beforethestethoscope@gmail.com">
+                    <div>
 
-                        Start a Conversation
+                        <h3>
 
-                    </a>
+                            Something on your mind?
 
-                    <a class="button outline"
-                       href="https://events.humanitix.com/for-the-human-within-bridging-healthcare-and-humanity">
+                        </h3>
 
-                        Attend Our Gathering
+                        <p>
+
+                            Every meaningful collaboration
+                            begins with a conversation.
+
+                        </p>
+
+                    </div>
+
+                    <a class="button" href="contact.html">
+
+                        Get in Touch →
 
                     </a>
 
@@ -1225,46 +2691,84 @@
         </section>
 
         <!-- =========================================
-             FOUNDER
-        ========================================== -->
+             FOUNDER'S MESSAGE
+        ========================================= -->
 
-        <section id="founder" class="sage">
+        <section id="founder" class="founder">
 
             <div class="wrap split">
 
-                <div>
+                <div class="founder-letter">
 
                     <span class="eyebrow">
-                        05 / From the Founder
+
+                        05 / A Letter from the Founder
+
                     </span>
 
                     <h2>Why we began.</h2>
 
+                    <p>Dear fellow human,</p>
+
                     <p>
+
                         Before the Stethoscope grew from a question
                         about how we teach healthcare:
-                        can we develop a deep understanding
+
+                        Can we develop a deep understanding
                         of the human body without losing sight
                         of the person who lives within it?
+
                     </p>
 
                     <p>
+
                         What began with a book series is becoming
                         a space for education, dialogue
                         and shared responsibility.
-                    </p>
 
-                    <p>
-                        I hope that, through our books and
-                        conversations, we can encourage people
-                        to remain curious about science,
-                        thoughtful about the world and
-                        compassionate towards one another.
                     </p>
 
                     <p>
 
-                        <strong>Isha Tiwari</strong><br>
+                        I believe that the way we teach science
+                        can influence the way we understand people.
+
+                        Education can help us become more knowledgeable,
+                        but it can also help us become more curious,
+                        thoughtful and compassionate.
+
+                    </p>
+
+                    <p>
+
+                        I hope that, through our books and conversations,
+                        we can create a space where people from different
+                        backgrounds feel welcome to ask questions,
+                        share their experiences and imagine better
+                        possibilities together.
+
+                    </p>
+
+                    <p>
+
+                        Thank you for being a part of this journey.
+
+                    </p>
+
+                    <p class="small muted">
+
+                        With warmth and gratitude,
+
+                    </p>
+
+                    <p class="signature">
+
+                        Isha Tiwari
+
+                    </p>
+
+                    <p class="small muted">
 
                         Founder & Author<br>
 
@@ -1272,21 +2776,108 @@
 
                     </p>
 
-                    <a class="button outline" href="author.html">
+                    <a class="button outline"
+                       href="author.html">
 
-                        Read the Founder's Letter
+                        Read the Founder's Letter →
 
                     </a>
 
                 </div>
 
-                <blockquote class="quote">
+                <div>
 
-                    The value of a human life is not determined
-                    by a qualification, a diagnosis or the
-                    circumstances into which someone was born.
+                    <span class="eyebrow">
 
-                </blockquote>
+                        A belief at the heart of our work
+
+                    </span>
+
+                    <blockquote class="founder-quote">
+
+                        The value of a human life is not determined
+                        by a qualification, a diagnosis or the
+                        circumstances into which someone was born.
+
+                    </blockquote>
+
+                    <p class="muted"
+                       style="padding-left: 30px;">
+
+                        Our differences deserve understanding.
+                        Our shared humanity deserves recognition.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CONTACT AND SOCIAL MEDIA
+        ========================================= -->
+
+        <section class="contact-invitation">
+
+            <div class="wrap">
+
+                <img src="images/before-the-stethoscope-transparent.png"
+                     alt="Before the Stethoscope emblem">
+
+                <span class="eyebrow">
+
+                    06 / Let Us Stay Connected
+
+                </span>
+
+                <h2>
+
+                    Every connection begins<br>
+
+                    <em class="italic">
+                        with a conversation.
+                    </em>
+
+                </h2>
+
+                <p class="lead">
+
+                    Whether you are a student, educator,
+                    healthcare professional, researcher,
+                    or simply someone who believes the world
+                    could be a little more compassionate,
+                    we would love to hear from you.
+
+                </p>
+
+                <div class="actions">
+
+                    <a class="button" href="contact.html">
+
+                        Contact & Connect →
+
+                    </a>
+
+                    <a class="button outline"
+                       href="https://www.instagram.com/beforethestethoscope/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Follow Our Journey on Instagram ↗
+
+                    </a>
+
+                </div>
+
+                <p class="small muted"
+                   style="margin-top: 25px;">
+
+                    Different lives. Different stories.
+                    One shared humanity.
+
+                </p>
 
             </div>
 
@@ -1296,50 +2887,159 @@
 
     <!-- =========================================
          FOOTER
-    ========================================== -->
+    ========================================= -->
 
     <footer>
 
-        <div class="wrap footer-layout">
+        <div class="wrap">
 
-            <div>
+            <div class="footer-grid">
 
-                <strong>Before the Stethoscope</strong><br>
+                <div>
 
-                For the Human Within<br>
+                    <div class="footer-brand">
 
-                Melbourne, Australia<br>
+                        <img class="footer-logo"
+                             src="images/before-the-stethoscope-transparent.png"
+                             alt="">
 
-                <small>
-                    © 2026 Before the Stethoscope.
-                </small>
+                        <div>
+
+                            <strong>
+
+                                Before the Stethoscope
+
+                            </strong>
+
+                            <small>
+
+                                For the Human Within
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <p class="small">
+
+                        An independent education and community
+                        initiative connecting medical science,
+                        human dignity and compassionate care.
+
+                    </p>
+
+                    <p class="small">
+
+                        Founded in Melbourne, Australia.<br>
+
+                        Created with a global human perspective.
+
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h4>Explore</h4>
+
+                    <div class="footer-links">
+
+                        <a href="#philosophy">
+
+                            Our Philosophy
+
+                        </a>
+
+                        <a href="#books">
+
+                            Books & Learning
+
+                        </a>
+
+                        <a href="book-one-digital-lab.html">
+
+                            Interactive Learning Lab
+
+                        </a>
+
+                        <a href="#events">
+
+                            Conferences & Events
+
+                        </a>
+
+                        <a href="#community">
+
+                            Our Community
+
+                        </a>
+
+                        <a href="author.html">
+
+                            Founder's Message
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <h4>Connect with Us</h4>
+
+                    <div class="footer-links">
+
+                        <a href="contact.html">
+
+                            Contact & Connect
+
+                        </a>
+
+                        <a href="mailto:beforethestethoscope@gmail.com">
+
+                            beforethestethoscope@gmail.com
+
+                        </a>
+
+                        <a href="https://www.instagram.com/beforethestethoscope/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Instagram · @beforethestethoscope
+
+                        </a>
+
+                        <a href="https://events.humanitix.com/for-the-human-within-bridging-healthcare-and-humanity"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Conference Registration ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
-            <div>
+            <div class="footer-bottom">
 
-                <a href="#philosophy">Our Philosophy</a>
-                &nbsp; · &nbsp;
+                <span>
 
-                <a href="#books">Books & Learning</a>
-                &nbsp; · &nbsp;
+                    © <span id="current-year">2026</span>
+                    Before the Stethoscope.
 
-                <a href="#events">Events</a>
+                </span>
 
-                <br>
+                <span>
 
-                <a href="mailto:beforethestethoscope@gmail.com">
-
-                    beforethestethoscope@gmail.com
-
-                </a>
-
-                <br>
-
-                <small>
                     Educational resources only.
                     Not individual medical advice.
-                </small>
+
+                </span>
 
             </div>
 
@@ -1347,245 +3047,460 @@
 
     </footer>
 
-    <!-- =========================================
-         LIBRARY AND INDIVIDUAL LAB SYSTEM
+    <!-- FLOATING CONTACT BUTTON -->
 
-         Each book has its own dedicated lab URL.
-         Set available to true when the lab is ready.
-    ========================================== -->
+    <a class="floating-contact"
+       href="contact.html">
+
+        <span aria-hidden="true">♡</span>
+
+        Let's Connect
+
+    </a>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
 
     <script>
+
+        /* =========================================
+           MOBILE NAVIGATION
+        ========================================= */
+
+        const menuButton =
+            document.querySelector(".menu-toggle");
+
+        const siteNav =
+            document.getElementById("site-nav");
+
+        menuButton.addEventListener("click", () => {
+
+            const isOpen =
+                siteNav.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+        siteNav.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                siteNav.classList.remove("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Escape" &&
+                siteNav.classList.contains("open")
+            ) {
+
+                siteNav.classList.remove("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuButton.focus();
+
+            }
+
+        });
+
+        /* =========================================
+           PHYSIOLOGY SERIES
+        ========================================= */
 
         const physiologyVolumes = [
 
             {
                 volume: 2,
+
                 title: "Tissues",
+
                 description:
                     "Explore how specialised cells work together to form epithelial, connective, muscular and nervous tissues.",
-                lab: "physiology-volume-2-book-1-lab.html",
+
+                lab:
+                    "physiology-volume-2-book-1-lab.html",
+
                 available: false
             },
 
             {
                 volume: 3,
+
                 title: "Organs",
+
                 description:
                     "Understand individual organs through their structures, physiological functions and human stories.",
-                lab: "physiology-volume-3-book-1-lab.html",
+
+                lab:
+                    "physiology-volume-3-book-1-lab.html",
+
                 available: false
             },
 
             {
                 volume: 4,
+
                 title: "Organ Systems",
+
                 description:
                     "Investigate the communication and coordination that sustain the major systems of the human body.",
-                lab: "physiology-volume-4-book-1-lab.html",
+
+                lab:
+                    "physiology-volume-4-book-1-lab.html",
+
                 available: false
             },
 
             {
                 volume: 5,
+
                 title: "The Organism",
+
                 description:
                     "Bring together the principles of physiology to understand the integrated human being.",
-                lab: "physiology-volume-5-book-1-lab.html",
+
+                lab:
+                    "physiology-volume-5-book-1-lab.html",
+
                 available: false
             }
 
         ];
 
-
         /* =========================================
-           WIDER EDUCATIONAL COLLECTION
+           THE WIDER EDUCATIONAL COLLECTION
         ========================================= */
 
         const disciplines = [
 
             {
                 name: "Biochemistry",
+
                 slug: "biochemistry",
+
                 volumes: [
+
                     "Molecules of Life",
+
                     "Enzymes and Biochemical Reactions",
+
                     "Metabolism",
+
                     "Molecular Regulation",
+
                     "Biochemistry in Health and Disease"
+
                 ]
             },
 
             {
                 name: "Anatomy",
+
                 slug: "anatomy",
+
                 volumes: [
+
                     "Foundations of Human Structure",
+
                     "Limbs and Movement",
+
                     "Thorax and Abdomen",
+
                     "Head and Neck",
+
                     "Integrated Human Anatomy"
+
                 ]
             },
 
             {
                 name: "Histology",
+
                 slug: "histology",
+
                 volumes: [
+
                     "Cells Under the Microscope",
+
                     "Epithelial and Connective Tissues",
+
                     "Muscle and Nervous Tissues",
+
                     "Organ Histology",
+
                     "Clinical Histology"
+
                 ]
             },
 
             {
                 name: "Genetics",
+
                 slug: "genetics",
+
                 volumes: [
+
                     "DNA and Chromosomes",
+
                     "Inheritance",
+
                     "Gene Expression",
+
                     "Genomic Variation",
+
                     "Clinical Genetics"
+
                 ]
             },
 
             {
                 name: "Immunology",
+
                 slug: "immunology",
+
                 volumes: [
+
                     "Foundations of Immunity",
+
                     "Innate Immunity",
+
                     "Adaptive Immunity",
+
                     "Immune Regulation",
+
                     "Immunity in Health and Disease"
+
                 ]
             },
 
             {
                 name: "Microbiology",
+
                 slug: "microbiology",
+
                 volumes: [
+
                     "Microbial Foundations",
+
                     "Bacteria",
+
                     "Viruses",
+
                     "Fungi and Parasites",
+
                     "Microbes and Human Health"
+
                 ]
             },
 
             {
                 name: "Pharmacology",
+
                 slug: "pharmacology",
+
                 volumes: [
+
                     "Foundations of Drug Action",
+
                     "Pharmacokinetics",
+
                     "Medicines and Body Systems",
+
                     "Drug Safety and Interactions",
+
                     "Clinical Pharmacology"
+
                 ]
             },
 
             {
                 name: "Pathology",
+
                 slug: "pathology",
+
                 volumes: [
+
                     "Cellular Injury",
+
                     "Inflammation and Repair",
+
                     "Mechanisms of Disease",
+
                     "Organ Pathology",
+
                     "Integrated Pathology"
+
                 ]
             },
 
             {
                 name: "Neuroscience",
+
                 slug: "neuroscience",
+
                 volumes: [
+
                     "Neural Cells",
+
                     "Neural Signalling",
+
                     "Sensory and Motor Systems",
+
                     "Cognition and Behaviour",
+
                     "Clinical Neuroscience"
+
                 ]
             },
 
             {
                 name: "Clinical Thinking",
+
                 slug: "clinical-thinking",
+
                 volumes: [
+
                     "Clinical Foundations",
+
                     "History and Examination",
+
                     "Diagnostic Reasoning",
+
                     "Evidence and Uncertainty",
+
                     "Clinical Decision-Making"
+
                 ]
             },
 
             {
                 name: "Communication & Care",
+
                 slug: "communication-care",
+
                 volumes: [
+
                     "Listening and Empathy",
+
                     "Patient Conversations",
+
                     "Shared Decision-Making",
+
                     "Ethics and Human Dignity",
+
                     "Care Across Communities"
+
                 ]
             }
 
         ];
 
-
         /* =========================================
-           INDIVIDUAL LEARNING LAB COMPONENT
+           INDIVIDUAL LEARNING LABS
+
+           Add completed learning lab filenames
+           to this list as they become available.
         ========================================= */
+
+        const availableLabs = new Set([
+
+            "book-one-digital-lab.html"
+
+        ]);
 
         function createLab(labURL, available) {
 
-            if (available) {
+            if (available || availableLabs.has(labURL)) {
 
                 return `
+
                     <div class="lab">
 
+                        <div class="lab-icon"
+                             aria-hidden="true">
+
+                            ✧
+
+                        </div>
+
                         <div class="lab-name">
+
                             Beyond the Pages
+
                         </div>
 
                         <p class="status">
+
                             Interactive Learning Lab
+
                         </p>
 
-                        <a class="button" href="${labURL}">
+                        <a class="button"
+                           href="${labURL}">
+
                             Enter Learning Lab →
+
                         </a>
 
                     </div>
+
                 `;
 
             }
 
             return `
-                <div class="lab" data-future-lab="${labURL}">
+
+                <div class="lab"
+                     data-future-lab="${labURL}">
+
+                    <div class="lab-icon"
+                         aria-hidden="true">
+
+                        ✧
+
+                    </div>
 
                     <div class="lab-name">
+
                         Beyond the Pages
+
                     </div>
 
                     <p class="status">
+
                         Dedicated Interactive Learning Lab
+
                     </p>
 
                     <span class="coming-soon">
+
                         In Development
+
                     </span>
 
                 </div>
+
             `;
 
         }
-
 
         /* =========================================
            GENERATE PHYSIOLOGY VOLUMES
@@ -1596,14 +3511,18 @@
 
         physiologyVolumes.forEach(book => {
 
-            const card = document.createElement("article");
+            const card =
+                document.createElement("article");
 
-            card.className = "panel volume-card";
+            card.className =
+                "panel volume-card";
 
             card.innerHTML = `
 
                 <span class="volume-number">
+
                     Volume ${book.volume} · Planned
+
                 </span>
 
                 <h3>${book.title}</h3>
@@ -1611,7 +3530,9 @@
                 <p>${book.description}</p>
 
                 <p class="status">
+
                     Individual book titles to be confirmed.
+
                 </p>
 
                 ${createLab(book.lab, book.available)}
@@ -1622,9 +3543,8 @@
 
         });
 
-
         /* =========================================
-           GENERATE THE WIDER COLLECTION
+           GENERATE WIDER EDUCATIONAL LIBRARY
         ========================================= */
 
         const library =
@@ -1632,16 +3552,19 @@
 
         disciplines.forEach(discipline => {
 
-            const details = document.createElement("details");
+            const details =
+                document.createElement("details");
 
-            const summary = document.createElement("summary");
+            const summary =
+                document.createElement("summary");
 
             summary.textContent =
                 discipline.name + " · 5 Planned Volumes";
 
             details.appendChild(summary);
 
-            const grid = document.createElement("div");
+            const grid =
+                document.createElement("div");
 
             grid.className = "grid";
 
@@ -1652,23 +3575,32 @@
                 const labURL =
                     `${discipline.slug}-volume-${volumeNumber}-book-1-lab.html`;
 
-                const card = document.createElement("article");
+                const card =
+                    document.createElement("article");
 
-                card.className = "panel volume-card";
+                card.className =
+                    "panel volume-card";
 
                 card.innerHTML = `
 
                     <span class="volume-number">
+
                         Volume ${volumeNumber}
+
                     </span>
 
                     <h3>${title}</h3>
 
                     <p class="status">
+
                         Planned Educational Volume
+
                     </p>
 
-                    ${createLab(labURL, false)}
+                    ${createLab(
+                        labURL,
+                        availableLabs.has(labURL)
+                    )}
 
                 `;
 
@@ -1681,6 +3613,14 @@
             library.appendChild(details);
 
         });
+
+        /* =========================================
+           AUTOMATIC COPYRIGHT YEAR
+        ========================================= */
+
+        document.getElementById(
+            "current-year"
+        ).textContent = new Date().getFullYear();
 
     </script>
 
