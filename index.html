@@ -5,10 +5,11 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Before the Stethoscope — connecting medical science, human dignity, education and community.">
+          content="Before the Stethoscope — an independent educational and community initiative connecting medical science, human dignity and compassionate healthcare.">
 
     <meta name="theme-color" content="#51247b">
 
@@ -17,13 +18,16 @@
     <link rel="icon"
           href="images/before-the-stethoscope-transparent.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
     <link rel="preconnect"
           href="https://fonts.gstatic.com"
           crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
           rel="stylesheet">
 
     <script defer src="analytics.js"></script>
@@ -31,22 +35,59 @@
     <style>
 
         /* =========================================
-           01. DESIGN SYSTEM
+           01. TYPOGRAPHY
+        ========================================= */
+
+        @font-face {
+            font-family: "Editor's Note";
+            src: url("fonts/editors-note-regular.woff2")
+                 format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Editor's Note";
+            src: url("fonts/editors-note-italic.woff2")
+                 format("woff2");
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        /* =========================================
+           02. DESIGN SYSTEM
         ========================================= */
 
         :root {
+
             --plum: #291538;
             --purple: #51247b;
             --violet: #74479a;
             --lavender: #e8d9f4;
-            --light-lavender: #f1eaf8;
-            --paper: #fcf9f7;
+            --soft-lavender: #f2edf7;
+            --cream: #fcf9f5;
             --white: #fffdfc;
             --ink: #30213e;
-            --muted: #65586e;
+            --muted: #6d6175;
             --gold: #b88b68;
-            --line: #e3d9eb;
-            --shadow: 0 15px 45px rgba(81, 36, 123, 0.08);
+            --pink: #eed7e5;
+            --line: #e4dce9;
+
+            --heading-font:
+                "Editor's Note",
+                "Libre Baskerville",
+                Georgia,
+                serif;
+
+            --body-font:
+                "DM Sans",
+                Arial,
+                sans-serif;
+
+            --shadow:
+                0 15px 50px rgba(81, 36, 123, 0.08);
         }
 
         * {
@@ -60,32 +101,33 @@
 
         body {
             margin: 0;
-            background: var(--paper);
+            background: var(--cream);
             color: var(--ink);
-            font-family: 'Manrope', Arial, sans-serif;
+            font-family: var(--body-font);
             font-size: 16px;
-            line-height: 1.8;
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
         }
 
         h1, h2, h3, h4 {
-            font-family: 'Fraunces', Georgia, serif;
-            font-weight: 500;
+            font-family: var(--heading-font);
+            font-weight: 400;
             line-height: 1.15;
-            margin: 0 0 22px;
+            margin: 0 0 24px;
         }
 
         h1 {
-            font-size: clamp(3.2rem, 5.8vw, 6rem);
-            letter-spacing: -0.055em;
+            font-size: clamp(3rem, 6vw, 6.3rem);
+            letter-spacing: -0.045em;
         }
 
         h2 {
-            font-size: clamp(2.5rem, 4.5vw, 4.1rem);
+            font-size: clamp(2.3rem, 4.5vw, 4.2rem);
             letter-spacing: -0.035em;
         }
 
         h3 {
-            font-size: 1.8rem;
+            font-size: 1.65rem;
         }
 
         p {
@@ -100,8 +142,18 @@
             max-width: 100%;
         }
 
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
         a:focus-visible,
         button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
         summary:focus-visible {
             outline: 3px solid var(--violet);
             outline-offset: 5px;
@@ -118,18 +170,17 @@
 
         .eyebrow {
             display: block;
-            color: var(--violet);
             font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.17em;
+            font-weight: 700;
+            letter-spacing: 0.19em;
             text-transform: uppercase;
-            margin-bottom: 20px;
+            color: var(--violet);
+            margin-bottom: 22px;
         }
 
-        .lead {
-            font-size: 1.15rem;
-            max-width: 760px;
-            line-height: 1.9;
+        .italic {
+            font-style: italic;
+            color: var(--violet);
         }
 
         .muted {
@@ -140,13 +191,10 @@
             font-size: 0.83rem;
         }
 
-        .italic {
-            font-style: italic;
-            color: var(--violet);
-        }
-
-        .lavender-section {
-            background: var(--light-lavender);
+        .lead {
+            max-width: 780px;
+            font-size: 1.12rem;
+            line-height: 1.9;
         }
 
         .split {
@@ -158,28 +206,37 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
             gap: 24px;
         }
 
         .panel {
             background: var(--white);
             border: 1px solid var(--line);
-            border-radius: 20px;
+            border-radius: 18px;
             padding: 32px;
             box-shadow: var(--shadow);
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
         }
 
         .panel:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 50px rgba(81, 36, 123, 0.12);
+            box-shadow:
+                0 20px 55px rgba(81,36,123,0.12);
+        }
+
+        .section-intro {
+            max-width: 850px;
+            margin-bottom: 45px;
         }
 
         .actions {
             display: flex;
-            align-items: center;
             flex-wrap: wrap;
+            align-items: center;
             gap: 14px;
         }
 
@@ -187,23 +244,22 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            padding: 15px 26px;
+            gap: 10px;
             background: var(--purple);
             color: white;
             border: 1px solid var(--purple);
-            border-radius: 50px;
+            border-radius: 40px;
+            padding: 14px 25px;
             text-decoration: none;
-            font-size: 0.86rem;
-            font-weight: 700;
+            font-size: 0.84rem;
+            font-weight: 600;
             transition: 0.25s ease;
         }
 
         .button:hover {
             background: var(--plum);
             border-color: var(--plum);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
+            transform: translateY(-2px);
         }
 
         .outline {
@@ -215,11 +271,6 @@
             color: white;
         }
 
-        .section-intro {
-            max-width: 800px;
-            margin-bottom: 45px;
-        }
-
         .skip-link {
             position: absolute;
             left: -10000px;
@@ -228,30 +279,30 @@
         .skip-link:focus {
             left: 15px;
             top: 15px;
+            z-index: 999;
             background: white;
             padding: 12px;
-            z-index: 999;
         }
 
         /* =========================================
-           02. NAVIGATION
+           03. NAVIGATION
         ========================================= */
 
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(252, 249, 247, 0.95);
+            background: rgba(252,249,245,0.96);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--line);
         }
 
         .nav {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 25px;
-            padding: 15px 0;
+            padding: 14px 0;
         }
 
         .brand {
@@ -259,7 +310,6 @@
             align-items: center;
             gap: 14px;
             text-decoration: none;
-            flex-shrink: 0;
         }
 
         .brand img {
@@ -270,44 +320,42 @@
 
         .brand-name {
             display: block;
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-family: var(--heading-font);
+            font-size: 1.35rem;
             color: var(--purple);
-            line-height: 1.2;
+            line-height: 1.3;
         }
 
         .brand small {
             display: block;
-            font-size: 0.73rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
             color: var(--muted);
-            margin-top: 6px;
-            letter-spacing: 0.04em;
+            margin-top: 5px;
         }
 
         nav {
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 22px;
+            gap: 23px;
         }
 
         nav a {
             text-decoration: none;
             font-size: 0.82rem;
-            font-weight: 700;
+            font-weight: 600;
             position: relative;
         }
 
         nav a:not(.nav-contact)::after {
-            content: '';
+            content: "";
             position: absolute;
             left: 0;
-            bottom: -6px;
+            bottom: -5px;
             width: 0;
-            height: 2px;
-            background: var(--violet);
-            transition: width 0.25s;
+            height: 1px;
+            background: var(--purple);
+            transition: width 0.3s;
         }
 
         nav a:hover::after {
@@ -323,17 +371,15 @@
 
         .menu-toggle {
             display: none;
+            border: 1px solid var(--line);
             background: transparent;
             color: var(--purple);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 9px 15px;
-            font: inherit;
-            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 8px;
         }
 
         /* =========================================
-           03. ANNOUNCEMENT BAR
+           04. ANNOUNCEMENT
         ========================================= */
 
         .announcement {
@@ -341,13 +387,12 @@
             color: white;
             padding: 12px 20px;
             text-align: center;
-            font-size: 0.78rem;
-            letter-spacing: 0.03em;
+            font-size: 0.77rem;
+            letter-spacing: 0.035em;
         }
 
         .announcement a {
-            color: #efd9f7;
-            font-weight: 700;
+            color: #f1d9ff;
             text-underline-offset: 4px;
         }
 
@@ -355,42 +400,45 @@
             display: inline-block;
             width: 7px;
             height: 7px;
-            background: #d8b9ee;
             border-radius: 50%;
+            background: #d8b9ee;
             margin-right: 10px;
             animation: pulse 3s infinite;
         }
 
         @keyframes pulse {
+
             0%, 100% {
-                box-shadow: 0 0 0 0 rgba(216,185,238,0.3);
+                box-shadow:
+                    0 0 0 0 rgba(216,185,238,0.4);
             }
 
             50% {
-                box-shadow: 0 0 0 6px rgba(216,185,238,0);
+                box-shadow:
+                    0 0 0 7px rgba(216,185,238,0);
             }
         }
 
         /* =========================================
-           04. HERO SECTION
+           05. HERO
         ========================================= */
 
         .hero {
             position: relative;
             overflow: hidden;
-            padding: 100px 0 115px;
+            padding: 110px 0 120px;
             background:
                 radial-gradient(
                     ellipse at 85% 20%,
-                    #e1c9f3 0,
-                    transparent 45%
+                    #e2cdef,
+                    transparent 48%
                 ),
                 radial-gradient(
-                    ellipse at 65% 90%,
-                    #f2dce7 0,
+                    ellipse at 60% 90%,
+                    #f3dce8,
                     transparent 45%
                 ),
-                var(--paper);
+                var(--cream);
         }
 
         .hero .wrap {
@@ -405,16 +453,16 @@
         }
 
         .hero-description {
-            color: var(--muted);
             max-width: 650px;
-            font-size: 1.12rem;
+            font-size: 1.1rem;
+            color: var(--muted);
             margin: 25px 0 35px;
         }
 
         .hero-note {
-            margin-top: 30px;
+            font-size: 0.77rem;
             color: var(--muted);
-            font-size: 0.78rem;
+            margin-top: 28px;
         }
 
         .hero-art {
@@ -426,32 +474,30 @@
         }
 
         .logo-halo {
-            width: min(340px, 75%);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: rgba(255, 253, 252, 0.75);
-            box-shadow:
-                0 0 90px rgba(116, 71, 154, 0.12),
-                0 20px 50px rgba(81, 36, 123, 0.08);
-            border: 1px solid rgba(116, 71, 154, 0.15);
-            display: grid;
-            place-items: center;
             position: relative;
             z-index: 2;
+            width: min(340px, 75%);
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255,253,252,0.75);
+            border: 1px solid rgba(116,71,154,0.16);
+            box-shadow:
+                0 0 90px rgba(116,71,154,0.15);
         }
 
         .hero-logo {
             width: 88%;
             height: 88%;
             object-fit: contain;
-            padding: 10px;
         }
 
         .orbit {
             position: absolute;
             width: 90%;
             aspect-ratio: 1;
-            border: 1px solid rgba(116, 71, 154, 0.2);
+            border: 1px solid rgba(116,71,154,0.2);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -472,6 +518,7 @@
         }
 
         @keyframes rotateOrbit {
+
             from {
                 transform: rotate(0deg);
             }
@@ -484,11 +531,11 @@
         .floating-card {
             position: absolute;
             z-index: 5;
-            background: rgba(255, 253, 252, 0.97);
+            background: rgba(255,253,252,0.97);
             border: 1px solid var(--line);
-            border-radius: 16px;
+            border-radius: 14px;
             padding: 15px 20px;
-            box-shadow: 0 12px 40px rgba(81,36,123,0.1);
+            box-shadow: var(--shadow);
             animation: float 6s ease-in-out infinite;
         }
 
@@ -499,15 +546,14 @@
         }
 
         .floating-card small {
+            font-size: 0.7rem;
             color: var(--muted);
-            font-size: 0.68rem;
         }
 
-        .floating-card .symbol {
-            display: inline-block;
-            font-size: 1.3rem;
+        .symbol {
             color: var(--violet);
-            margin-right: 6px;
+            font-size: 1.3rem;
+            margin-right: 5px;
         }
 
         .float-one {
@@ -528,6 +574,7 @@
         }
 
         @keyframes float {
+
             0%, 100% {
                 transform: translateY(0);
             }
@@ -539,11 +586,11 @@
 
         .hero-caption {
             position: absolute;
-            bottom: -5px;
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.3rem;
+            bottom: -8px;
+            font-family: var(--heading-font);
             font-style: italic;
             color: var(--violet);
+            font-size: 1.4rem;
         }
 
         .particle {
@@ -576,43 +623,39 @@
             animation-delay: -5s;
         }
 
+        /* =========================================
+           06. VALUES STRIP
+        ========================================= */
+
         .values-strip {
+            background: var(--white);
             border-block: 1px solid var(--line);
             padding: 20px 0;
-            background: var(--white);
         }
 
         .values-inner {
             display: flex;
             justify-content: center;
-            align-items: center;
             flex-wrap: wrap;
             gap: 25px;
-            font-size: 0.8rem;
-            font-weight: 700;
+            font-size: 0.78rem;
+            font-weight: 600;
             color: var(--purple);
         }
 
-        .values-inner span {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         .values-inner span::before {
-            content: '✧';
+            content: "✧";
             color: var(--gold);
+            margin-right: 10px;
         }
 
         /* =========================================
-           05. HUMANITY SECTION
+           07. SHARED HUMANITY
         ========================================= */
 
         .humanity {
             text-align: center;
             background: var(--white);
-            position: relative;
-            overflow: hidden;
         }
 
         .humanity h2 {
@@ -625,32 +668,32 @@
             color: var(--muted);
         }
 
-        .humanity-line {
-            width: 60px;
-            height: 2px;
-            background: var(--gold);
-            margin: 30px auto;
+        .humanity-art {
+            width: min(580px, 100%);
+            margin: 0 auto 35px;
         }
 
-        .humanity-illustration {
-            width: min(600px, 100%);
-            margin: 0 auto 30px;
-        }
-
-        .humanity-illustration svg {
+        .humanity-art svg {
             width: 100%;
             height: auto;
         }
 
+        .humanity-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 35px auto;
+        }
+
         .humanity-message {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.5rem;
+            font-family: var(--heading-font);
+            font-size: 1.7rem;
             font-style: italic;
             color: var(--violet);
         }
 
         /* =========================================
-           06. PHILOSOPHY
+           08. PHILOSOPHY
         ========================================= */
 
         .quote-card {
@@ -662,10 +705,8 @@
                 ),
                 var(--plum);
             color: white;
-            border-radius: 24px;
-            padding: 55px;
-            position: relative;
-            overflow: hidden;
+            padding: 50px;
+            border-radius: 20px;
         }
 
         .quote-mark {
@@ -673,13 +714,12 @@
             font-size: 6rem;
             line-height: 0.8;
             color: #d4b5e7;
-            opacity: 0.7;
         }
 
         .quote-card blockquote {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: clamp(1.8rem, 3vw, 2.8rem);
-            line-height: 1.4;
+            font-family: var(--heading-font);
+            font-size: clamp(1.7rem, 3vw, 2.8rem);
+            line-height: 1.5;
             margin: 15px 0 25px;
         }
 
@@ -690,47 +730,88 @@
         .principle-number {
             display: inline-grid;
             place-items: center;
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: var(--light-lavender);
+            background: var(--soft-lavender);
             color: var(--purple);
             font-size: 0.8rem;
-            font-weight: 800;
             margin-bottom: 25px;
         }
 
         /* =========================================
-           07. BOOK COLLECTION
+           09. COLLECTION OVERVIEW
+        ========================================= */
+
+        .collection {
+            background: var(--soft-lavender);
+        }
+
+        .collection-stats {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+            border-block: 1px solid var(--line);
+            margin: 40px 0 55px;
+            padding: 28px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 15px;
+            border-right: 1px solid var(--line);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat strong {
+            display: block;
+            font-family: var(--heading-font);
+            font-size: 3.6rem;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--purple);
+        }
+
+        .stat span {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* =========================================
+           10. FEATURED BOOK
         ========================================= */
 
         .book-feature {
             display: grid;
             grid-template-columns: 280px 1fr;
-            gap: 50px;
             align-items: center;
+            gap: 55px;
             padding: 45px;
-            margin: 40px 0 65px;
+            margin: 35px 0 65px;
         }
 
         .book-cover {
             aspect-ratio: 2 / 3;
-            background:
-                radial-gradient(
-                    ellipse at 80% 15%,
-                    #f8e8f5,
-                    transparent 50%
-                ),
-                #e4d1f0;
-            border: 1px solid #c3a7d6;
-            border-left: 9px solid #74479a;
-            border-radius: 4px 14px 14px 4px;
-            box-shadow: 10px 15px 0 #d6c2e5;
-            padding: 25px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease;
+            padding: 25px;
+            background:
+                radial-gradient(
+                    ellipse at 80% 15%,
+                    #fff5c9,
+                    transparent 55%
+                ),
+                #efcfdf;
+            border: 1px solid #d2a1ba;
+            border-left: 9px solid #963c72;
+            border-radius: 4px 12px 12px 4px;
+            box-shadow: 10px 15px 0 #e3bdd2;
+            color: #60274a;
+            transition: transform 0.3s;
         }
 
         .book-cover:hover {
@@ -745,146 +826,208 @@
         }
 
         .book-cover h3 {
-            font-size: 1.8rem;
-            color: var(--plum);
+            font-size: 1.85rem;
+            line-height: 1.2;
             margin: 15px 0;
         }
 
         .book-cover small {
-            font-size: 0.75rem;
-            color: var(--purple);
+            font-size: 0.7rem;
+            line-height: 1.5;
         }
 
         .book-label {
             display: inline-block;
-            color: var(--purple);
-            background: var(--light-lavender);
-            border-radius: 30px;
             padding: 7px 14px;
+            border-radius: 30px;
+            background: var(--soft-lavender);
+            color: var(--purple);
             font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             margin-bottom: 20px;
         }
 
         .volume-number {
-            font-size: 0.72rem;
-            color: var(--violet);
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-weight: 800;
+            color: var(--violet);
+            margin-bottom: 14px;
         }
 
-        .status {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .lab {
-            margin-top: 25px;
-            border-top: 1px solid var(--line);
-            padding-top: 22px;
-        }
-
-        .lab-name {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.4rem;
-            color: var(--purple);
-            margin-bottom: 5px;
-        }
-
-        .lab-icon {
-            display: inline-grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: var(--light-lavender);
-            color: var(--purple);
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
-
-        .volume-card {
+        .book-card {
             display: flex;
             flex-direction: column;
         }
 
-        .volume-card h3 {
-            margin-top: 18px;
+        .book-card p {
+            color: var(--muted);
+            font-size: 0.88rem;
         }
 
-        .volume-card .lab {
+        .book-card .lab {
             margin-top: auto;
         }
 
-        .coming-soon {
+        .lab {
+            border-top: 1px solid var(--line);
+            padding-top: 22px;
+            margin-top: 25px;
+        }
+
+        .lab-name {
+            font-family: var(--heading-font);
+            color: var(--purple);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .lab-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            background: var(--soft-lavender);
+            color: var(--purple);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .status {
             display: inline-block;
-            color: var(--muted);
-            background: var(--light-lavender);
+            padding: 6px 12px;
             border: 1px solid var(--line);
-            padding: 7px 14px;
-            border-radius: 30px;
-            font-size: 0.75rem;
+            border-radius: 25px;
+            font-size: 0.72rem;
+            color: var(--muted);
+            background: var(--soft-lavender);
         }
 
-        .discipline-library {
-            margin-top: 30px;
+        /* =========================================
+           11. COMPLETE VOLUME LIBRARY
+        ========================================= */
+
+        .library {
+            margin-top: 75px;
         }
 
-        details {
+        .library-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .search-input {
+            width: min(440px, 100%);
+            padding: 14px 18px;
             background: var(--white);
             border: 1px solid var(--line);
-            border-radius: 15px;
-            margin-bottom: 14px;
+            border-radius: 8px;
+            color: var(--ink);
+            font-size: 0.9rem;
+        }
+
+        .library-controls select {
+            padding: 14px 18px;
+            border: 1px solid var(--line);
+            background: var(--white);
+            border-radius: 8px;
+            color: var(--ink);
+            font-size: 0.85rem;
+        }
+
+        .volume-details {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
             padding: 22px 25px;
+            margin-bottom: 14px;
         }
 
-        summary {
+        .volume-details summary {
             cursor: pointer;
-            font-size: 1rem;
-            font-weight: 700;
             color: var(--purple);
+            font-size: 1rem;
+            font-weight: 600;
         }
 
-        details[open] summary {
+        .volume-details[open] summary {
             padding-bottom: 20px;
             border-bottom: 1px solid var(--line);
         }
 
-        details .grid {
+        .volume-details .grid {
             margin-top: 25px;
         }
 
+        .volume-description {
+            margin: 22px 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .empty-results {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+        }
+
         /* =========================================
-           08. CONFERENCE
+           12. EDITORIAL NOTE
+        ========================================= */
+
+        .editorial-note {
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .editorial-inner {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .editorial-note blockquote {
+            font-family: var(--heading-font);
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            line-height: 1.5;
+            color: var(--purple);
+            margin: 25px 0;
+        }
+
+        /* =========================================
+           13. CONFERENCE
         ========================================= */
 
         .conference {
-            position: relative;
-            overflow: hidden;
+            color: white;
             background:
                 radial-gradient(
                     ellipse at 85% 0%,
                     #64388a,
-                    transparent 60%
+                    transparent 65%
                 ),
                 var(--plum);
-            color: white;
         }
 
         .conference .eyebrow {
             color: #dfc0f0;
         }
 
-        .conference .lead {
-            color: #eadcf3;
+        .conference-subtitle {
+            font-family: var(--heading-font);
+            font-style: italic;
+            color: #e2c7f0;
+            font-size: 1.65rem;
         }
 
         .conference .panel {
             color: var(--ink);
-            background: var(--white);
         }
 
         .conference .panel .eyebrow {
@@ -901,13 +1044,6 @@
             background: var(--lavender);
         }
 
-        .conference-subtitle {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.6rem;
-            font-style: italic;
-            color: #e2c7f0;
-        }
-
         .event-meta {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -918,27 +1054,26 @@
         .event-date {
             background: rgba(255,255,255,0.07);
             border: 1px solid rgba(255,255,255,0.22);
-            border-radius: 15px;
+            border-radius: 12px;
             padding: 22px;
         }
 
         .event-date strong {
             display: block;
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.7rem;
-            font-weight: 500;
+            font-family: var(--heading-font);
+            font-weight: 400;
+            font-size: 1.5rem;
             margin: 8px 0;
         }
 
         .event-date span {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: #eadcf3;
         }
 
         .event-location {
-            padding: 22px 0;
             border-top: 1px solid rgba(255,255,255,0.2);
-            margin-bottom: 20px;
+            padding: 22px 0;
         }
 
         .event-list {
@@ -948,15 +1083,15 @@
         }
 
         .event-list li {
-            padding: 18px 0;
-            border-bottom: 1px solid var(--line);
             display: flex;
             align-items: flex-start;
             gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
         }
 
         .event-list li:last-child {
-            border-bottom: 0;
+            border-bottom: none;
         }
 
         .event-list strong {
@@ -966,48 +1101,42 @@
         }
 
         .event-list p {
-            margin: 0;
-            font-size: 0.87rem;
             color: var(--muted);
+            font-size: 0.87rem;
+            margin: 0;
         }
 
         .event-symbol {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            background: var(--light-lavender);
-            color: var(--purple);
             display: grid;
             place-items: center;
-            font-size: 1.1rem;
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--soft-lavender);
+            color: var(--purple);
+            border-radius: 50%;
         }
 
         /* =========================================
-           09. COMMUNITY
+           14. COMMUNITY
         ========================================= */
 
-        .community-card {
-            position: relative;
-            overflow: hidden;
-        }
-
         .community-icon {
-            width: 58px;
-            height: 58px;
             display: grid;
             place-items: center;
-            background: var(--light-lavender);
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            background: var(--soft-lavender);
             color: var(--purple);
-            border-radius: 18px;
             font-size: 1.7rem;
             margin-bottom: 25px;
         }
 
         .community-card a {
-            color: var(--purple);
             font-size: 0.85rem;
-            font-weight: 700;
+            color: var(--purple);
+            font-weight: 600;
             text-decoration: none;
         }
 
@@ -1016,16 +1145,16 @@
         }
 
         .community-invitation {
-            margin-top: 45px;
-            padding: 35px;
-            background: var(--light-lavender);
-            border: 1px solid var(--line);
-            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 25px;
+            background: var(--soft-lavender);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 35px;
+            margin-top: 45px;
         }
 
         .community-invitation p {
@@ -1033,7 +1162,7 @@
         }
 
         /* =========================================
-           10. FOUNDER
+           15. FOUNDER
         ========================================= */
 
         .founder {
@@ -1041,44 +1170,51 @@
                 radial-gradient(
                     ellipse at 90% 30%,
                     #e3cdef,
-                    transparent 50%
+                    transparent 55%
                 ),
-                var(--light-lavender);
+                var(--soft-lavender);
         }
 
         .founder-letter {
             background: var(--white);
             border: 1px solid var(--line);
-            border-radius: 22px;
+            border-radius: 20px;
             padding: 45px;
             box-shadow: var(--shadow);
         }
 
         .signature {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 2rem;
+            font-family: var(--heading-font);
             font-style: italic;
+            font-size: 2rem;
             color: var(--purple);
             margin-bottom: 5px;
         }
 
         .founder-quote {
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: var(--heading-font);
             font-size: clamp(2rem, 3.5vw, 3.2rem);
-            line-height: 1.4;
-            font-weight: 400;
+            line-height: 1.45;
             color: var(--purple);
             padding-left: 30px;
             border-left: 2px solid var(--gold);
+            margin-left: 0;
         }
 
         /* =========================================
-           11. CONTACT INVITATION
+           16. CONTACT
         ========================================= */
 
         .contact-invitation {
             text-align: center;
             background: var(--white);
+        }
+
+        .contact-invitation img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 25px;
         }
 
         .contact-invitation .lead {
@@ -1090,15 +1226,8 @@
             justify-content: center;
         }
 
-        .contact-invitation img {
-            width: 110px;
-            height: 110px;
-            object-fit: contain;
-            margin-bottom: 25px;
-        }
-
         /* =========================================
-           12. FOOTER
+           17. FOOTER
         ========================================= */
 
         footer {
@@ -1131,28 +1260,18 @@
 
         .footer-brand strong {
             display: block;
-            font-family: 'Fraunces', Georgia, serif;
-            color: white;
+            font-family: var(--heading-font);
             font-size: 1.3rem;
+            font-weight: 400;
+            color: white;
         }
 
         footer h4 {
-            font-family: 'Manrope', Arial, sans-serif;
-            font-size: 0.9rem;
-            font-weight: 800;
+            font-family: var(--body-font);
+            font-size: 0.85rem;
+            font-weight: 700;
             color: white;
             margin-bottom: 20px;
-        }
-
-        footer a {
-            text-decoration: none;
-            font-size: 0.85rem;
-            overflow-wrap: anywhere;
-        }
-
-        footer a:hover {
-            color: white;
-            text-decoration: underline;
         }
 
         .footer-links {
@@ -1161,48 +1280,59 @@
             gap: 12px;
         }
 
+        footer a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
         .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.15);
-            padding-top: 25px;
-            margin-top: 40px;
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 15px;
-            font-size: 0.75rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 25px;
+            margin-top: 40px;
+            font-size: 0.73rem;
         }
 
         /* =========================================
-           13. FLOATING CONTACT BUTTON
+           18. FLOATING CONTACT
         ========================================= */
 
         .floating-contact {
             position: fixed;
-            bottom: 25px;
             right: 25px;
+            bottom: 25px;
             z-index: 90;
-            background: var(--purple);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 50px;
-            padding: 13px 20px;
-            text-decoration: none;
-            box-shadow: 0 8px 35px rgba(81,36,123,0.25);
             display: flex;
             align-items: center;
             gap: 10px;
+            padding: 13px 20px;
+            background: var(--purple);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 40px;
+            box-shadow: 0 8px 35px rgba(81,36,123,0.25);
+            text-decoration: none;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             transition: 0.25s;
         }
 
         .floating-contact:hover {
             background: var(--plum);
-            transform: translateY(-4px);
+            transform: translateY(-3px);
         }
 
         /* =========================================
-           14. RESPONSIVE DESIGN
+           19. RESPONSIVE DESIGN
         ========================================= */
 
         @media (max-width: 1100px) {
@@ -1218,6 +1348,7 @@
             nav {
                 display: none;
                 width: 100%;
+                flex-wrap: wrap;
                 padding: 20px 0;
                 border-top: 1px solid var(--line);
             }
@@ -1233,7 +1364,6 @@
             .hero-art {
                 min-height: 420px;
             }
-
         }
 
         @media (max-width: 800px) {
@@ -1288,7 +1418,7 @@
             }
 
             .brand-name {
-                font-size: 1rem;
+                font-size: 1.05rem;
             }
 
             .book-feature {
@@ -1301,33 +1431,29 @@
             }
 
             .quote-card,
-            .founder-letter {
-                padding: 30px;
-            }
-
+            .founder-letter,
             .panel {
-                padding: 25px;
+                padding: 27px;
             }
 
-            .values-inner {
-                gap: 12px;
+            .stat strong {
+                font-size: 2.5rem;
+            }
+
+            .stat span {
+                font-size: 0.68rem;
             }
 
             .floating-contact {
                 bottom: 15px;
                 right: 15px;
             }
-
         }
 
         @media (max-width: 420px) {
 
             h1 {
                 font-size: 2.8rem;
-            }
-
-            .brand small {
-                font-size: 0.65rem;
             }
 
             .brand {
@@ -1337,6 +1463,10 @@
             .brand img {
                 width: 43px;
                 height: 43px;
+            }
+
+            .brand small {
+                font-size: 0.6rem;
             }
 
             .event-meta {
@@ -1351,10 +1481,6 @@
                 display: none;
             }
 
-            .float-one {
-                top: 5%;
-            }
-
             .float-three {
                 bottom: 12%;
             }
@@ -1362,7 +1488,6 @@
             .floating-contact {
                 padding: 10px 15px;
             }
-
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1384,7 +1509,6 @@
             .floating-contact:hover {
                 transform: none;
             }
-
         }
 
     </style>
@@ -1433,20 +1557,34 @@
 
             </button>
 
-            <nav id="site-nav" aria-label="Main navigation">
+            <nav id="site-nav"
+                 aria-label="Main navigation">
 
-                <a href="#philosophy">Our Philosophy</a>
+                <a href="#philosophy">
+                    Our Philosophy
+                </a>
 
-                <a href="#books">Books & Learning</a>
+                <a href="#books">
+                    Books & Learning
+                </a>
 
-                <a href="#events">Events</a>
+                <a href="#events">
+                    Events
+                </a>
 
-                <a href="#community">Community</a>
+                <a href="#community">
+                    Community
+                </a>
 
-                <a href="author.html">Founder</a>
+                <a href="author.html">
+                    Founder
+                </a>
 
-                <a class="nav-contact" href="contact.html">
+                <a class="nav-contact"
+                   href="contact.html">
+
                     Contact Us
+
                 </a>
 
             </nav>
@@ -1459,23 +1597,22 @@
 
     <div class="announcement">
 
-        <span class="announcement-dot"></span>
+        <span class="announcement-dot"
+              aria-hidden="true"></span>
 
         Our inaugural Melbourne community conference —
 
         <a href="#events">
-
             For the Human Within · Discover the event ↗
-
         </a>
 
     </div>
 
     <main id="main">
 
-        <!-- =========================================
+        <!-- =====================================
              HERO
-        ========================================= -->
+        ===================================== -->
 
         <section class="hero">
 
@@ -1493,9 +1630,7 @@
                 <div>
 
                     <span class="eyebrow">
-
                         Education · Science · Humanity
-
                     </span>
 
                     <h1>
@@ -1510,22 +1645,22 @@
 
                     <p class="hero-description">
 
-                        An invitation to understand the human body
-                        with scientific rigour, to care with curiosity
-                        and compassion, and to build a world where
-                        dignity is never conditional.
+                        An invitation to understand the
+                        human body with scientific rigour,
+                        to care with curiosity and compassion,
+                        and to build a world where dignity
+                        is never conditional.
 
                     </p>
 
                     <div class="actions">
 
                         <a class="button" href="#books">
-
                             Explore the Collection →
-
                         </a>
 
-                        <a class="button outline" href="#events">
+                        <a class="button outline"
+                           href="#events">
 
                             Join Our Conference
 
@@ -1535,14 +1670,12 @@
 
                     <p class="hero-note">
 
-                        An independent education and community initiative
-                        founded in Melbourne, Australia.
+                        An independent education and community
+                        initiative founded in Melbourne, Australia.
 
                     </p>
 
                 </div>
-
-                <!-- LOGO AND FLOATING ELEMENTS -->
 
                 <div class="hero-art">
 
@@ -1566,10 +1699,8 @@
                     <div class="floating-card float-one">
 
                         <strong>
-
                             <span class="symbol">♡</span>
                             Compassion
-
                         </strong>
 
                         <small>
@@ -1581,10 +1712,8 @@
                     <div class="floating-card float-two">
 
                         <strong>
-
                             <span class="symbol">✧</span>
                             Curiosity
-
                         </strong>
 
                         <small>
@@ -1596,10 +1725,8 @@
                     <div class="floating-card float-three">
 
                         <strong>
-
                             <span class="symbol">◎</span>
                             Humanity
-
                         </strong>
 
                         <small>
@@ -1609,9 +1736,7 @@
                     </div>
 
                     <div class="hero-caption">
-
                         For the Human Within
-
                     </div>
 
                 </div>
@@ -1620,7 +1745,7 @@
 
         </section>
 
-        <!-- VALUES STRIP -->
+        <!-- VALUES -->
 
         <div class="values-strip">
 
@@ -1638,23 +1763,19 @@
 
         </div>
 
-        <!-- =========================================
-             OUR SHARED HUMANITY
-        ========================================= -->
+        <!-- =====================================
+             SHARED HUMANITY
+        ===================================== -->
 
         <section class="humanity">
 
             <div class="wrap">
 
                 <span class="eyebrow">
-
                     A place for every human
-
                 </span>
 
-                <!-- ORIGINAL ABSTRACT HUMAN LINE ART -->
-
-                <div class="humanity-illustration"
+                <div class="humanity-art"
                      aria-hidden="true">
 
                     <svg viewBox="0 0 600 200"
@@ -1678,8 +1799,7 @@
                         <g fill="none"
                            stroke="#74479a"
                            stroke-width="1.8"
-                           stroke-linecap="round"
-                           stroke-linejoin="round">
+                           stroke-linecap="round">
 
                             <circle cx="120" cy="65" r="24"/>
 
@@ -1703,16 +1823,6 @@
 
                             <path d="M75 165 Q300 190 525 165"
                                   stroke="#b88b68"/>
-
-                        </g>
-
-                        <g fill="#b88b68" opacity=".65">
-
-                            <circle cx="55" cy="65" r="3"/>
-
-                            <circle cx="285" cy="20" r="3"/>
-
-                            <circle cx="540" cy="75" r="3"/>
 
                         </g>
 
@@ -1760,9 +1870,9 @@
 
         </section>
 
-        <!-- =========================================
-             OUR PHILOSOPHY
-        ========================================= -->
+        <!-- =====================================
+             PHILOSOPHY
+        ===================================== -->
 
         <section id="philosophy">
 
@@ -1773,15 +1883,11 @@
                     <div>
 
                         <span class="eyebrow">
-
                             01 / Our Philosophy
-
                         </span>
 
                         <h2>
-
                             The person before the system.
-
                         </h2>
 
                         <p>
@@ -1828,11 +1934,7 @@
                     <div class="quote-card">
 
                         <div class="quote-mark"
-                             aria-hidden="true">
-
-                            “
-
-                        </div>
+                             aria-hidden="true">“</div>
 
                         <blockquote>
 
@@ -1842,20 +1944,21 @@
                         </blockquote>
 
                         <small>
-
                             The philosophy of Before the Stethoscope
-
                         </small>
 
                     </div>
 
                 </div>
 
-                <div class="grid" style="margin-top: 50px;">
+                <div class="grid"
+                     style="margin-top: 50px;">
 
                     <article class="panel">
 
-                        <span class="principle-number">01</span>
+                        <span class="principle-number">
+                            01
+                        </span>
 
                         <h3>Understand Deeply</h3>
 
@@ -1871,7 +1974,9 @@
 
                     <article class="panel">
 
-                        <span class="principle-number">02</span>
+                        <span class="principle-number">
+                            02
+                        </span>
 
                         <h3>See the Individual</h3>
 
@@ -1879,8 +1984,7 @@
 
                             Recognise the culture, circumstances,
                             hopes and choices that make each person
-                            more than a diagnosis, clinical
-                            presentation or academic grade.
+                            more than a diagnosis or academic grade.
 
                         </p>
 
@@ -1888,7 +1992,9 @@
 
                     <article class="panel">
 
-                        <span class="principle-number">03</span>
+                        <span class="principle-number">
+                            03
+                        </span>
 
                         <h3>Improve Together</h3>
 
@@ -1908,44 +2014,92 @@
 
         </section>
 
-        <!-- =========================================
-             THE EDUCATIONAL COLLECTION
-        ========================================= -->
+        <!-- =====================================
+             EDUCATIONAL COLLECTION
+        ===================================== -->
 
-        <section id="books" class="lavender-section">
+        <section id="books" class="collection">
 
             <div class="wrap">
 
                 <div class="section-intro">
 
                     <span class="eyebrow">
-
-                        02 / The Learning Collection
-
+                        02 / The Educational Collection
                     </span>
 
                     <h2>
 
                         Learn the science.<br>
 
-                        <em class="italic">Keep the person.</em>
+                        <em class="italic">
+                            Keep the person.
+                        </em>
 
                     </h2>
 
                     <p class="lead">
 
-                        A growing collection of medical science books
-                        designed around human stories, foundational
-                        mechanisms and clinical connections.
+                        A long-term educational collection
+                        connecting foundational medical sciences
+                        with the lived experiences of human beings.
 
-                        Each book will be accompanied by its own
-                        dedicated interactive learning environment.
+                        Each book is designed to bring scientific
+                        understanding, curiosity and compassion
+                        into the same learning space.
 
                     </p>
 
                 </div>
 
-                <!-- FEATURED PHYSIOLOGY BOOK -->
+                <!-- COLLECTION NUMBERS -->
+
+                <div class="collection-stats">
+
+                    <div class="stat">
+
+                        <strong>14</strong>
+
+                        <span>Planned educational volumes</span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>5</strong>
+
+                        <span>Books within Physiology</span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>01</strong>
+
+                        <span>Shared human-centred philosophy</span>
+
+                    </div>
+
+                </div>
+
+                <span class="eyebrow">
+                    Volume I / Physiology
+                </span>
+
+                <h2>
+                    Understanding the human body.
+                </h2>
+
+                <p class="lead muted">
+
+                    From the smallest cellular structures to the
+                    integrated human organism, our first volume
+                    explores physiology through five interconnected
+                    books.
+
+                </p>
+
+                <!-- FEATURED BOOK -->
 
                 <article class="panel book-feature">
 
@@ -1954,7 +2108,7 @@
                         <small>
 
                             Before the Stethoscope<br>
-                            Physiology Series
+                            Volume I — Physiology
 
                         </small>
 
@@ -1980,21 +2134,15 @@
                     <div>
 
                         <span class="book-label">
-
                             Featured Book
-
                         </span>
 
                         <span class="eyebrow">
-
-                            Physiology · Volume I · Book I
-
+                            Volume I · Physiology · Book I
                         </span>
 
                         <h3>
-
                             Cellular Systems and the Human Within
-
                         </h3>
 
                         <p>
@@ -2025,26 +2173,23 @@
                         <div class="lab">
 
                             <div class="lab-icon"
-                                 aria-hidden="true">
-
-                                ✧
-
-                            </div>
+                                 aria-hidden="true">✧</div>
 
                             <span class="eyebrow">
-
                                 Beyond the Pages
-
                             </span>
 
-                            <h3>Interactive Learning Lab</h3>
+                            <h3>
+                                Interactive Learning Lab
+                            </h3>
 
                             <p>
 
-                                Continue beyond the textbook through
-                                interactive activities, clinical
-                                scenarios, scientific exploration
-                                and reflective questions.
+                                Meet the people behind the chapters,
+                                explore scientific mechanisms through
+                                visual activities, test your understanding
+                                and reflect on the human dimensions
+                                of healthcare.
 
                             </p>
 
@@ -2061,14 +2206,16 @@
 
                 </article>
 
-                <!-- PHYSIOLOGY VOLUMES -->
+                <!-- REMAINING PHYSIOLOGY BOOKS -->
 
-                <h3>The Physiology Series</h3>
+                <h3>
+                    The five-book physiology journey
+                </h3>
 
                 <p class="muted">
 
-                    From the smallest cellular structures
-                    to the integrated human organism.
+                    One volume. Five interconnected books.
+                    A deeper understanding of the human within.
 
                 </p>
 
@@ -2077,75 +2224,149 @@
 
                 </div>
 
-                <!-- OTHER MEDICAL DISCIPLINES -->
+                <!-- COMPLETE 14 VOLUME LIBRARY -->
 
-                <div style="margin-top: 75px;">
+                <div class="library"
+                     id="complete-library">
 
                     <span class="eyebrow">
-
-                        The Wider Collection
-
+                        The Complete Collection
                     </span>
 
                     <h2>
 
                         Many disciplines.<br>
 
-                        <em class="italic">One shared vision.</em>
+                        <em class="italic">
+                            One shared vision.
+                        </em>
 
                     </h2>
 
                     <p class="lead">
 
-                        Our long-term educational roadmap brings
-                        together foundational medical sciences,
-                        clinical reasoning and the human dimensions
+                        Our long-term roadmap encompasses
+                        fourteen educational volumes, bringing
+                        together medical science, clinical thinking,
+                        communication and the human experience
                         of healthcare.
 
                     </p>
 
-                    <p class="status">
+                    <p class="small muted">
 
-                        Future volumes and book titles are provisional.
-                        Dedicated learning labs will become available
-                        as each book is developed.
+                        Future volume titles, individual book titles
+                        and publication schedules remain provisional
+                        and may evolve as the collection develops.
 
                     </p>
 
-                    <div id="discipline-library"
-                         class="discipline-library">
+                    <div class="library-controls">
+
+                        <input class="search-input"
+                               type="search"
+                               id="library-search"
+                               aria-label="Search educational collection"
+                               placeholder="Search a volume or book...">
+
+                        <select id="library-filter"
+                                aria-label="Filter educational collection">
+
+                            <option value="all">
+                                All 14 volumes
+                            </option>
+
+                            <option value="physiology">
+                                Physiology
+                            </option>
+
+                            <option value="planned">
+                                Future volumes
+                            </option>
+
+                        </select>
 
                     </div>
 
+                    <div id="discipline-library"></div>
+
+                    <noscript>
+
+                        <p>
+
+                            Volume I is Physiology, comprising five
+                            books: Cellular Systems and the Human
+                            Within, Tissues, Organs, Organ Systems
+                            and The Organism.
+
+                            Enable JavaScript to explore the
+                            searchable collection.
+
+                        </p>
+
+                    </noscript>
+
                 </div>
-
-                <noscript>
-
-                    <p>
-
-                        Please enable JavaScript to explore
-                        the complete planned book collection.
-
-                    </p>
-
-                </noscript>
 
             </div>
 
         </section>
 
-        <!-- =========================================
+        <!-- =====================================
+             EDITORIAL NOTE
+        ===================================== -->
+
+        <section class="editorial-note">
+
+            <div class="wrap editorial-inner">
+
+                <span class="eyebrow">
+                    An Editorial Note
+                </span>
+
+                <blockquote>
+
+                    Every chapter begins with a person,
+                    because the science we learn belongs
+                    to someone else's lived experience.
+
+                </blockquote>
+
+                <div class="humanity-line"></div>
+
+                <p class="muted">
+
+                    Our books are being developed with a commitment
+                    to scientific accuracy, responsible storytelling,
+                    accessible explanations and respect for the
+                    diversity of human experience.
+
+                    We welcome constructive feedback from students,
+                    educators, researchers and healthcare professionals.
+
+                </p>
+
+                <a class="button outline"
+                   href="contact.html">
+
+                    Contribute to Our Learning Journey →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
              CONFERENCE
-        ========================================= -->
+        ===================================== -->
 
         <section id="events" class="conference">
 
             <div class="wrap">
 
                 <span class="eyebrow">
-
                     03 / Our Inaugural Community Conference
-
                 </span>
 
                 <div class="split">
@@ -2153,15 +2374,11 @@
                     <div>
 
                         <h2>
-
                             For the Human Within
-
                         </h2>
 
                         <p class="conference-subtitle">
-
                             Bridging Healthcare and Humanity
-
                         </p>
 
                         <p>
@@ -2231,33 +2448,25 @@
                         <div class="event-location">
 
                             <strong>
-
                                 Notting Hill Community Hall
-
                             </strong>
 
                             <br>
 
                             386 Ferntree Gully Road<br>
-
                             Notting Hill, Victoria 3168<br>
-
                             Australia
 
                         </div>
 
-                        <div class="actions">
+                        <a class="button"
+                           href="https://events.humanitix.com/for-the-human-within-bridging-healthcare-and-humanity"
+                           target="_blank"
+                           rel="noopener noreferrer">
 
-                            <a class="button"
-                               href="https://events.humanitix.com/for-the-human-within-bridging-healthcare-and-humanity"
-                               target="_blank"
-                               rel="noopener noreferrer">
+                            Register on Humanitix ↗
 
-                                Register on Humanitix ↗
-
-                            </a>
-
-                        </div>
+                        </a>
 
                         <p class="small"
                            style="margin-top: 22px;">
@@ -2273,17 +2482,15 @@
 
                     </div>
 
-                    <!-- CONFERENCE EXPERIENCE -->
-
                     <article class="panel">
 
                         <span class="eyebrow">
-
                             The Conference Experience
-
                         </span>
 
-                        <h3>A gathering with purpose.</h3>
+                        <h3>
+                            A gathering with purpose.
+                        </h3>
 
                         <ul class="event-list">
 
@@ -2301,8 +2508,8 @@
                                     <p>
 
                                         Explore healthcare inequalities,
-                                        social barriers and the experiences
-                                        of individuals within healthcare systems.
+                                        social barriers and individual
+                                        experiences within healthcare systems.
 
                                     </p>
 
@@ -2362,13 +2569,15 @@
 
                                 <div>
 
-                                    <strong>Book Launch</strong>
+                                    <strong>
+                                        Book Launch
+                                    </strong>
 
                                     <p>
 
                                         Discover the philosophy behind
                                         the Before the Stethoscope
-                                        physiology series.
+                                        physiology collection.
 
                                     </p>
 
@@ -2383,7 +2592,9 @@
 
                                 <div>
 
-                                    <strong>Human Connections</strong>
+                                    <strong>
+                                        Human Connections
+                                    </strong>
 
                                     <p>
 
@@ -2404,7 +2615,9 @@
 
                                 <div>
 
-                                    <strong>Looking Forward</strong>
+                                    <strong>
+                                        Looking Forward
+                                    </strong>
 
                                     <p>
 
@@ -2451,9 +2664,9 @@
 
         </section>
 
-        <!-- =========================================
+        <!-- =====================================
              COMMUNITY
-        ========================================= -->
+        ===================================== -->
 
         <section id="community">
 
@@ -2462,9 +2675,7 @@
                 <div class="section-intro">
 
                     <span class="eyebrow">
-
                         04 / A Community in the Making
-
                     </span>
 
                     <h2>
@@ -2494,11 +2705,7 @@
                     <article class="panel community-card">
 
                         <div class="community-icon"
-                             aria-hidden="true">
-
-                            ✎
-
-                        </div>
+                             aria-hidden="true">✎</div>
 
                         <h3>Students & Educators</h3>
 
@@ -2512,9 +2719,7 @@
                         </p>
 
                         <a href="contact.html">
-
                             Let's learn together →
-
                         </a>
 
                     </article>
@@ -2522,11 +2727,7 @@
                     <article class="panel community-card">
 
                         <div class="community-icon"
-                             aria-hidden="true">
-
-                            ♡
-
-                        </div>
+                             aria-hidden="true">♡</div>
 
                         <h3>Healthcare & Research</h3>
 
@@ -2540,9 +2741,7 @@
                         </p>
 
                         <a href="contact.html">
-
                             Explore collaboration →
-
                         </a>
 
                     </article>
@@ -2550,11 +2749,7 @@
                     <article class="panel community-card">
 
                         <div class="community-icon"
-                             aria-hidden="true">
-
-                            ◎
-
-                        </div>
+                             aria-hidden="true">◎</div>
 
                         <h3>Our Wider Community</h3>
 
@@ -2567,9 +2762,7 @@
                         </p>
 
                         <a href="contact.html">
-
                             Be part of the conversation →
-
                         </a>
 
                     </article>
@@ -2577,11 +2770,7 @@
                     <article class="panel community-card">
 
                         <div class="community-icon"
-                             aria-hidden="true">
-
-                            ✧
-
-                        </div>
+                             aria-hidden="true">✧</div>
 
                         <h3>Artists & Storytellers</h3>
 
@@ -2594,9 +2783,7 @@
                         </p>
 
                         <a href="contact.html">
-
                             Create with us →
-
                         </a>
 
                     </article>
@@ -2604,11 +2791,7 @@
                     <article class="panel community-card">
 
                         <div class="community-icon"
-                             aria-hidden="true">
-
-                            ∞
-
-                        </div>
+                             aria-hidden="true">∞</div>
 
                         <h3>Community Organisations</h3>
 
@@ -2622,9 +2805,7 @@
                         </p>
 
                         <a href="contact.html">
-
                             Build something together →
-
                         </a>
 
                     </article>
@@ -2632,11 +2813,7 @@
                     <article class="panel community-card">
 
                         <div class="community-icon"
-                             aria-hidden="true">
-
-                            ☼
-
-                        </div>
+                             aria-hidden="true">☼</div>
 
                         <h3>Everyday Changemakers</h3>
 
@@ -2650,9 +2827,7 @@
                         </p>
 
                         <a href="contact.html">
-
                             Share your ideas →
-
                         </a>
 
                     </article>
@@ -2663,11 +2838,7 @@
 
                     <div>
 
-                        <h3>
-
-                            Something on your mind?
-
-                        </h3>
+                        <h3>Something on your mind?</h3>
 
                         <p>
 
@@ -2678,7 +2849,8 @@
 
                     </div>
 
-                    <a class="button" href="contact.html">
+                    <a class="button"
+                       href="contact.html">
 
                         Get in Touch →
 
@@ -2690,9 +2862,9 @@
 
         </section>
 
-        <!-- =========================================
-             FOUNDER'S MESSAGE
-        ========================================= -->
+        <!-- =====================================
+             FOUNDER
+        ===================================== -->
 
         <section id="founder" class="founder">
 
@@ -2701,9 +2873,7 @@
                 <div class="founder-letter">
 
                     <span class="eyebrow">
-
                         05 / A Letter from the Founder
-
                     </span>
 
                     <h2>Why we began.</h2>
@@ -2757,21 +2927,16 @@
                     </p>
 
                     <p class="small muted">
-
                         With warmth and gratitude,
-
                     </p>
 
                     <p class="signature">
-
                         Isha Tiwari
-
                     </p>
 
                     <p class="small muted">
 
                         Founder & Author<br>
-
                         Before the Stethoscope
 
                     </p>
@@ -2788,9 +2953,7 @@
                 <div>
 
                     <span class="eyebrow">
-
                         A belief at the heart of our work
-
                     </span>
 
                     <blockquote class="founder-quote">
@@ -2815,9 +2978,9 @@
 
         </section>
 
-        <!-- =========================================
-             CONTACT AND SOCIAL MEDIA
-        ========================================= -->
+        <!-- =====================================
+             CONTACT
+        ===================================== -->
 
         <section class="contact-invitation">
 
@@ -2827,9 +2990,7 @@
                      alt="Before the Stethoscope emblem">
 
                 <span class="eyebrow">
-
                     06 / Let Us Stay Connected
-
                 </span>
 
                 <h2>
@@ -2854,7 +3015,8 @@
 
                 <div class="actions">
 
-                    <a class="button" href="contact.html">
+                    <a class="button"
+                       href="contact.html">
 
                         Contact & Connect →
 
@@ -2906,15 +3068,11 @@
                         <div>
 
                             <strong>
-
                                 Before the Stethoscope
-
                             </strong>
 
                             <small>
-
                                 For the Human Within
-
                             </small>
 
                         </div>
@@ -2932,7 +3090,6 @@
                     <p class="small">
 
                         Founded in Melbourne, Australia.<br>
-
                         Created with a global human perspective.
 
                     </p>
@@ -2946,39 +3103,31 @@
                     <div class="footer-links">
 
                         <a href="#philosophy">
-
                             Our Philosophy
-
                         </a>
 
                         <a href="#books">
-
                             Books & Learning
+                        </a>
 
+                        <a href="#complete-library">
+                            Complete 14-Volume Collection
                         </a>
 
                         <a href="book-one-digital-lab.html">
-
                             Interactive Learning Lab
-
                         </a>
 
                         <a href="#events">
-
                             Conferences & Events
-
                         </a>
 
                         <a href="#community">
-
                             Our Community
-
                         </a>
 
                         <a href="author.html">
-
                             Founder's Message
-
                         </a>
 
                     </div>
@@ -2992,9 +3141,7 @@
                     <div class="footer-links">
 
                         <a href="contact.html">
-
                             Contact & Connect
-
                         </a>
 
                         <a href="mailto:beforethestethoscope@gmail.com">
@@ -3047,7 +3194,7 @@
 
     </footer>
 
-    <!-- FLOATING CONTACT BUTTON -->
+    <!-- FLOATING CONTACT -->
 
     <a class="floating-contact"
        href="contact.html">
@@ -3064,9 +3211,9 @@
 
     <script>
 
-        /* =========================================
-           MOBILE NAVIGATION
-        ========================================= */
+        /* =====================================
+           01. MOBILE NAVIGATION
+        ===================================== */
 
         const menuButton =
             document.querySelector(".menu-toggle");
@@ -3121,16 +3268,37 @@
 
         });
 
-        /* =========================================
-           PHYSIOLOGY SERIES
-        ========================================= */
+        /* =====================================
+           02. VOLUME I — PHYSIOLOGY
 
-        const physiologyVolumes = [
+           One volume containing five books.
+
+           Update titles, descriptions and
+           learning lab filenames here.
+        ===================================== */
+
+        const physiologyBooks = [
 
             {
-                volume: 2,
+                number: "I",
 
-                title: "Tissues",
+                title:
+                    "Cellular Systems and the Human Within",
+
+                description:
+                    "Explore cellular structures, membranes, organelles, blood, cell division and the foundations of human physiology.",
+
+                lab:
+                    "book-one-digital-lab.html",
+
+                available: true
+            },
+
+            {
+                number: "II",
+
+                title:
+                    "Tissues",
 
                 description:
                     "Explore how specialised cells work together to form epithelial, connective, muscular and nervous tissues.",
@@ -3142,9 +3310,10 @@
             },
 
             {
-                volume: 3,
+                number: "III",
 
-                title: "Organs",
+                title:
+                    "Organs",
 
                 description:
                     "Understand individual organs through their structures, physiological functions and human stories.",
@@ -3156,12 +3325,13 @@
             },
 
             {
-                volume: 4,
+                number: "IV",
 
-                title: "Organ Systems",
+                title:
+                    "Organ Systems",
 
                 description:
-                    "Investigate the communication and coordination that sustain the major systems of the human body.",
+                    "Investigate the communication, regulation and coordination that sustain the major systems of the human body.",
 
                 lab:
                     "physiology-volume-4-book-1-lab.html",
@@ -3170,9 +3340,10 @@
             },
 
             {
-                volume: 5,
+                number: "V",
 
-                title: "The Organism",
+                title:
+                    "The Organism",
 
                 description:
                     "Bring together the principles of physiology to understand the integrated human being.",
@@ -3185,240 +3356,299 @@
 
         ];
 
-        /* =========================================
-           THE WIDER EDUCATIONAL COLLECTION
-        ========================================= */
+        /* =====================================
+           03. COMPLETE 14-VOLUME COLLECTION
 
-        const disciplines = [
+           Future titles are provisional.
+
+           The book counts of Volumes II–XIV
+           have not yet been finalised.
+
+           Add new book objects to each volume
+           as your publishing plans develop.
+        ===================================== */
+
+        const volumes = [
 
             {
+                number: "I",
+
+                name: "Physiology",
+
+                description:
+                    "Understanding the mechanisms that sustain human life, from cellular systems to the integrated organism.",
+
+                category: "physiology",
+
+                books: physiologyBooks
+            },
+
+            {
+                number: "II",
+
                 name: "Biochemistry",
 
-                slug: "biochemistry",
+                description:
+                    "The molecular and chemical foundations of human life.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Molecules of Life",
-
                     "Enzymes and Biochemical Reactions",
-
                     "Metabolism",
-
                     "Molecular Regulation",
-
                     "Biochemistry in Health and Disease"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "III",
+
                 name: "Anatomy",
 
-                slug: "anatomy",
+                description:
+                    "Exploring human structure and its relationship with function.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Foundations of Human Structure",
-
                     "Limbs and Movement",
-
                     "Thorax and Abdomen",
-
                     "Head and Neck",
-
                     "Integrated Human Anatomy"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "IV",
+
                 name: "Histology",
 
-                slug: "histology",
+                description:
+                    "Understanding the microscopic organisation of human tissues.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Cells Under the Microscope",
-
                     "Epithelial and Connective Tissues",
-
                     "Muscle and Nervous Tissues",
-
                     "Organ Histology",
-
                     "Clinical Histology"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "V",
+
                 name: "Genetics",
 
-                slug: "genetics",
+                description:
+                    "Exploring inheritance, gene expression and human biological variation.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "DNA and Chromosomes",
-
                     "Inheritance",
-
                     "Gene Expression",
-
                     "Genomic Variation",
-
                     "Clinical Genetics"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "VI",
+
                 name: "Immunology",
 
-                slug: "immunology",
+                description:
+                    "Understanding the immune system and its relationship with human health.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Foundations of Immunity",
-
                     "Innate Immunity",
-
                     "Adaptive Immunity",
-
                     "Immune Regulation",
-
                     "Immunity in Health and Disease"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "VII",
+
                 name: "Microbiology",
 
-                slug: "microbiology",
+                description:
+                    "Exploring microorganisms and their complex relationships with human beings.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Microbial Foundations",
-
                     "Bacteria",
-
                     "Viruses",
-
                     "Fungi and Parasites",
-
                     "Microbes and Human Health"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "VIII",
+
                 name: "Pharmacology",
 
-                slug: "pharmacology",
+                description:
+                    "Understanding medicines, their mechanisms, benefits and risks.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Foundations of Drug Action",
-
                     "Pharmacokinetics",
-
                     "Medicines and Body Systems",
-
                     "Drug Safety and Interactions",
-
                     "Clinical Pharmacology"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "IX",
+
                 name: "Pathology",
 
-                slug: "pathology",
+                description:
+                    "Exploring the biological mechanisms underlying human disease.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Cellular Injury",
-
                     "Inflammation and Repair",
-
                     "Mechanisms of Disease",
-
                     "Organ Pathology",
-
                     "Integrated Pathology"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "X",
+
                 name: "Neuroscience",
 
-                slug: "neuroscience",
+                description:
+                    "Understanding the nervous system, behaviour and human experience.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Neural Cells",
-
                     "Neural Signalling",
-
                     "Sensory and Motor Systems",
-
                     "Cognition and Behaviour",
-
                     "Clinical Neuroscience"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "XI",
+
                 name: "Clinical Thinking",
 
-                slug: "clinical-thinking",
+                description:
+                    "Developing thoughtful, evidence-informed approaches to clinical reasoning.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Clinical Foundations",
-
                     "History and Examination",
-
                     "Diagnostic Reasoning",
-
                     "Evidence and Uncertainty",
-
                     "Clinical Decision-Making"
+                ],
 
-                ]
+                books: []
             },
 
             {
+                number: "XII",
+
                 name: "Communication & Care",
 
-                slug: "communication-care",
+                description:
+                    "Exploring listening, empathy, ethics and the human relationships within healthcare.",
 
-                volumes: [
+                category: "planned",
 
+                proposedTopics: [
                     "Listening and Empathy",
-
                     "Patient Conversations",
-
                     "Shared Decision-Making",
-
                     "Ethics and Human Dignity",
-
                     "Care Across Communities"
+                ],
 
-                ]
+                books: []
+            },
+
+            {
+                number: "XIII",
+
+                name: "Future Volume",
+
+                description:
+                    "The subject of this volume will be announced as the collection develops.",
+
+                category: "planned",
+
+                books: []
+            },
+
+            {
+                number: "XIV",
+
+                name: "Future Volume",
+
+                description:
+                    "The final planned volume remains open to future educational development.",
+
+                category: "planned",
+
+                books: []
             }
 
         ];
 
-        /* =========================================
-           INDIVIDUAL LEARNING LABS
+        /* =====================================
+           04. LEARNING LAB AVAILABILITY
 
-           Add completed learning lab filenames
-           to this list as they become available.
-        ========================================= */
+           Add the filename to this set only
+           when the corresponding learning lab
+           has been uploaded and tested.
+        ===================================== */
 
         const availableLabs = new Set([
 
@@ -3426,197 +3656,310 @@
 
         ]);
 
-        function createLab(labURL, available) {
+        /* =====================================
+           05. CREATE LEARNING LAB SECTION
+        ===================================== */
 
-            if (available || availableLabs.has(labURL)) {
+        function createLab(book) {
 
-                return `
+            const lab = document.createElement("div");
 
-                    <div class="lab">
+            lab.className = "lab";
 
-                        <div class="lab-icon"
-                             aria-hidden="true">
+            const icon = document.createElement("div");
 
-                            ✧
+            icon.className = "lab-icon";
+            icon.textContent = "✧";
+            icon.setAttribute("aria-hidden", "true");
 
-                        </div>
+            const name = document.createElement("div");
 
-                        <div class="lab-name">
+            name.className = "lab-name";
+            name.textContent = "Beyond the Pages";
 
-                            Beyond the Pages
+            const description =
+                document.createElement("p");
 
-                        </div>
+            description.textContent =
+                "Dedicated Interactive Learning Lab";
 
-                        <p class="status">
+            lab.append(icon, name, description);
 
-                            Interactive Learning Lab
+            if (availableLabs.has(book.lab)) {
 
-                        </p>
+                const link = document.createElement("a");
 
-                        <a class="button"
-                           href="${labURL}">
+                link.className = "button";
+                link.href = book.lab;
+                link.textContent = "Enter Learning Lab →";
 
-                            Enter Learning Lab →
+                lab.appendChild(link);
 
-                        </a>
+            } else {
 
-                    </div>
+                const status =
+                    document.createElement("span");
 
-                `;
+                status.className = "status";
+
+                status.textContent =
+                    "Learning Lab — Planned";
+
+                lab.appendChild(status);
 
             }
 
-            return `
-
-                <div class="lab"
-                     data-future-lab="${labURL}">
-
-                    <div class="lab-icon"
-                         aria-hidden="true">
-
-                        ✧
-
-                    </div>
-
-                    <div class="lab-name">
-
-                        Beyond the Pages
-
-                    </div>
-
-                    <p class="status">
-
-                        Dedicated Interactive Learning Lab
-
-                    </p>
-
-                    <span class="coming-soon">
-
-                        In Development
-
-                    </span>
-
-                </div>
-
-            `;
+            return lab;
 
         }
 
-        /* =========================================
-           GENERATE PHYSIOLOGY VOLUMES
-        ========================================= */
+        /* =====================================
+           06. CREATE BOOK CARDS
+        ===================================== */
 
-        const physiologyContainer =
-            document.getElementById("physiology-roadmap");
-
-        physiologyVolumes.forEach(book => {
+        function createBookCard(book, volumeNumber) {
 
             const card =
                 document.createElement("article");
 
-            card.className =
-                "panel volume-card";
+            card.className = "panel book-card";
 
-            card.innerHTML = `
+            const label =
+                document.createElement("span");
 
-                <span class="volume-number">
+            label.className = "volume-number";
 
-                    Volume ${book.volume} · Planned
+            label.textContent =
+                `Volume ${volumeNumber} · Book ${book.number}`;
 
-                </span>
+            const title =
+                document.createElement("h3");
 
-                <h3>${book.title}</h3>
+            title.textContent = book.title;
 
-                <p>${book.description}</p>
+            const description =
+                document.createElement("p");
 
-                <p class="status">
+            description.textContent =
+                book.description || "";
 
-                    Individual book titles to be confirmed.
+            card.append(
+                label,
+                title,
+                description,
+                createLab(book)
+            );
 
-                </p>
+            return card;
 
-                ${createLab(book.lab, book.available)}
+        }
 
-            `;
+        /* =====================================
+           07. PHYSIOLOGY ROADMAP
+        ===================================== */
 
-            physiologyContainer.appendChild(card);
+        const physiologyContainer =
+            document.getElementById("physiology-roadmap");
+
+        physiologyBooks.forEach(book => {
+
+            physiologyContainer.appendChild(
+                createBookCard(book, "I")
+            );
 
         });
 
-        /* =========================================
-           GENERATE WIDER EDUCATIONAL LIBRARY
-        ========================================= */
+        /* =====================================
+           08. GENERATE COMPLETE LIBRARY
+        ===================================== */
 
         const library =
             document.getElementById("discipline-library");
 
-        disciplines.forEach(discipline => {
+        const searchInput =
+            document.getElementById("library-search");
 
-            const details =
-                document.createElement("details");
+        const filterInput =
+            document.getElementById("library-filter");
 
-            const summary =
-                document.createElement("summary");
+        function renderLibrary() {
 
-            summary.textContent =
-                discipline.name + " · 5 Planned Volumes";
+            library.replaceChildren();
 
-            details.appendChild(summary);
+            const search =
+                searchInput.value.trim().toLowerCase();
 
-            const grid =
-                document.createElement("div");
+            const filter =
+                filterInput.value;
 
-            grid.className = "grid";
+            const filteredVolumes = volumes.filter(volume => {
 
-            discipline.volumes.forEach((title, index) => {
+                const searchableText = [
 
-                const volumeNumber = index + 1;
+                    volume.number,
+                    volume.name,
+                    volume.description,
 
-                const labURL =
-                    `${discipline.slug}-volume-${volumeNumber}-book-1-lab.html`;
+                    ...volume.books.map(book => book.title),
 
-                const card =
-                    document.createElement("article");
+                    ...(volume.proposedTopics || [])
 
-                card.className =
-                    "panel volume-card";
+                ].join(" ").toLowerCase();
 
-                card.innerHTML = `
+                const matchesSearch =
+                    searchableText.includes(search);
 
-                    <span class="volume-number">
+                const matchesFilter =
+                    filter === "all" ||
+                    volume.category === filter;
 
-                        Volume ${volumeNumber}
-
-                    </span>
-
-                    <h3>${title}</h3>
-
-                    <p class="status">
-
-                        Planned Educational Volume
-
-                    </p>
-
-                    ${createLab(
-                        labURL,
-                        availableLabs.has(labURL)
-                    )}
-
-                `;
-
-                grid.appendChild(card);
+                return matchesSearch && matchesFilter;
 
             });
 
-            details.appendChild(grid);
+            if (filteredVolumes.length === 0) {
 
-            library.appendChild(details);
+                const empty =
+                    document.createElement("p");
 
-        });
+                empty.className = "empty-results";
 
-        /* =========================================
-           AUTOMATIC COPYRIGHT YEAR
-        ========================================= */
+                empty.textContent =
+                    "No matching volumes were found. Try another search.";
+
+                library.appendChild(empty);
+
+                return;
+
+            }
+
+            filteredVolumes.forEach(volume => {
+
+                const details =
+                    document.createElement("details");
+
+                details.className = "volume-details";
+
+                const summary =
+                    document.createElement("summary");
+
+                summary.textContent =
+                    `Volume ${volume.number} — ${volume.name}` +
+                    (
+                        volume.books.length
+                        ? ` · ${volume.books.length} Books`
+                        : " · Planned"
+                    );
+
+                const description =
+                    document.createElement("p");
+
+                description.className =
+                    "volume-description";
+
+                description.textContent =
+                    volume.description;
+
+                details.append(summary, description);
+
+                if (volume.books.length > 0) {
+
+                    const grid =
+                        document.createElement("div");
+
+                    grid.className = "grid";
+
+                    volume.books.forEach(book => {
+
+                        grid.appendChild(
+                            createBookCard(
+                                book,
+                                volume.number
+                            )
+                        );
+
+                    });
+
+                    details.appendChild(grid);
+
+                } else {
+
+                    if (volume.proposedTopics?.length) {
+
+                        const heading =
+                            document.createElement("h4");
+
+                        heading.textContent =
+                            "Proposed areas of study";
+
+                        const list =
+                            document.createElement("ul");
+
+                        volume.proposedTopics.forEach(topic => {
+
+                            const item =
+                                document.createElement("li");
+
+                            item.textContent = topic;
+
+                            list.appendChild(item);
+
+                        });
+
+                        details.append(heading, list);
+
+                    }
+
+                    const note =
+                        document.createElement("p");
+
+                    note.className = "small muted";
+
+                    note.textContent =
+                        "Individual book titles, book counts and publication schedules will be confirmed as this volume develops.";
+
+                    const status =
+                        document.createElement("span");
+
+                    status.className = "status";
+
+                    status.textContent =
+                        "Future Educational Volume";
+
+                    details.append(note, status);
+
+                }
+
+                if (
+                    volume.category === "physiology" ||
+                    search.length > 0
+                ) {
+
+                    details.open = true;
+
+                }
+
+                library.appendChild(details);
+
+            });
+
+        }
+
+        searchInput.addEventListener(
+            "input",
+            renderLibrary
+        );
+
+        filterInput.addEventListener(
+            "change",
+            renderLibrary
+        );
+
+        renderLibrary();
+
+        /* =====================================
+           09. AUTOMATIC COPYRIGHT YEAR
+        ===================================== */
 
         document.getElementById(
             "current-year"
